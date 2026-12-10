@@ -1,6 +1,6 @@
 # UI primitives
 
-**Status:** Reviewed
+**Status:** Approved
 **Slug:** ui-primitives
 **Date:** 2026-12-10
 
