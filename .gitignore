@@ -1,45 +1,16 @@
 # dependencies
 /node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage
-/test-results
-/playwright-report
-
-# next.js
+# build
 /.next/
 /out/
 
-# production
-/build
+# env files
+.env.local
+.env*.local
 
-# env files (only .env.example is committed)
-.env*
-!.env.example
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
+# next.js
 next-env.d.ts
 
-# local Claude Code settings
-.claude/settings.local.json
+# OS
+.DS_Store
