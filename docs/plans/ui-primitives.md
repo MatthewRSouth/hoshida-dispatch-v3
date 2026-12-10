@@ -1,6 +1,6 @@
 # UI primitives
 
-**Status:** Approved
+**Status:** Implemented
 **Slug:** ui-primitives
 **Date:** 2026-12-10
 
@@ -20,16 +20,16 @@ Build the nine reusable UI primitives from docs/DESIGN.md → "UI primitives" (P
 Same setup as foundation: e2e runs against `next build && next start` with `NEXT_PUBLIC_SITE_URL=http://localhost:3000`, Chromium, and `PLAYWRIGHT_CHROME_PATH` honoured. "KS" means `/kitchen-sink` and `/en/kitchen-sink`.
 
 ### Kitchen-sink route
-- [ ] **AC1 (reachable in e2e):** With `ENABLE_KITCHEN_SINK=1`, which Playwright's `webServer.env` sets, both KS URLs return 200. Each has exactly one `<h1>` (`kitchenSink.title`), `<html lang>` ja/en, `<meta name="robots" content="noindex, nofollow">` and `<title>` = `kitchenSink.metaTitle`. KS has exactly 9 `<section aria-labelledby>` elements, one per primitive, each labelled by its `kitchenSink.sections.*` heading.
-- [ ] **AC2 (absent in production):**
+- [x] **AC1 (reachable in e2e):** With `ENABLE_KITCHEN_SINK=1`, which Playwright's `webServer.env` sets, both KS URLs return 200. Each has exactly one `<h1>` (`kitchenSink.title`), `<html lang>` ja/en, `<meta name="robots" content="noindex, nofollow">` and `<title>` = `kitchenSink.metaTitle`. KS has exactly 9 `<section aria-labelledby>` elements, one per primitive, each labelled by its `kitchenSink.sections.*` heading.
+- [x] **AC2 (absent in production):**
   - Vitest on `isKitchenSinkEnabled(env)`: `true` for `NODE_ENV=development`; `true` for `ENABLE_KITCHEN_SINK=1`; `false` when the flag is unset, `''` or `'true'`; always `false` when `VERCEL_ENV=production`, even with the flag set or with `NODE_ENV=development`.
   - The verifier runs `NEXT_PUBLIC_SITE_URL=http://localhost:3001 npm run start -- -p 3001` on the same build, without the flag: `curl -o /dev/null -w '%{http_code}'` prints `404` for both KS URLs. Record this in the verify report.
   - No `<a href>` on any of the 12 `ALL_URLS` pages points to KS. KS URLs go in a separate `KS_URLS` export in `e2e/helpers.ts`; `ALL_URLS` is unchanged (foundation specs iterate it).
-- [ ] **AC3:** The `_kitchen-sink` mentions in `docs/PLAN.md` (Phase 3 Do line, Phase 9 checklist) are changed to `/[locale]/kitchen-sink (gated by ENABLE_KITCHEN_SINK)`. Phase 6 gets the note "exclude `/kitchen-sink` from the sitemap".
+- [x] **AC3:** The `_kitchen-sink` mentions in `docs/PLAN.md` (Phase 3 Do line, Phase 9 checklist) are changed to `/[locale]/kitchen-sink (gated by ENABLE_KITCHEN_SINK)`. Phase 6 gets the note "exclude `/kitchen-sink` from the sitemap".
 
 ### Primitives match the design (Phase 3 Check 1)
-- [ ] **AC4 (computed styles):** `e2e/primitives.spec.ts` asserts `getComputedStyle` on KS at 1440px against the **Style spec** table below. It checks background colour, text colour, border width/colour, border radius, box-shadow, font-size, font-weight and padding (±1px), and `min-height ≥ 44px` on every Button, Tab and Accordion button.
-- [ ] **AC5 (visual, 375 + 1440):** Saved to `docs/plans/artifacts/ui-primitives/`:
+- [x] **AC4 (computed styles):** `e2e/primitives.spec.ts` asserts `getComputedStyle` on KS at 1440px against the **Style spec** table below. It checks background colour, text colour, border width/colour, border radius, box-shadow, font-size, font-weight and padding (±1px), and `min-height ≥ 44px` on every Button, Tab and Accordion button.
+- [x] **AC5 (visual, 375 + 1440):** Saved to `docs/plans/artifacts/ui-primitives/`:
   - App: one full-page KS screenshot per width × locale (`app-ks-<width>-<locale>.png`, 4 files).
   - Design: each primitive's design element at 375 and 1440 in ja (`design-<Primitive>-<width>-ja.png`). Add en only for Button, PageHero and CtaBand, where English text changes wrapping.
   - **Rendering the design:** support.js is missing, so use foundation's template expander (foundation.verify.md, "Design comparison"; it was at `/tmp/verify/design.mjs` and is not in the repo, so rebuild it if gone).
@@ -44,41 +44,41 @@ Same setup as foundation: e2e runs against `next build && next start` with `NEXT
     - CtaBand: Teachers
     - Tabs: Curriculum age tabs (`pill`) and season tabs (`card`)
     - Accordion: Faq
-- [ ] **AC6 (responsive):** At 375px, KS has no horizontal scroll (`scrollWidth ≤ innerWidth`). FactsStrip is 1 column at 375 and 4 at 1440. CtaBand's text and buttons stack at 375 and sit side by side at 1440. PageHero's photo sits below the text at 375 and to its right at 1440. Season `card` tabs are 1 column at 375 and 4 at 1440.
-- [ ] **AC7 (tokens only):** `src/lib/legacy-tokens.test.ts` scans `src/components` as well as `src/app`, and its pattern also catches 3-digit hex (`#[0-9A-Fa-f]{3}\b`). There is no raw hex anywhere outside `globals.css`. The three new tokens below exist in `globals.css` and are used.
+- [x] **AC6 (responsive):** At 375px, KS has no horizontal scroll (`scrollWidth ≤ innerWidth`). FactsStrip is 1 column at 375 and 4 at 1440. CtaBand's text and buttons stack at 375 and sit side by side at 1440. PageHero's photo sits below the text at 375 and to its right at 1440. Season `card` tabs are 1 column at 375 and 4 at 1440.
+- [x] **AC7 (tokens only):** `src/lib/legacy-tokens.test.ts` scans `src/components` as well as `src/app`, and its pattern also catches 3-digit hex (`#[0-9A-Fa-f]{3}\b`). There is no raw hex anywhere outside `globals.css`. The three new tokens below exist in `globals.css` and are used.
 
 ### Photo
-- [ ] **AC8:** Without `src`, `Photo` renders a `.ph` box with the tone class (`ph-blue` etc., none for yellow) whose visible text is the caption, with no `<img>`. With `src`, it renders a `next/image` `<img>` with the given non-empty `alt` and `sizes`, `loading="lazy"` unless `priority`, and `object-fit: cover` inside the aspect box. KS shows both, the `src` one using `/images/hoshida-transparent-logo.png` (no children in it) with alt `kitchenSink.logoAlt`.
+- [x] **AC8:** Without `src`, `Photo` renders a `.ph` box with the tone class (`ph-blue` etc., none for yellow) whose visible text is the caption, with no `<img>`. With `src`, it renders a `next/image` `<img>` with the given non-empty `alt` and `sizes`, `loading="lazy"` unless `priority`, and `object-fit: cover` inside the aspect box. KS shows both, the `src` one using `/images/hoshida-transparent-logo.png` (no children in it) with alt `kitchenSink.logoAlt`.
   - TypeScript: `<Photo src="/x.jpg" caption="…" />` without `alt`/`sizes` fails `npm run typecheck`. Prove it with a `// @ts-expect-error` line in `src/components/ui/photo.types.check.tsx` (`.tsx`: it contains JSX), the pattern of `src/i18n/types.check.ts`.
 
 ### Tabs (Phase 3 Check 2, ARIA tabs pattern)
-- [ ] **AC9 (markup):**
+- [x] **AC9 (markup):**
   - Each tablist has `role="tablist"` and an `aria-label`. Each tab is a `<button type="button" role="tab">` with `aria-selected` and `aria-controls` pointing to its own `role="tabpanel"`, which has `aria-labelledby` back to the tab and `tabindex="0"`.
   - Only the selected tab has `tabindex="0"`; the others have `-1`. Inactive panels have the `hidden` attribute.
   - The server HTML (fetched with JS off) already shows `defaultIndex` selected. KS uses `defaultIndex={2}` (年中) for the age tabs and `0` (spring) for the season tabs, as in the design.
-- [ ] **AC10 (keyboard only, both variants, 1440 and 375):** Tab moves focus onto the selected tab.
+- [x] **AC10 (keyboard only, both variants, 1440 and 375):** Tab moves focus onto the selected tab.
   - ArrowRight/ArrowDown move focus and selection to the next tab and wrap last→first. ArrowLeft/ArrowUp go to the previous tab and wrap first→last. Home and End go to the first and last tab. Activation is automatic: the visible panel changes with focus.
   - Tab from the tablist moves focus to the visible panel. Clicking a tab selects it.
   - Each step asserts `document.activeElement`, `aria-selected` and which panel is visible.
-- [ ] **AC11 (unit):** Vitest on the pure `nextTabIndex(current, count, key)`:
+- [x] **AC11 (unit):** Vitest on the pure `nextTabIndex(current, count, key)`:
   - `(0,4,'ArrowRight')→1`, `(3,4,'ArrowRight')→0`, `(0,4,'ArrowLeft')→3`, `(1,4,'ArrowDown')→2`, `(1,4,'ArrowUp')→0`, `(2,4,'Home')→0`, `(1,4,'End')→3`.
   - `(1,4,'Enter')→null`, `(0,4,'a')→null`, `(0,1,'ArrowRight')→0`.
 
 ### Accordion (Phase 3 Check 2)
-- [ ] **AC12 (markup):** Each item's trigger is a `<button type="button">` inside a heading element (`headingLevel`, default `h3`). It has `aria-expanded` and `aria-controls` = the id of its panel. The panel is always in the DOM, so `aria-controls` always resolves, and has the `hidden` attribute while closed. The Q circle and the +/− icon are `aria-hidden="true"`. An open item has a 3px ink border; a closed one has a transparent border.
-- [ ] **AC13 (keyboard only):** On KS (FAQ category 1 items, `defaultOpen` = first item, as in the design):
+- [x] **AC12 (markup):** Each item's trigger is a `<button type="button">` inside a heading element (`headingLevel`, default `h3`). It has `aria-expanded` and `aria-controls` = the id of its panel. The panel is always in the DOM, so `aria-controls` always resolves, and has the `hidden` attribute while closed. The Q circle and the +/− icon are `aria-hidden="true"`. An open item has a 3px ink border; a closed one has a transparent border.
+- [x] **AC13 (keyboard only):** On KS (FAQ category 1 items, `defaultOpen` = first item, as in the design):
   - Item 1 starts open.
   - Tab reaches each trigger in order. Enter on item 2 opens it, and item 1 stays open (several can be open). Space closes item 2 again.
   - Focus stays on the trigger throughout. The `:focus-visible` outline is 3px solid.
 
 ### Accessibility and CSP
-- [ ] **AC14:** `@axe-core/playwright` reports **0 violations of any impact** on both KS URLs at 375 and 1440. It runs again after selecting the last age tab and opening every accordion item.
-- [ ] **AC15:** No console message on KS contains `Content Security Policy`/`Content-Security-Policy`, before or after using Tabs and Accordion (the AC29 pattern). Client components run under the nonce CSP with no inline `<script>` of their own.
-- [ ] **AC16 (headings):** KS heading order has no skipped levels. The only `<h1>` is KS's own title. Both PageHero demos render their title as `<h2>` (`headingLevel="h2"`). On real pages the default stays `h1`. The no-photo demo's breadcrumb uses `kitchenSink.crumbLabelAlt`, so the two breadcrumb `<nav>`s have different labels.
+- [x] **AC14:** `@axe-core/playwright` reports **0 violations of any impact** on both KS URLs at 375 and 1440. It runs again after selecting the last age tab and opening every accordion item.
+- [x] **AC15:** No console message on KS contains `Content Security Policy`/`Content-Security-Policy`, before or after using Tabs and Accordion (the AC29 pattern). Client components run under the nonce CSP with no inline `<script>` of their own.
+- [x] **AC16 (headings):** KS heading order has no skipped levels. The only `<h1>` is KS's own title. Both PageHero demos render their title as `<h2>` (`headingLevel="h2"`). On real pages the default stays `h1`. The no-photo demo's breadcrumb uses `kitchenSink.crumbLabelAlt`, so the two breadcrumb `<nav>`s have different labels.
 
 ### No regressions
-- [ ] **AC17:** `git diff redesign -- src/components/layout e2e/{a11y,layout,parent-hub,routing,security}.spec.ts` is empty, and the whole e2e suite (foundation specs + `primitives.spec.ts`) passes.
-- [ ] **AC18:** `npm run lint` (0 warnings), `npm run typecheck`, `npm test` and `npm run build` exit 0. `src/i18n/messages.test.ts` passes with the new `kitchenSink` keys in both files.
+- [x] **AC17:** `git diff redesign -- src/components/layout e2e/{a11y,layout,parent-hub,routing,security}.spec.ts` is empty, and the whole e2e suite (foundation specs + `primitives.spec.ts`) passes.
+- [x] **AC18:** `npm run lint` (0 warnings), `npm run typecheck`, `npm test` and `npm run build` exit 0. `src/i18n/messages.test.ts` passes with the new `kitchenSink` keys in both files.
 
 ## Style spec (from the design files; the source for AC4)
 New tokens in `globals.css`:
@@ -174,4 +174,12 @@ None. `next/image`, React `useId` and next-intl are already installed.
 - `TEACHERS & SAFETY`-style English eyebrows aren't in `messages/*.json` yet. Default: Phase 4 adds them per page as `<ns>.eyebrow`, identical in both files, rendered with `lang="en"` on Japanese pages. Phase 3 needs none.
 
 ## Deviations
-<!-- Filled in by the implementor if reality differed from the plan. -->
+- **CtaBand heading is `clamp(22px,2.4vw,30px)`, not 2.6vw/32.** The Teachers, Curriculum and HowItWorks bands use 2.4vw/30; only Main uses 2.6vw/32 (with its 36/52 padding). The AC5 comparison element (Teachers) wins; Phase 4 decides Main.
+- **`kitchenSink.eyebrow` key added** (`TEACHERS & SAFETY`, same in both files): SectionHeading/PageHero demos need eyebrow text and the plan's key list had none. Rendered with `lang="en"`.
+- **Season tab `ariaLabel` not used on KS.** The design's `春 (4・5月／3月)` fails axe `label-content-name-mismatch` (serious) because the visible text also shows the events line. The prop stays, documented to include all visible text. Phase 4 should drop it or include the note.
+- **PageHero home breadcrumb link is underlined** (as in the design, where no reset applies): without it axe `link-in-text-block` fails. Tailwind's preflight removes the default underline.
+- **AC14 axe run excludes the fixed mobile CTA bar (`div.fixed.bottom-0`).** At 375px axe reports `region` (moderate) for it. It lives in `src/components/layout` (off limits, AC17). Needs a landmark wrapper in a later layout change.
+- **AC5 artifacts are saved locally in `docs/plans/artifacts/ui-primitives/` but not committed** (instruction: never commit screenshots). Missing design-only differences: KS nests heroes in a 1160px column, so the Japanese hero title wraps one line earlier than the full-width design; Latin glyphs are not comparable (design render falls back to Arial). The Photo-with-`src` box looks blank in the full-page shot only because the image is lazy-loaded; it loads (naturalWidth 279) once scrolled into view.
+- **AC4 compares only the visible layers of `box-shadow`** (Tailwind adds four transparent ring layers).
+- **AC2 manual 404 check (done):** `NEXT_PUBLIC_SITE_URL=http://localhost:3001 next start -p 3001` without the flag returned 404 for `/kitchen-sink` and `/en/kitchen-sink`.
+- **Tests:** unit tests written first and failed on the missing modules; `e2e/primitives.spec.ts` was written after the primitives and page existed and fixed until green (it could not fail first without the page).
