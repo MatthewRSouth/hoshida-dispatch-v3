@@ -40,6 +40,12 @@
   --color-dot-mint: #6fd9a8;
   --color-dot-lilac: #b3a3ff;
 
+  /* Hire-step dots (Teachers; Curriculum's lesson flow reuses them) */
+  --color-step-peach: #ffd3c4;
+  --color-step-sky: #c9e8ff;
+  --color-step-mint: #c8f1dd;
+  --color-step-lilac: #e2daff;
+
   /* Seasons: band / tint */
   --color-spring: #ff8fb1;
   --color-spring-tint: #ffe9f0;
