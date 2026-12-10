@@ -113,7 +113,8 @@ None.
 - **Hero bubble and sticker as decorative (`aria-hidden`).** The bubble is a photo slot. Default: decorative now, and `alt=""` when Phase 7 adds the image, since the hero photo carries the meaning. OK?
 
 ## Deviations
-- **Line-height fix outside the plan's file list:** Tailwind's named `text-sm/base/lg` set a line-height that the design inherits as 1.75, which made sections 4-19px shorter than the design. The new sections use arbitrary px sizes, and two shared primitives got the same one-class fix: `SectionHeading` eyebrow (`text-sm` to `text-[14px]`) and `CtaBand` lead (`text-base` to `text-[16px]`). Section heights now match the design exactly at 1440 and 375, ja and en.
+- **Line-height fix outside the plan's file list:** Tailwind's named `text-sm/base/lg` set a line-height that the design inherits as 1.75, which made sections 4-19px shorter than the design. The new sections use arbitrary px sizes, and two shared primitives got the same one-class fix: `SectionHeading` eyebrow (`text-sm` to `text-[14px]`) and `CtaBand` lead (`text-base` to `text-[16px]`). Spacing now matches the design; the remaining 5-31px height differences come from text wrapping (Zen Maru vs fallback fonts in the design render), per the verify report.
+- **New shared file outside the plan list:** `src/components/sections/more-link.tsx` (the 44px inline "more" link used by FeatureGrid and VoiceCard).
 - **AC13:** `animate-floaty-slow` also computes to `animation-name: floaty` (its keyframes are shared), so the test asserts `floaty` for all three, `none` under reduced motion.
 - **AC11:** Next prints the site root canonical as `http://localhost:3000` (no trailing slash); the test compares normalised URLs.
 - **Feature/page-card grids** are `<ul>/<li>` (semantic lists), the card styles sit on the `li` / inner `a`.

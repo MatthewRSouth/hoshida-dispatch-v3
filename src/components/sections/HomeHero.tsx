@@ -74,7 +74,7 @@ export function HomeHero({
           {/* Decorative: the blob photo carries the meaning. Hidden at 600px and below. */}
           <div
             aria-hidden="true"
-            className="absolute top-0 right-0 hidden animate-floaty [--r:6deg] min-[601px]:block"
+            className="absolute top-0 right-0 hidden animate-floaty [--r:6deg] min-[601px]:flex"
           >
             <Photo
               tone="blue"
