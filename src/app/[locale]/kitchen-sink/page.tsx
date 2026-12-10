@@ -146,7 +146,7 @@ export default async function KitchenSinkPage() {
             home={t('faq.home')}
             crumbLabel={t('kitchenSink.crumbLabelAlt')}
             crumb={t('faq.crumb')}
-            eyebrow="FAQ"
+            eyebrow={t('kitchenSink.eyebrowFaq')}
             title={t('faq.title')}
             lead={t('faq.lead')}
           />

@@ -64,7 +64,7 @@ const seasonTint: Record<Season, string> = {
 /** ARIA tabs: roving tabindex, arrow/Home/End keys, selection follows focus. All panels are rendered; inactive ones are `hidden`. */
 export function Tabs({ label, items, variant = 'pill', defaultIndex = 0, panelClassName }: TabsProps) {
   const baseId = useId()
-  const [selected, setSelected] = useState(defaultIndex)
+  const [selected, setSelected] = useState(() => Math.min(Math.max(defaultIndex, 0), items.length - 1))
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const tabId = (item: TabItem): string => `${baseId}-tab-${item.id}`

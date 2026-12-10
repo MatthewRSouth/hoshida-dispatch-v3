@@ -1,6 +1,6 @@
 # UI primitives
 
-**Status:** Implemented
+**Status:** Verified
 **Slug:** ui-primitives
 **Date:** 2026-12-10
 
@@ -174,6 +174,7 @@ None. `next/image`, React `useId` and next-intl are already installed.
 - `TEACHERS & SAFETY`-style English eyebrows aren't in `messages/*.json` yet. Default: Phase 4 adds them per page as `<ns>.eyebrow`, identical in both files, rendered with `lang="en"` on Japanese pages. Phase 3 needs none.
 
 ## Deviations
+- **Review nits applied:** FAQ eyebrow moved to `kitchenSink.eyebrowFaq`; Tabs clamps an out-of-range `defaultIndex`. Left for Phase 4: `panelFocusable` option, id charset note, Photo `priority` → `preload` rename. Scope `ENABLE_KITCHEN_SINK` to Preview only in Vercel if it's ever set.
 - **CtaBand heading is `clamp(22px,2.4vw,30px)`, not 2.6vw/32.** The Teachers, Curriculum and HowItWorks bands use 2.4vw/30; only Main uses 2.6vw/32 (with its 36/52 padding). The AC5 comparison element (Teachers) wins; Phase 4 decides Main.
 - **`kitchenSink.eyebrow` key added** (`TEACHERS & SAFETY`, same in both files): SectionHeading/PageHero demos need eyebrow text and the plan's key list had none. Rendered with `lang="en"`.
 - **Season tab `ariaLabel` not used on KS.** The design's `春 (4・5月／3月)` fails axe `label-content-name-mismatch` (serious) because the visible text also shows the events line. The prop stays, documented to include all visible text. Phase 4 should drop it or include the note.
