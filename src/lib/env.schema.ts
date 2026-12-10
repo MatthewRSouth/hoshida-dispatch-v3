@@ -31,12 +31,26 @@ const envSchema = z.object({
 export type Env = z.infer<typeof envSchema>
 
 /**
+ * On Vercel Preview deployments, when NEXT_PUBLIC_SITE_URL isn't set, use the
+ * branch's stable preview URL (VERCEL_BRANCH_URL, a hostname set by Vercel).
+ * Production and local builds still have to set it explicitly.
+ */
+export function withPreviewSiteUrl(
+  source: Record<string, string | undefined>,
+): Record<string, string | undefined> {
+  const isUnset = !source.NEXT_PUBLIC_SITE_URL
+  const branchHost = source.VERCEL_BRANCH_URL
+  if (!isUnset || source.VERCEL_ENV !== 'preview' || !branchHost) return source
+  return { ...source, NEXT_PUBLIC_SITE_URL: `https://${branchHost}` }
+}
+
+/**
  * Validates an environment object. On failure it throws an Error that lists
  * only the names of the failing variables, never their values, so a secret
  * cannot leak through build or runtime logs.
  */
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  const result = envSchema.safeParse(source)
+  const result = envSchema.safeParse(withPreviewSiteUrl(source))
   if (result.success) return result.data
 
   const names = [

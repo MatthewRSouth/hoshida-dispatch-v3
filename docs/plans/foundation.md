@@ -77,7 +77,7 @@ Run e2e against a production build (`next build && next start`) with `NEXT_PUBLI
 - [x] **AC30:** `@axe-core/playwright` reports no serious/critical violations on `/` and `/en` at 1440px, and at 375px with the menu open.
 
 ## Needs Matthew (not ACs: needs his accounts)
-- **Vercel:** the existing project builds a Preview for every push to `redesign`. Set `NEXT_PUBLIC_SITE_URL` for **Preview** (the build fails without it, by design: AC4). Turn on Deployment Protection for Previews. Production env is untouched until launch.
+- **Vercel:** the existing project builds a Preview for every push to `redesign`. Previews derive `NEXT_PUBLIC_SITE_URL` from `VERCEL_BRANCH_URL`; set it for **Production** before launch (the build fails without it, by design: AC4). Turn on Deployment Protection for Previews. Production env is untouched until launch.
 - **Node:** the branch's `package.json` sets `engines.node: ">=22.12"`, which Vercel honours per deployment. Don't change the project-wide Node setting (it would also apply to `main`).
 - Run securityheaders.com on the Preview URL. Expect a warning about the `unsafe-inline` baseline until Phase 9.
 - Watch the first CI run. Turn on branch protection requiring CI on `redesign` and `main` (SECURITY.md §1). Turn on Dependabot security updates and secret scanning in repo settings.
@@ -209,6 +209,7 @@ Removed: `resend` (back in Phase 5), `autoprefixer`, `postcss`, `tailwindcss@3`,
 - ~~**Phone number**~~ Resolved: Matthew confirmed 070-1877-7490.
 
 ## Deviations
+- **Vercel Preview URL fallback:** the first preview build failed because `NEXT_PUBLIC_SITE_URL` wasn't set for Preview (AC4 working as designed). `parseEnv` now falls back to `https://$VERCEL_BRANCH_URL` when `VERCEL_ENV=preview` and the var is unset. Production and local builds still fail without it.
 - **After approval (865960c):** Matthew confirmed 070-1877-7490 and 念法幼稚園 / Nenpo Kindergarten. AC20's e2e now asserts `tel:07018777490`; the placeholder fallback is covered only by `src/lib/site.test.ts`.
 - **Review follow-ups:** the language switcher sends `/parent-hub` to `/en` (ja-only route) instead of a 404; Playwright's webServer skips the second build in CI; `.github/dependabot.yml` added (npm + actions, weekly, into `redesign`); a test checks every nav/footer key maps to a route; the 3 action SHAs were confirmed against their tags with `git ls-remote`.
 - **`NavLinks.tsx` added** (`'use client'`). The desktop nav needs the current pathname for `aria-current` (AC14), which a Server Component cannot read. Header stays a Server Component.

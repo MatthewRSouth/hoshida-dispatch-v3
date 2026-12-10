@@ -47,4 +47,24 @@ describe('parseEnv', () => {
     }
     expect(message).not.toContain(secret)
   })
+
+  it('AC4: on Vercel Preview, falls back to the branch URL when unset', () => {
+    const env = parseEnv({ VERCEL_ENV: 'preview', VERCEL_BRANCH_URL: 'app-git-feat-x.vercel.app' })
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe('https://app-git-feat-x.vercel.app')
+  })
+
+  it('AC4: an explicit NEXT_PUBLIC_SITE_URL wins on Preview', () => {
+    const env = parseEnv({
+      VERCEL_ENV: 'preview',
+      VERCEL_BRANCH_URL: 'app-git-feat-x.vercel.app',
+      NEXT_PUBLIC_SITE_URL: 'https://preview.example.com',
+    })
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe('https://preview.example.com')
+  })
+
+  it('AC4: production still fails when unset', () => {
+    expect(() =>
+      parseEnv({ VERCEL_ENV: 'production', VERCEL_BRANCH_URL: 'app-git-main.vercel.app' }),
+    ).toThrow(/NEXT_PUBLIC_SITE_URL/)
+  })
 })
