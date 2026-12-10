@@ -70,7 +70,7 @@ These block launch, not the build. Start them now so they're ready by Phase 7.
 
 ## Phase 3 — UI primitives
 
-**Do** — build and visually check in a throwaway `/[locale]/_kitchen-sink` page (delete before launch):
+**Do** — build and visually check in a throwaway `/[locale]/kitchen-sink` page (gated by `ENABLE_KITCHEN_SINK`; delete before launch):
 `Button` (primary coral / secondary outline / dark), `Pill`, `SectionHeading` (eyebrow + h2 + lead), `PageHero` (breadcrumb + eyebrow + h1 + lead + photo), `Photo` (placeholder ↔ next/image), `FactsStrip`, `CtaBand`, `Tabs` (ARIA tabs, keyboard), `Accordion`.
 
 **Prompt**
@@ -137,7 +137,7 @@ For each page, the design file and its messages namespace:
 
 **Do**
 - `generateMetadata` on every page: title, description, `alternates.languages` (ja, en, x-default), Open Graph.
-- `app/sitemap.ts` (both locales), `app/robots.ts`, `opengraph-image.tsx` in the Sunny Pop style.
+- `app/sitemap.ts` (both locales; exclude `/kitchen-sink`), `app/robots.ts`, `opengraph-image.tsx` in the Sunny Pop style.
 - JSON-LD `Organization` / `EducationalOrganization` on Home.
 - `public/.well-known/security.txt`; keep `images.remotePatterns` empty.
 - `next.config.ts` redirects (301) from old URLs, e.g. `/schools` → `/how-it-works`.
@@ -184,4 +184,4 @@ For each page, the design file and its messages namespace:
 - [ ] Merge to `main`, confirm production deploy on hoshidadispatch.com.
 - [ ] Submit the sitemap in Google Search Console; check both locales are indexed.
 - [ ] Send a real test inquiry from your phone.
-- [ ] Delete the kitchen-sink page.
+- [ ] Delete the `/[locale]/kitchen-sink` page (gated by `ENABLE_KITCHEN_SINK`).

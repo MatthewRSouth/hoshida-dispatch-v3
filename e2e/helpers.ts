@@ -7,3 +7,6 @@ export const ALL_URLS: string[] = [
   '/en',
   ...SUB_ROUTES.map((route) => `/en${route}`),
 ]
+
+/** The dev-only UI kitchen sink (ENABLE_KITCHEN_SINK=1). Kept out of ALL_URLS: it is not a real page. */
+export const KS_URLS = ['/kitchen-sink', '/en/kitchen-sink'] as const
