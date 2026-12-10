@@ -1,6 +1,6 @@
 # Home page
 
-**Status:** Reviewed
+**Status:** Approved (Matthew, 2026-12-10, defaults for open questions)
 **Slug:** home-page
 **Date:** 2026-12-10
 
