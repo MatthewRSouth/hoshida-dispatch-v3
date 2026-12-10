@@ -12,7 +12,7 @@ These block launch, not the build. Start them now so they're ready by Phase 7.
 
 - [ ] **Decide where the code lives.** Recommended: a `redesign` branch in the existing site repo, so Vercel gives a preview URL per push and the domain stays put. (A fresh repo also works — then re-point the Vercel project at launch.)
 - [ ] **List the current site's URLs** (e.g. `/schools`, `/teachers`) so we can 301-redirect them (Phase 6). If the old `/teachers` page is a *teacher-recruitment* page, tell Claude — the new 講師と安心 page would then use a different slug (e.g. `/our-teachers`).
-- [ ] **Ask Ninpo School** for (a) permission to name them and show lesson photos, (b) a 2–3 sentence quote from the 園長 or a teacher. All five reviewers said this is the single biggest trust boost.
+- [ ] **Ask 念法幼稚園 (Nenpo Kindergarten)** for (a) permission to name them and show lesson photos, (b) a 2–3 sentence quote from the 園長 or a teacher. All five reviewers said this is the single biggest trust boost.
 - [ ] **Fill the facts** in `docs/CONTENT-TODO.md` (area, phone, reply time, class-size cap, contract type, background checks, teacher profiles…).
 - [ ] **Photos:** go through the shot list in `docs/CONTENT-TODO.md`. Only photos with written parental consent. Landscape 4:3 or 16:10, at least 1600px wide.
 - [ ] **Brochure PDF** for the 資料請求 option (can come later — the form can email "we'll send it shortly" until then).
@@ -154,7 +154,7 @@ For each page, the design file and its messages namespace:
 **Do**
 - Replace every `[placeholder]` in `messages/*.json` using `docs/CONTENT-TODO.md`. Search for `[` in both files when done — zero matches before launch (except genuine brackets).
 - Add photos to `public/images/…` (WebP/AVIF, ≤ 300 KB each), wire them into `Photo` with Japanese + English `alt`.
-- Replace the Hoshida-only voices block on Home with the **Ninpo quote** once you have it (keep Hoshida voices as supporting proof on /teachers).
+- Replace the Hoshida-only voices block on Home with the **念法幼稚園 quote** once you have it (keep Hoshida voices as supporting proof on /teachers).
 - Add the brochure PDF and link it from the auto-reply.
 
 **Checks**

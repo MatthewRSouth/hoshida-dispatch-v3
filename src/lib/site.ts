@@ -10,6 +10,9 @@ export const routes = {
   contact: '/contact',
 } as const satisfies Record<RouteKey, string>
 
+/** Routes that exist only in Japanese. The language switcher sends the other locale to its home page. */
+export const jaOnlyRoutes: readonly string[] = ['/parent-hub']
+
 /** Every "free trial lesson" CTA points here. next-intl adds the /en prefix. */
 export const trialHref = '/contact?type=trial'
 

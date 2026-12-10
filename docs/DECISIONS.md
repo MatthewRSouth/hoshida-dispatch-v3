@@ -31,7 +31,7 @@ Checked December 2026. Re-check versions when you scaffold.
 - Prices are not published — "contact for a quote" everywhere.
 - The main call to action is the **free trial lesson**; brochure and pricing are secondary.
 - Hoshida testimonials are labelled as coming from the parent school (母体校), never presented as client reviews. The child's testimonial was dropped.
-- Ninpo School is shown as the current client (permission + quote still needed).
+- 念法幼稚園 (Nenpo Kindergarten) is shown as the current client (permission + quote still needed).
 - December's event is 「発表会・季節の会」, June's card is a 「ありがとうカード」 (no 父の日), and Halloween is a mask parade with no candy.
 - 0〜2歳 lessons are 10–15 minutes per room, before meals and naps.
 

@@ -1,6 +1,6 @@
 # Foundation: in-place upgrade, i18n routing, layout shell, security headers
 
-**Status:** Implemented
+**Status:** Verified
 **Slug:** foundation
 **Date:** 2026-12-10
 
@@ -80,7 +80,7 @@ Run e2e against a production build (`next build && next start`) with `NEXT_PUBLI
 - **Vercel:** the existing project builds a Preview for every push to `redesign`. Set `NEXT_PUBLIC_SITE_URL` for **Preview** (the build fails without it, by design: AC4). Turn on Deployment Protection for Previews. Production env is untouched until launch.
 - **Node:** the branch's `package.json` sets `engines.node: ">=22.12"`, which Vercel honours per deployment. Don't change the project-wide Node setting (it would also apply to `main`).
 - Run securityheaders.com on the Preview URL. Expect a warning about the `unsafe-inline` baseline until Phase 9.
-- Watch the first CI run. Turn on branch protection requiring CI on `redesign` and `main` (SECURITY.md §1).
+- Watch the first CI run. Turn on branch protection requiring CI on `redesign` and `main` (SECURITY.md §1). Turn on Dependabot security updates and secret scanning in repo settings.
 - **Separate from this plan:** `main` (production) runs `next@14.2.5`, which has published security advisories fixed in later 14.2.x releases. A one-line bump PR to `main` is recommended now, not at launch.
 
 ## Approach
@@ -206,9 +206,11 @@ Removed: `resend` (back in Phase 5), `autoprefixer`, `postcss`, `tailwindcss@3`,
   - Nonce CSP with all pages dynamic, plus the old CSP kept as an enforced baseline until Phase 9.
   - No Accept-Language or cookie locale detection: `/` is always Japanese (AC12).
 - **How do parents reach the Parent Hub?** The old nav and footer linked to it; the new design has no slot. Default for this PR: no link, direct URL only. Say if you want a footer link (a new message key in both languages).
-- **Phone number:** the old site shows `070-1877-7490`, while `footer.phoneTel` is still a placeholder. Is that the number to use? (Not filled in without your OK.)
+- ~~**Phone number**~~ Resolved: Matthew confirmed 070-1877-7490.
 
 ## Deviations
+- **After approval (865960c):** Matthew confirmed 070-1877-7490 and 念法幼稚園 / Nenpo Kindergarten. AC20's e2e now asserts `tel:07018777490`; the placeholder fallback is covered only by `src/lib/site.test.ts`.
+- **Review follow-ups:** the language switcher sends `/parent-hub` to `/en` (ja-only route) instead of a 404; Playwright's webServer skips the second build in CI; `.github/dependabot.yml` added (npm + actions, weekly, into `redesign`); a test checks every nav/footer key maps to a route; the 3 action SHAs were confirmed against their tags with `git ls-remote`.
 - **`NavLinks.tsx` added** (`'use client'`). The desktop nav needs the current pathname for `aria-current` (AC14), which a Server Component cannot read. Header stays a Server Component.
 - **`Messages` type is `typeof ja` with arrays collapsed to `never`** (`src/global.d.ts`, AC23). With plain `typeof ja`, next-intl's key type widens to `string` (it recurses into array members), so `t('header.doesNotExist')` compiled and the `@ts-expect-error` was unused. Arrays are read with `t.raw()` and cast to `LinkItem[]` (`src/lib/site.ts`), as CLAUDE.md already says.
 - **Language switcher uses `getPathname` + `next/link`, not `<Link locale>`.** next-intl forces a `/ja` prefix when `locale` is passed, which then redirects (AC13/AC10: no `/ja` ever shows).

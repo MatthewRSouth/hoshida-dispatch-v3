@@ -24,3 +24,13 @@ describe('messages', () => {
     expect(shape(en)).toEqual(shape(ja))
   })
 })
+
+describe('link keys', () => {
+  it('every header.nav and footer.links key maps to a route', async () => {
+    const { routes } = await import('../lib/site')
+    for (const messages of [ja, en]) {
+      const items = [...messages.header.nav, ...messages.footer.links] as { key: string }[]
+      for (const item of items) expect(Object.keys(routes)).toContain(item.key)
+    }
+  })
+})

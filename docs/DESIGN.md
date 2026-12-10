@@ -77,7 +77,7 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 
 ### Sections (by page)
 
-**Home** (`home.*`): Hero (eyebrow pill, h1 with white tilted highlight, lead, 2 CTAs, note, blob photo + bubble + "えいごって、たのしい！" sticker, floating star) → FactsStrip → About (photo + 2 paragraphs) → FeatureGrid (4 cards: photo, number dot, title, text, "詳しく →" link) → Proof (ClientCard for Ninpo + featured VoiceCard with link to /teachers) → PageCards (4 linked cards) → CtaBand.
+**Home** (`home.*`): Hero (eyebrow pill, h1 with white tilted highlight, lead, 2 CTAs, note, blob photo + bubble + "えいごって、たのしい！" sticker, floating star) → FactsStrip → About (photo + 2 paragraphs) → FeatureGrid (4 cards: photo, number dot, title, text, "詳しく →" link) → Proof (ClientCard for 念法幼稚園 + featured VoiceCard with link to /teachers) → PageCards (4 linked cards) → CtaBand.
 
 **Teachers** (`teachers.*`): PageHero (mint) → Who (2 paragraphs + trust FactsStrip) → TeacherCards (3, with message bubble) → HireSteps (5 numbered rows) → SafetyGrid (6 cards, green ticks) → Voices (2, labelled 母体校) → CtaBand.
 

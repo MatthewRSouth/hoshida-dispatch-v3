@@ -9,7 +9,7 @@ Everything in `[square brackets]` in `messages/ja.json` is a placeholder for a r
 | Fact | Placeholder | Notes | Your answer |
 |---|---|---|---|
 | 対応エリア (service area) | [大阪府○○市・○○市] |  | |
-| 電話番号 / 受付時間 | [06-XXXX-XXXX] / 平日 [9:00〜17:00] |  | |
+| 電話番号 / 受付時間 | 070-1877-7490 / 平日 [9:00〜17:00] |  | |
 | 返信までの日数 | [2]営業日以内 |  | |
 | 体験レッスンの長さ | [30]分（0〜2歳児 [15]分） |  | |
 | 最短開始 | 最短[2]週間 |  | |
@@ -116,8 +116,8 @@ Key paths are inside `messages/ja.json` (same path in `en.json`).
 
 ### よくある質問 (/faq) — `faq`
 
-- [ ] `faq.phone` — 電話：[06-XXXX-XXXX]
-- [ ] `faq.phoneTel` — [06XXXXXXXX]
+- [ ] `faq.phone` — 電話：070-1877-7490
+- [ ] `faq.phoneTel` — 07018777490
 - [ ] `faq.cats[0].items[1].a` — 英語で進めるのが基本です。必要なときは[日本語でも声をかけ]、子どもたちが安心して参加できるようにしています。
 - [ ] `faq.cats[0].items[3].a` — 1クラス[○]名程度まで対応します。人数が多い場合はグループに分けて実施します。
 - [ ] `faq.cats[0].items[6].a` — 発表会や季節の会への参加も承ります（[要相談]）。
@@ -139,18 +139,18 @@ Key paths are inside `messages/ja.json` (same path in `en.json`).
 - [ ] `contact.thanksBodies[0]` — [2]営業日以内に、体験レッスンの日程をご相談するご連絡をいたします。
 - [ ] `contact.thanksBodies[1]` — [2]営業日以内に、お見積もりについてご連絡いたします。
 - [ ] `contact.thanksBodies[3]` — [2]営業日以内に担当者よりご連絡いたします。
-- [ ] `contact.phone` — [06-XXXX-XXXX]
-- [ ] `contact.phoneTel` — [06XXXXXXXX]
+- [ ] `contact.phone` — 070-1877-7490
+- [ ] `contact.phoneTel` — 07018777490
 - [ ] `contact.phoneHours` — 平日 [9:00〜17:00]
 - [ ] `contact.next[0]` — 担当者より、[2]営業日以内にご連絡します
 - [ ] `contact.policy[5].v` — [運営会社名] 個人情報担当 [メールアドレス]
 
 ### 共通フッター — `footer`
 
-- [ ] `footer.phoneTel` — [06XXXXXXXX]
+- [ ] `footer.phoneTel` — 07018777490
 - [ ] `footer.company[0].v` — [運営会社名]（星田インターナショナルスクール）
 - [ ] `footer.company[1].v` — [大阪府○○市○○ 0-0-0]
-- [ ] `footer.company[2].v` — [06-XXXX-XXXX]（平日 [9:00〜17:00]）
+- [ ] `footer.company[2].v` — 070-1877-7490（平日 [9:00〜17:00]）
 - [ ] `footer.company[3].v` — [○○○○年]
 - [ ] `footer.company[4].v` — [業務委託]（[労働者派遣の場合：許可番号]）
 

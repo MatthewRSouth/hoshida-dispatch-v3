@@ -20,7 +20,8 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // e2e runs against a production build: the nonce CSP and headers differ in dev.
   webServer: {
-    command: 'npm run build && npm run start',
+    // CI already runs `npm run build` as its own step.
+    command: process.env.CI ? 'npm run start' : 'npm run build && npm run start',
     url: BASE_URL,
     reuseExistingServer: false,
     timeout: 300_000,

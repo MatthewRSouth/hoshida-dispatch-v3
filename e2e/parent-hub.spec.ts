@@ -67,4 +67,9 @@ test.describe('AC24: Parent Hub', () => {
   test('/en/parent-hub is 404', async ({ request }) => {
     expect((await request.get('/en/parent-hub')).status()).toBe(404)
   })
+
+  test('the EN switcher goes to the English home page, not a 404', async ({ page }) => {
+    await page.goto('/parent-hub')
+    await expect(page.locator('header a[hreflang="en"]').first()).toHaveAttribute('href', '/en')
+  })
 })
