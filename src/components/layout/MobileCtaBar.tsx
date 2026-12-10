@@ -29,7 +29,11 @@ export function MobileCtaBar() {
   const tel = telHref(t('phoneTel'))
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t-[3px] border-ink bg-cream px-3 py-2.5 nav:hidden">
+    <div
+      role="region"
+      aria-label={t('barLabel')}
+      className="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t-[3px] border-ink bg-cream px-3 py-2.5 nav:hidden"
+    >
       {tel ? (
         <a href={tel} className={callClass}>
           <PhoneIcon />

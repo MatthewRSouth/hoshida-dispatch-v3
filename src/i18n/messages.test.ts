@@ -33,4 +33,19 @@ describe('link keys', () => {
       for (const item of items) expect(Object.keys(routes)).toContain(item.key)
     }
   })
+
+  it('AC6: every home.features and home.pageCards item has a route key', async () => {
+    const { routes } = await import('../lib/site')
+    const expected = {
+      features: ['how', 'teachers', 'teachers', 'curriculum'],
+      pageCards: ['teachers', 'curriculum', 'how', 'faq'],
+    }
+    for (const messages of [ja, en]) {
+      expect(messages.home.features.map((f) => f.key)).toEqual(expected.features)
+      expect(messages.home.pageCards.map((f) => f.key)).toEqual(expected.pageCards)
+      for (const item of [...messages.home.features, ...messages.home.pageCards]) {
+        expect(Object.keys(routes)).toContain(item.key)
+      }
+    }
+  })
 })

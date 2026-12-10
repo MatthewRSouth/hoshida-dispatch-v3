@@ -16,6 +16,9 @@ export const jaOnlyRoutes: readonly string[] = ['/parent-hub']
 /** Every "free trial lesson" CTA points here. next-intl adds the /en prefix. */
 export const trialHref = '/contact?type=trial'
 
+/** Every "request a brochure" CTA points here. */
+export const brochureHref = '/contact?type=brochure'
+
 /**
  * Builds a `tel:` link, or returns null while the number is still a
  * `[placeholder]` (so the UI can fall back instead of linking to a dead number).

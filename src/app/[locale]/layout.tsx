@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { Zen_Maru_Gothic } from 'next/font/google'
 import { notFound } from 'next/navigation'
@@ -9,6 +10,7 @@ import { Header } from '@/components/layout/Header'
 import { MobileCtaBar } from '@/components/layout/MobileCtaBar'
 import { SkipLink } from '@/components/layout/SkipLink'
 import { routing } from '@/i18n/routing'
+import { env } from '@/lib/env'
 import '../globals.css'
 
 const zenMaru = Zen_Maru_Gothic({
@@ -22,6 +24,11 @@ const zenMaru = Zen_Maru_Gothic({
 
 export function generateStaticParams(): { locale: string }[] {
   return routing.locales.map((locale) => ({ locale }))
+}
+
+/** Makes the relative canonical and hreflang URLs in page metadata absolute. */
+export function generateMetadata(): Metadata {
+  return { metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL) }
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

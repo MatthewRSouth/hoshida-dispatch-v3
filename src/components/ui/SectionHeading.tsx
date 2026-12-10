@@ -47,7 +47,7 @@ export function SectionHeading({
   return (
     <div className={cx('max-w-[760px]', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && (
-        <p lang={eyebrowLang} className={cx('mb-2 text-sm font-bold tracking-[0.1em]', eyebrowTones[eyebrowTone])}>
+        <p lang={eyebrowLang} className={cx('mb-2 text-[14px] font-bold tracking-[0.1em]', eyebrowTones[eyebrowTone])}>
           {eyebrow}
         </p>
       )}

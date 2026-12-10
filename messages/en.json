@@ -39,31 +39,31 @@
     "featLead": "Fun for the children. Peace of mind and no extra work for your staff.",
     "features": [
       {
+        "key": "how",
         "t": "No extra work for your staff",
         "d": "Teachers prepare materials, lesson plans and crafts, and tidy up, all around your curriculum and schedule.",
         "p": "Photo: English time in the children’s own classroom",
-        "href": "HowItWorks.dc.html",
         "more": "See a day with us"
       },
       {
+        "key": "teachers",
         "t": "Working early-years teachers",
         "d": "Every teacher currently teaches young-learner classes at Hoshida International School.",
         "p": "Photo: teacher kneeling to chat with a child",
-        "href": "Teachers.dc.html",
         "more": "Meet the teachers"
       },
       {
+        "key": "teachers",
         "t": "Same teacher, every time",
         "d": "One teacher stays with your school. If they’re ever absent, a [Hoshida teacher] covers.",
         "p": "Photo: a child high-fiving the teacher",
-        "href": "Teachers.dc.html",
         "more": "Our safety commitments"
       },
       {
+        "key": "curriculum",
         "t": "Fits your school year",
         "d": "Themes follow your events, from Children’s Day and Tanabata to Setsubun.",
         "p": "Photo: kids making Tanabata decorations",
-        "href": "Curriculum.dc.html",
         "more": "See the curriculum"
       }
     ],
@@ -79,25 +79,25 @@
     "pagesLead": "Start wherever you like.",
     "pageCards": [
       {
-        "href": "Teachers.dc.html",
+        "key": "teachers",
         "title": "Teachers & safety",
         "desc": "Who comes to your school, how we hire and train, and how we keep children safe.",
         "p": "Photo: a smiling teacher"
       },
       {
-        "href": "Curriculum.dc.html",
+        "key": "curriculum",
         "title": "Curriculum",
         "desc": "Goals by age, a lesson step by step, and themes through the year.",
         "p": "Photo: picture-book time"
       },
       {
-        "href": "HowItWorks.dc.html",
+        "key": "how",
         "title": "How it works & pricing",
         "desc": "From trial lesson to first day, a day with us, and pricing.",
         "p": "Photo: a trial lesson"
       },
       {
-        "href": "Faq.dc.html",
+        "key": "faq",
         "title": "FAQ",
         "desc": "Substitutes, class teachers, contracts, photos and more.",
         "p": "Photo: teacher meeting school staff"
@@ -105,7 +105,9 @@
     ],
     "bandTitle": "See how your children react, with a free trial lesson.",
     "bandLead": "[30] minutes, free, no preparation needed from your staff.",
-    "metaTitle": "Hoshida Dispatch | English teachers for kindergartens & nurseries"
+    "metaTitle": "Hoshida Dispatch | English teachers for kindergartens & nurseries",
+    "introEyebrow": "ABOUT",
+    "metaDescription": "Early-years teachers from Hoshida International School visit kindergartens, nurseries and early-childhood centres. Teachers bring all materials and lesson plans. Free trial lessons available."
   },
   "teachers": {
     "skip": "Skip to content",
@@ -1189,7 +1191,8 @@
         "k": "Contract",
         "v": "[Service contract] ([if worker dispatch: licence no.])"
       }
-    ]
+    ],
+    "barLabel": "Contact us"
   },
   "kitchenSink": {
     "metaTitle": "UI primitives (dev only) — Hoshida Dispatch",

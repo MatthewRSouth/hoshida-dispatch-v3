@@ -70,7 +70,7 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 - **PageHero** — sub-pages: tinted panel with bottom 64px radius, breadcrumb (トップ › 現在のページ), eyebrow, h1, lead, 4:3 photo with 6px white border.
 - **Photo** — `src?`, `alt`, `caption`, `aspect`, `radius`, `tone` (yellow | blue | pink | green | purple). No `src` → striped placeholder (`.ph`, `.ph-*`) showing the caption; with `src` → `next/image`.
 - **FactsStrip** — `<dl>` grid of label/value tiles in a white panel with ink border + `shadow-pop`.
-- **CtaBand** — coral panel, `rounded-band` (40px), 3px ink border, `shadow-pop-lg`, heading + lead + 1–2 buttons.
+- **CtaBand** — coral panel, `rounded-band` (40px), 3px ink border, `shadow-pop-lg`, heading + lead + 1–2 buttons. `size="lg"` (Home): padding 36 / `clamp(22px,5vw,52px)`, heading `clamp(22px,2.6vw,32px)`, 400px text basis; default `md` is unchanged.
 - **Tabs** — pill tabs (white / blue selected with `shadow-pop-sm`) or season cards (band on top, tint background, selected = white + ink border + `shadow-pop-md`). ARIA tabs pattern.
 - **Accordion** — white card, Q circle, +/− icon, ink border when open.
 - **Pill / Badge** — small rounded labels (season, month, "導入園", "ねらい").

@@ -209,8 +209,8 @@ test('AC18: every trial CTA points at /contact?type=trial', async ({ page }) => 
     const hrefs = await page
       .locator('a[href*="type=trial"]')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')))
-    // header CTA, mobile menu, footer, mobile bar
-    expect(hrefs).toHaveLength(4)
+    // header CTA, mobile menu, footer, mobile bar, plus the Home hero and CTA band
+    expect(hrefs).toHaveLength(6)
     for (const href of hrefs) expect(href).toBe(`${prefix}/contact?type=trial`)
   }
 })
