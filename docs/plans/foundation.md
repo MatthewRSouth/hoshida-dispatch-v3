@@ -1,6 +1,6 @@
 # Foundation: in-place upgrade, i18n routing, layout shell, security headers
 
-**Status:** Approved
+**Status:** Implemented
 **Slug:** foundation
 **Date:** 2026-12-10
 
@@ -21,60 +21,60 @@ Replace the live Next.js 14 site's code on the `redesign` branch with the Next.j
 Run e2e against a production build (`next build && next start`) with `NEXT_PUBLIC_SITE_URL=http://localhost:3000`. "The 12 URLs" means `/`, `/teachers`, `/curriculum`, `/how-it-works`, `/faq`, `/contact` and the same six under `/en`.
 
 ### Phase 1: Replace the old site, scaffold
-- [ ] **AC1 (old code out, assets kept):** `git ls-files` lists nothing under `app/`, `components/`, `memory/`, and none of `tailwind.config.ts`, `postcss.config.mjs`, `next.config.mjs` or the four root `*.html` prototypes. `git diff --stat origin/main -- public/ data/ plans/` is empty (`public/images/**`, `public/robots.txt`, `data/teachers.ts`, `plans/*` unchanged).
-- [ ] **AC2 (kit committed, secrets ignored):** `.claude/`, `design/`, `docs/`, `messages/`, `src/app/globals.css`, `.env.example`, `.mcp.json` and `CLAUDE.md` are tracked. `git check-ignore -q .env.local` and `git check-ignore -q .claude/settings.local.json` exit 0; `git check-ignore -v .env.example` prints nothing.
-- [ ] **AC3:** On a clean checkout with `NEXT_PUBLIC_SITE_URL` set, `npm ci`, `npm run lint` (0 warnings), `npm run typecheck`, `npm test` and `npm run build` all exit 0. `npm ci` prints no peer-dependency errors.
-- [ ] **AC4 (error):** With `NEXT_PUBLIC_SITE_URL` unset or not a URL, `npm run build` exits non-zero, its output names `NEXT_PUBLIC_SITE_URL` and prints no env values. Vitest: valid env passes; missing var throws with its name; invalid URL throws; a secret's value never appears in the error message.
-- [ ] **AC5:** `npm audit --audit-level=high` exits 0.
-- [ ] **AC6 (CI):** `.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` and `redesign`. Steps: `npm ci` → `npm audit --audit-level=high` → lint → typecheck → test → build → Playwright (Chromium, with the browser installed in the job). Every `uses:` is pinned to a 40-character commit SHA, `permissions: contents: read`, and the Node version satisfies `engines`.
-- [ ] **AC7 (tokens, font):** On `/` at 1440px, `body` has computed `background-color` `rgb(255, 248, 231)`, `color` `rgb(35, 38, 74)`, and a `font-family` that starts with the next/font Zen Maru Gothic family. The header CTA has background `rgb(255, 122, 89)` and a `box-shadow` containing `0px 4px 0px`. No request goes to `fonts.googleapis.com` or `fonts.gstatic.com`.
-- [ ] **AC8:** Responses for `/`, `/en` and `/parent-hub` have no `X-Powered-By` header.
+- [x] **AC1 (old code out, assets kept):** `git ls-files` lists nothing under `app/`, `components/`, `memory/`, and none of `tailwind.config.ts`, `postcss.config.mjs`, `next.config.mjs` or the four root `*.html` prototypes. `git diff --stat origin/main -- public/ data/ plans/` is empty (`public/images/**`, `public/robots.txt`, `data/teachers.ts`, `plans/*` unchanged).
+- [x] **AC2 (kit committed, secrets ignored):** `.claude/`, `design/`, `docs/`, `messages/`, `src/app/globals.css`, `.env.example`, `.mcp.json` and `CLAUDE.md` are tracked. `git check-ignore -q .env.local` and `git check-ignore -q .claude/settings.local.json` exit 0; `git check-ignore -v .env.example` prints nothing.
+- [x] **AC3:** On a clean checkout with `NEXT_PUBLIC_SITE_URL` set, `npm ci`, `npm run lint` (0 warnings), `npm run typecheck`, `npm test` and `npm run build` all exit 0. `npm ci` prints no peer-dependency errors.
+- [x] **AC4 (error):** With `NEXT_PUBLIC_SITE_URL` unset or not a URL, `npm run build` exits non-zero, its output names `NEXT_PUBLIC_SITE_URL` and prints no env values. Vitest: valid env passes; missing var throws with its name; invalid URL throws; a secret's value never appears in the error message.
+- [x] **AC5:** `npm audit --audit-level=high` exits 0.
+- [x] **AC6 (CI):** `.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` and `redesign`. Steps: `npm ci` → `npm audit --audit-level=high` → lint → typecheck → test → build → Playwright (Chromium, with the browser installed in the job). Every `uses:` is pinned to a 40-character commit SHA, `permissions: contents: read`, and the Node version satisfies `engines`.
+- [x] **AC7 (tokens, font):** On `/` at 1440px, `body` has computed `background-color` `rgb(255, 248, 231)`, `color` `rgb(35, 38, 74)`, and a `font-family` that starts with the next/font Zen Maru Gothic family. The header CTA has background `rgb(255, 122, 89)` and a `box-shadow` containing `0px 4px 0px`. No request goes to `fonts.googleapis.com` or `fonts.gstatic.com`.
+- [x] **AC8:** Responses for `/`, `/en` and `/parent-hub` have no `X-Powered-By` header.
 
 ### Phase 2: i18n routing and layout shell
-- [ ] **AC9:** `GET /` returns 200 with `<html lang="ja">` and the nav label 講師と安心. `GET /en` returns 200 with `<html lang="en">` and "Teachers & safety".
-- [ ] **AC10:** `/ja` redirects to `/`, and `/ja/teachers` to `/teachers`. No `/ja` prefix ever shows.
-- [ ] **AC11:** Each of the 12 URLs returns 200, has exactly one `<h1>` (sub-pages: `<ns>.title`; home: `home.h1a`+`h1b`+`h1c` as plain text), exactly one `<main id="main">` (rendered by the layout, not by pages), and `<title>` = `<ns>.metaTitle` in that locale. `/does-not-exist` and `/en/does-not-exist` return 404.
-- [ ] **AC12:** `/` requested with `Accept-Language: en-US` and no cookies returns 200 Japanese, with no redirect and no `Set-Cookie: NEXT_LOCALE`.
-- [ ] **AC13 (switcher):** On `/teachers`, activating EN goes to `/en/teachers` with `lang="en"`. On `/en/faq`, 日本語 goes to `/faq`. On `/contact?type=trial`, EN goes to `/en/contact?type=trial`. Switcher items are `<a href>` with `hreflang`. The active language has `aria-current="true"` and the blue active style.
-- [ ] **AC14:** On `/curriculum`, the desktop nav link カリキュラム has `aria-current="page"` and the `sun` background, and no other nav link has `aria-current`. On `/`, none has. Nav hrefs are `/teachers`, `/curriculum`, `/how-it-works`, `/faq` (with `/en` in English).
-- [ ] **AC15:** At 1440×900 on `/en`: all 4 nav links share one `offsetTop`, and the header CTA is visible. The menu button and the mobile CTA bar are hidden.
-- [ ] **AC16:** At 1100×800 and 375×800 in both locales: the nav, the header CTA and the brand sub-line are hidden. The menu button (≥44×44px) is visible. The mobile CTA bar is visible and fixed to the viewport bottom.
-- [ ] **AC17 (menu, keyboard only, 375px):**
+- [x] **AC9:** `GET /` returns 200 with `<html lang="ja">` and the nav label 講師と安心. `GET /en` returns 200 with `<html lang="en">` and "Teachers & safety".
+- [x] **AC10:** `/ja` redirects to `/`, and `/ja/teachers` to `/teachers`. No `/ja` prefix ever shows.
+- [x] **AC11:** Each of the 12 URLs returns 200, has exactly one `<h1>` (sub-pages: `<ns>.title`; home: `home.h1a`+`h1b`+`h1c` as plain text), exactly one `<main id="main">` (rendered by the layout, not by pages), and `<title>` = `<ns>.metaTitle` in that locale. `/does-not-exist` and `/en/does-not-exist` return 404.
+- [x] **AC12:** `/` requested with `Accept-Language: en-US` and no cookies returns 200 Japanese, with no redirect and no `Set-Cookie: NEXT_LOCALE`.
+- [x] **AC13 (switcher):** On `/teachers`, activating EN goes to `/en/teachers` with `lang="en"`. On `/en/faq`, 日本語 goes to `/faq`. On `/contact?type=trial`, EN goes to `/en/contact?type=trial`. Switcher items are `<a href>` with `hreflang`. The active language has `aria-current="true"` and the blue active style.
+- [x] **AC14:** On `/curriculum`, the desktop nav link カリキュラム has `aria-current="page"` and the `sun` background, and no other nav link has `aria-current`. On `/`, none has. Nav hrefs are `/teachers`, `/curriculum`, `/how-it-works`, `/faq` (with `/en` in English).
+- [x] **AC15:** At 1440×900 on `/en`: all 4 nav links share one `offsetTop`, and the header CTA is visible. The menu button and the mobile CTA bar are hidden.
+- [x] **AC16:** At 1100×800 and 375×800 in both locales: the nav, the header CTA and the brand sub-line are hidden. The menu button (≥44×44px) is visible. The mobile CTA bar is visible and fixed to the viewport bottom.
+- [x] **AC17 (menu, keyboard only, 375px):**
   - Tab reaches the menu button; its `:focus-visible` outline is 3px solid.
   - Enter opens it: `aria-expanded="true"`, and `aria-controls="mobile-menu"` points to an existing element holding トップ, the 4 nav links and a full-width CTA.
   - Esc closes it: `aria-expanded="false"`, `aria-controls` removed, focus back on the button.
   - Activating a menu link navigates and closes the menu. Resizing to ≥1120px closes it.
-- [ ] **AC18:** Every trial CTA (header, mobile menu, footer, mobile bar) points to `/contact?type=trial` (`/en/contact?type=trial` in en).
-- [ ] **AC19:** The footer contains `footer.about`, 6 locale-aware site-map links to the six routes, the company `<dl>` with 5 rows (`[bracketed]` placeholders verbatim), and the © line.
-- [ ] **AC20:** The mobile-bar call link uses `telHref(footer.phoneTel)`. While `phoneTel` is a `[placeholder]`, it links to the locale's `/contact`, never to a broken `tel:` link. Vitest: `telHref('06-1234-5678')` → `'tel:0612345678'`, `telHref('[06XXXXXXXX]')` → `null`.
-- [ ] **AC21:** On `/`, the first Tab focuses a visible skip link (`home.skip`); Enter moves focus to `#main`.
-- [ ] **AC22:** Vitest asserts `messages/ja.json` and `messages/en.json` have identical key paths and array lengths.
-- [ ] **AC23:** `src/global.d.ts` augments next-intl's `AppConfig` with `Locale` and `Messages` (`typeof ja`). A file with `// @ts-expect-error` on `t('header.doesNotExist')` passes `npm run typecheck`.
+- [x] **AC18:** Every trial CTA (header, mobile menu, footer, mobile bar) points to `/contact?type=trial` (`/en/contact?type=trial` in en).
+- [x] **AC19:** The footer contains `footer.about`, 6 locale-aware site-map links to the six routes, the company `<dl>` with 5 rows (`[bracketed]` placeholders verbatim), and the © line.
+- [x] **AC20:** The mobile-bar call link uses `telHref(footer.phoneTel)`. While `phoneTel` is a `[placeholder]`, it links to the locale's `/contact`, never to a broken `tel:` link. Vitest: `telHref('06-1234-5678')` → `'tel:0612345678'`, `telHref('[06XXXXXXXX]')` → `null`.
+- [x] **AC21:** On `/`, the first Tab focuses a visible skip link (`home.skip`); Enter moves focus to `#main`.
+- [x] **AC22:** Vitest asserts `messages/ja.json` and `messages/en.json` have identical key paths and array lengths.
+- [x] **AC23:** `src/global.d.ts` augments next-intl's `AppConfig` with `Locale` and `Messages` (`typeof ja`). A file with `// @ts-expect-error` on `t('header.doesNotExist')` passes `npm run typecheck`.
 
 ### Carried over from the live site
-- [ ] **AC24 (Parent Hub):** `GET /parent-hub` returns 200 inside the new shell, with `<meta name="robots" content="noindex, nofollow">`, `<title>` "Parent Hub — Hoshida Dispatch", and exactly one `<h1>` ("Parent Hub").
+- [x] **AC24 (Parent Hub):** `GET /parent-hub` returns 200 inside the new shell, with `<meta name="robots" content="noindex, nofollow">`, `<title>` "Parent Hub — Hoshida Dispatch", and exactly one `<h1>` ("Parent Hub").
   - Its visible text matches the old page exactly: header and "Term 1 · April 2026"; the 4 module headings; the 4 news items with dates; "Wednesday", 念法幼稚園, "Mr. Brandon"; the term text; `contact@hoshidadispatch.com` and `070-1877-7490`.
   - Its content wrapper has `lang="en"`. Modules are 1 column at 375px and 2 columns at 1440px.
   - `/en/parent-hub` returns 404. axe reports no serious/critical violations on it at 375px and 1440px.
   - `grep -rE "indigo|terra|cream-dark|cream-deeper|text-muted|font-serif|max-w-site|#[0-9A-Fa-f]{6}" src/app` finds nothing outside `globals.css`.
-- [ ] **AC25 (old URLs):** `GET /schools` returns **301** with `Location: /how-it-works`. `/teachers` returns 200 (AC11). `GET /robots.txt` returns 200 and contains `Disallow: /parent-hub`.
+- [x] **AC25 (old URLs):** `GET /schools` returns **301** with `Location: /how-it-works`. `/teachers` returns 200 (AC11). `GET /robots.txt` returns 200 and contains `Disallow: /parent-hub`.
 
 ### Security headers
-- [ ] **AC26:** `/`, `/en/faq`, `/parent-hub` and one `/_next/static/**.css` asset carry exactly:
+- [x] **AC26:** `/`, `/en/faq`, `/parent-hub` and one `/_next/static/**.css` asset carry exactly:
   - `Strict-Transport-Security: max-age=63072000; includeSubDomains`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`
   - `X-Frame-Options: DENY`
   - `Cross-Origin-Opener-Policy: same-origin`
-- [ ] **AC27 (CSP):** HTML responses carry two policies:
+- [x] **AC27 (CSP):** HTML responses carry two policies:
   - `Content-Security-Policy-Report-Only`: SECURITY.md §5 with `{NONCE}` filled in and `upgrade-insecure-requests` left out (browsers ignore it in Report-Only).
   - An enforcing `Content-Security-Policy` equal to the **old site's policy** (the baseline, so nothing enforced today is lost): `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`, plus `; upgrade-insecure-requests` only when `NEXT_PUBLIC_SITE_URL` is `https:`.
   - Two requests get different nonces, each ≥128 bits, base64.
   - Vitest for the builder: exact production strings for both policies; `isDev: true` adds `'unsafe-eval'` to `script-src` only; `mode: 'enforce'` makes the strict policy the enforcing header, adds `upgrade-insecure-requests` and drops the baseline.
-- [ ] **AC28:** In the raw HTML of `/`, `/en/teachers` and `/parent-hub`, every `<script>` tag has a `nonce` equal to the nonce in that response's Report-Only header.
-- [ ] **AC29:** Over the 12 URLs and `/parent-hub`, no browser console message contains `Content Security Policy`/`Content-Security-Policy`. This still holds after opening the mobile menu and after switching language.
-- [ ] **AC30:** `@axe-core/playwright` reports no serious/critical violations on `/` and `/en` at 1440px, and at 375px with the menu open.
+- [x] **AC28:** In the raw HTML of `/`, `/en/teachers` and `/parent-hub`, every `<script>` tag has a `nonce` equal to the nonce in that response's Report-Only header.
+- [x] **AC29:** Over the 12 URLs and `/parent-hub`, no browser console message contains `Content Security Policy`/`Content-Security-Policy`. This still holds after opening the mobile menu and after switching language.
+- [x] **AC30:** `@axe-core/playwright` reports no serious/critical violations on `/` and `/en` at 1440px, and at 375px with the menu open.
 
 ## Needs Matthew (not ACs: needs his accounts)
 - **Vercel:** the existing project builds a Preview for every push to `redesign`. Set `NEXT_PUBLIC_SITE_URL` for **Preview** (the build fails without it, by design: AC4). Turn on Deployment Protection for Previews. Production env is untouched until launch.
@@ -209,4 +209,17 @@ Removed: `resend` (back in Phase 5), `autoprefixer`, `postcss`, `tailwindcss@3`,
 - **Phone number:** the old site shows `070-1877-7490`, while `footer.phoneTel` is still a placeholder. Is that the number to use? (Not filled in without your OK.)
 
 ## Deviations
-<!-- Filled in by the implementor if reality differed from the plan. -->
+- **`NavLinks.tsx` added** (`'use client'`). The desktop nav needs the current pathname for `aria-current` (AC14), which a Server Component cannot read. Header stays a Server Component.
+- **`Messages` type is `typeof ja` with arrays collapsed to `never`** (`src/global.d.ts`, AC23). With plain `typeof ja`, next-intl's key type widens to `string` (it recurses into array members), so `t('header.doesNotExist')` compiled and the `@ts-expect-error` was unused. Arrays are read with `t.raw()` and cast to `LinkItem[]` (`src/lib/site.ts`), as CLAUDE.md already says.
+- **Language switcher uses `getPathname` + `next/link`, not `<Link locale>`.** next-intl forces a `/ja` prefix when `locale` is passed, which then redirects (AC13/AC10: no `/ja` ever shows).
+- **`connection()` in the root layout** to make every page dynamic (the plan said "every page is dynamic" without naming the mechanism).
+- **`preload: false` on the Zen Maru Gothic font.** With the default, Next emitted ~90 `<link rel=preload>` tags and a huge `Link` header for the Japanese slices.
+- **Mobile menu panel is absolutely positioned under the header** (overlays the page) instead of pushing content down as in the design, so the Server Component Header can hold the button and the client MobileMenu can own button and panel together.
+- **Parent Hub `<em>Hub</em>` uses `text-red`, not `text-coral`.** Coral on cream is about 2.2:1 and fails axe (AC24 requires no serious violations). The decorative bars still map `terra` to `coral`.
+- **Extra tests beyond the plan's list:** `src/lib/ci-workflow.test.ts` (AC6), `src/lib/legacy-tokens.test.ts` (the AC24 grep), `e2e/parent-hub.spec.ts`, `e2e/helpers.ts`. Unit tests were written red-first. The e2e specs were written after the shell worked (they could not fail first for lack of the page), then run green.
+- **`vitest.config.mts`** instead of `.ts` (a `.ts` config in a CommonJS package makes Vite warn).
+- **Playwright config honours `PLAYWRIGHT_CHROME_PATH`.** `cdn.playwright.dev` is blocked in the implementor sandbox, so the suite was run against the installed Google Chrome 158. CI installs Playwright's Chromium as AC6 says.
+- **`.env.local` (git-ignored) with `NEXT_PUBLIC_SITE_URL=http://localhost:3000`** is needed locally: `next typegen` and `next build` load `next.config.ts`, which validates env (AC4), so `npm run typecheck` fails without it.
+- **AC1's `git diff --stat origin/main` was run against local `main`** (no `origin` remote in the sandbox); empty.
+- **AC3 "no peer-dependency errors":** `npm ci` prints `ERESOLVE overriding peer dependency` *warnings* (eslint 10 vs `eslint-plugin-react@7.37`'s peer `^9.7`, pulled in by `eslint-config-next@16.5.1`). Exit code 0, no errors; the reference scaffold has the same warnings. Not fixable without leaving the scaffold's `eslint@^10`.
+- **AC6 was verified by test and review only**: the workflow has not run on GitHub yet (no push from the sandbox).
