@@ -67,6 +67,7 @@ export function PageHero({
     <section aria-labelledby={titleId} className={cx('rounded-b-section pt-8', bg, photo ? 'pb-16' : 'pb-14')}>
       <div className={cx('mx-auto px-5', narrow ? 'max-w-[1000px]' : 'max-w-[1200px]')}>
         <nav aria-label={crumbLabel} className="text-[14px] font-bold">
+          {/* -my = (44 - 24.5) / 2: 44px tap target without growing the 24.5px nav line */}
           <Link href="/" className="-my-[9.75px] inline-flex min-h-11 items-center text-blue-deep underline">
             {home}
           </Link>{' '}

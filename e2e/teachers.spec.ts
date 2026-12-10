@@ -438,7 +438,11 @@ test.describe('AC14: tap targets and breadcrumb', () => {
         expect(heights).toHaveLength(2)
         for (const [name, height] of heights) expect(height, String(name)).toBeGreaterThanOrEqual(43.9)
         const nav = await page.locator('#main nav').boundingBox()
-        expect(Math.abs(nav!.height - 24.5)).toBeLessThanOrEqual(1.5)
+        expect(Math.abs(nav!.height - 24.5)).toBeLessThanOrEqual(1)
+        // h1 top offset within the hero matches the design render (verify report: ja 162/107, en 177/107)
+        const expectedH1Top = width === 1440 ? (url.startsWith('/en') ? 177 : 162) : 107
+        const h1Top = await page.locator('h1').evaluate((el) => el.getBoundingClientRect().top - el.closest('section')!.getBoundingClientRect().top)
+        expect(Math.abs(h1Top - expectedH1Top)).toBeLessThanOrEqual(1)
       })
     }
   }

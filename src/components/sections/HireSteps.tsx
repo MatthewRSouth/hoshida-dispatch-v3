@@ -25,7 +25,7 @@ export function HireSteps({ title, lead, items }: HireStepsProps) {
         <SectionHeading id={HIRE_STEPS_TITLE_ID} title={title} lead={lead} size="md" leading="body" className="mb-9" />
         <ol className="m-0 flex list-none flex-col gap-3 p-0">
           {items.map((item, i) => (
-            <li key={item.t} className="flex items-start gap-[18px] rounded-[24px] bg-cream px-[22px] py-[18px]">
+            <li key={`${i}-${item.t}`} className="flex items-start gap-[18px] rounded-[24px] bg-cream px-[22px] py-[18px]">
               <span
                 aria-hidden="true"
                 className={`flex size-[46px] flex-none items-center justify-center rounded-full text-[19px] font-bold ${dotBgs[i % 5]}`}

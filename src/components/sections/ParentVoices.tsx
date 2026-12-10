@@ -41,7 +41,7 @@ export function ParentVoices({ eyebrow, title, lead, items, children }: ParentVo
         />
         <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">
           {items.map((item, i) => (
-            <figure key={item.r} className="m-0 flex flex-col gap-4 rounded-[34px] bg-white p-7">
+            <figure key={`${i}-${item.r}`} className="m-0 flex flex-col gap-4 rounded-[34px] bg-white p-7">
               {/* The caption comes first so it is the figure's accessible name; the avatar is decorative. */}
               <figcaption className="flex items-center gap-4 text-[17px] font-bold">
                 <div aria-hidden="true" className="flex-none">

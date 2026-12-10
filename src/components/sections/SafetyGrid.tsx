@@ -29,8 +29,8 @@ export function SafetyGrid({ title, lead, items }: SafetyGridProps) {
           className="mb-9"
         />
         <ul className="m-0 grid list-none gap-[18px] p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-          {items.map((item) => (
-            <li key={item.t} className="flex">
+          {items.map((item, i) => (
+            <li key={`${i}-${item.t}`} className="flex">
               <article className="flex w-full flex-col gap-2 rounded-[26px] bg-white px-6 pt-6 pb-[26px]">
                 <div className="flex items-center gap-2.5">
                   <svg

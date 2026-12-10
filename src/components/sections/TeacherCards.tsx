@@ -31,7 +31,7 @@ export function TeacherCards({ title, photo, items }: TeacherCardsProps) {
         <SectionHeading id={TEACHER_CARDS_TITLE_ID} title={title} size="sm" leading="body" className="mb-6" />
         <ul className="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
           {items.map((item, i) => (
-            <li key={item.name} className="flex">
+            <li key={`${i}-${item.name}`} className="flex">
               <article className={`flex w-full flex-col gap-3 rounded-[30px] px-3.5 pt-3.5 pb-6 ${cardBgs[i % 3]}`}>
                 <Photo aspect="1/1" radius="22" tone={photoTones[i % 3]} caption={photo} />
                 <div className="flex flex-col gap-1 px-2.5 text-[15px]">
