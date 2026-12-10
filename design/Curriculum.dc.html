@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カリキュラム｜Hoshida Dispatch</title>
+<meta name="description" content="星田ディスパッチのレッスンの考え方、年齢別カリキュラム、1回のレッスンの流れ、1年の流れ。">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFF8E7}
+a{color:#1F6BD1}a:hover{color:#164F9C}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty2{animation:floaty 6.5s ease-in-out infinite;animation-delay:-2s}
+@media (prefers-reduced-motion: reduce){.floaty,.floaty2{animation:none}}
+@media (max-width: 1120px){.navlinks,.header-cta,.brand-sub{display:none !important}.menu-btn{display:flex !important}.mobile-bar{display:flex !important}body{padding-bottom:76px}}
+@media (max-width: 600px){.hero-bubble{display:none !important}}
+@media (max-width: 420px){.brand-name{font-size:14px !important}.brand-mark{width:34px !important;height:34px !important}.lang-btn{padding:6px 8px !important;font-size:13px !important}.hdr{padding:8px 12px !important;gap:8px !important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#23264A;color:#FFFFFF;padding:10px 16px;border-radius:12px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F6BD1;outline-offset:2px}
+input,textarea,select{font:inherit}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;box-sizing:border-box;font-weight:700;font-size:13px;line-height:1.45;color:#4A4200;background:repeating-linear-gradient(45deg,#FFF3C2 0 12px,#FFEBA6 12px 24px)}
+.ph-blue{color:#123E66;background:repeating-linear-gradient(45deg,#E3F3FF 0 12px,#CFE9FF 12px 24px)}
+.ph-pink{color:#6B1634;background:repeating-linear-gradient(45deg,#FFE9F0 0 12px,#FFD6E3 12px 24px)}
+.ph-green{color:#0F4D33;background:repeating-linear-gradient(45deg,#E3F8EE 0 12px,#CDF1DF 12px 24px)}
+.ph-purple{color:#3A2A80;background:repeating-linear-gradient(45deg,#F1EDFF 0 12px,#E2DAFF 12px 24px)}
+</style>
+</helmet>
+<div style="font-family: 'Zen Maru Gothic', sans-serif; color: #23264A; background: #FFF8E7; line-height: 1.75; overflow-x: clip">
+<a class="skip" href="#main">{{t.skip}}</a>
+<div style="position: sticky; top: 0; z-index: 30">
+<dc-import name="Header" lang="{{lang}}" current="curriculum" on-lang="{{setLang}}" hint-size="100%,68px"></dc-import>
+</div>
+
+<main id="main">
+<section style="background: #DDF1FF; padding: 32px 0 64px; border-radius: 0 0 64px 64px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<nav aria-label="{{t.crumbLabel}}" style="font-size: 14px; font-weight: 700"><a href="Main.dc.html" style="color: #164F9C">{{t.home}}</a> › <span aria-current="page">{{t.crumb}}</span></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; margin-top: 18px">
+<div style="flex: 1 1 440px; min-width: 0">
+<p style="margin: 0 0 8px; font-weight: 700; color: #164F9C; letter-spacing: 0.1em; font-size: 14px">CURRICULUM</p>
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(30px, 4vw, 50px); line-height: 1.35">{{t.title}}</h1>
+<p style="margin: 16px 0 0; font-size: 18px">{{t.lead}}</p>
+</div>
+<div class="ph ph-blue" style="flex: 1 1 360px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 36px; border: 6px solid #FFFFFF; font-size: 14px">{{t.heroPhoto}}</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0 64px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 36px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.approachTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; color: #4A4E72">{{t.approachLead}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px">
+<sc-for list="{{pillars}}" as="pl" hint-placeholder-count="4">
+<article style="background: {{pl.bg}}; border-radius: 28px; padding: 14px 14px 24px; display: flex; flex-direction: column; gap: 10px">
+<div class="ph {{pl.ph}}" style="aspect-ratio: 4 / 3; border-radius: 20px">{{pl.p}}</div>
+<h3 style="margin: 0; padding: 0 8px; font-weight: 700; font-size: 20px">{{pl.t}}</h3>
+<p style="margin: 0; padding: 0 8px; font-size: 15px">{{pl.d}}</p>
+</article>
+</sc-for>
+</div>
+<p style="margin: 24px auto 0; max-width: 760px; text-align: center; font-size: 16px; background: #FFFFFF; border-radius: 20px; padding: 14px 20px">{{t.approachNote}}</p>
+</div>
+</section>
+
+<section style="background: #DDF1FF; padding: 80px 0; border-radius: 64px 64px 0 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 28px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.ageTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px">{{t.ageLead}}</p>
+</div>
+<div role="tablist" aria-label="{{t.ageTitle}}" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px">
+<sc-for list="{{ageTabs}}" as="tab" hint-placeholder-count="4">
+<button type="button" role="tab" id="{{tab.id}}" tabindex="{{tab.tabindex}}" aria-controls="age-panel" aria-selected="{{tab.selected}}" onClick="{{tab.pick}}" onKeyDown="{{tab.key}}" style="cursor: pointer; border: 3px solid #23264A; border-radius: 999px; padding: 10px 22px; min-height: 48px; font-family: inherit; font-weight: 700; font-size: 16px; background: {{tab.bg}}; color: {{tab.fg}}; box-shadow: {{tab.shadow}}">{{tab.label}}</button>
+</sc-for>
+</div>
+<div id="age-panel" role="tabpanel" aria-labelledby="{{curTabId}}" style="background: #FFFFFF; border-radius: 36px; padding: 36px clamp(18px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<span style="background: #FFE27A; font-weight: 700; padding: 5px 16px; border-radius: 999px; font-size: 14px">{{t.goalLabel}}</span>
+<p style="margin: 0; font-weight: 700; font-size: 21px; flex: 1 1 300px">{{cur.goal}}</p>
+<span style="background: #F2F2F7; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px">{{cur.len}}</span>
+</div>
+<p style="margin: 0; font-size: 16px">{{cur.about}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px">
+<sc-for list="{{cur.themes}}" as="th" hint-placeholder-count="4">
+<div style="background: {{th.bg}}; border-radius: 24px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 6px">
+<div class="ph {{th.ph}}" style="aspect-ratio: 4 / 3; border-radius: 16px; font-size: 13px">{{th.p}}</div>
+<div style="padding: 6px 8px 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; background: #FFFFFF; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 13px">{{th.s}}</span>
+<span lang="en" style="font-weight: 700; font-size: 22px; line-height: 1.3">{{th.t}}</span>
+<span style="font-size: 15px">{{th.d}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div>
+<p style="margin: 0 0 12px; font-weight: 700; font-size: 16px">{{t.phrasesLabel}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{cur.phrases}}" as="ph" hint-placeholder-count="3">
+<span lang="en" style="background: #23264A; color: #FFFFFF; font-weight: 700; font-size: 18px; padding: 10px 20px; border-radius: 22px 22px 22px 4px">{{ph}}</span>
+</sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #2E3358; text-align: center">{{t.sampleNote}}</p>
+</div>
+</section>
+
+<section style="padding: 84px 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 32px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.flowTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; color: #4A4E72">{{t.flowLead}}</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
+<sc-for list="{{flow}}" as="st" hint-placeholder-count="6">
+<li style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start">
+<span style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: {{st.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px">{{st.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 700; font-size: 18px"><span lang="en">{{st.t}}</span> <span style="font-size: 14px; color: #4A4E72">{{st.d}}</span></span>
+<span style="font-size: 15px">{{st.why}}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 84px 0; border-radius: 64px 64px 0 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 28px">
+<p style="margin: 0 0 8px; font-weight: 700; color: #A51F47; letter-spacing: 0.1em; font-size: 14px">OUR YEAR</p>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.yearTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; color: #4A4E72">{{t.yearLead}}</p>
+</div>
+<div role="tablist" aria-label="{{t.yearTitle}}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 18px">
+<sc-for list="{{seasonTabs}}" as="sn" hint-placeholder-count="4">
+<button type="button" role="tab" id="{{sn.id}}" aria-label="{{sn.aria}}" tabindex="{{sn.tabindex}}" aria-controls="season-panel" aria-selected="{{sn.selected}}" onClick="{{sn.pick}}" onKeyDown="{{sn.key}}" style="cursor: pointer; text-align: left; font-family: inherit; color: #23264A; background: {{sn.bg}}; border: 3px solid {{sn.border}}; box-shadow: {{sn.shadow}}; border-radius: 22px; padding: 0; overflow: hidden; display: flex; flex-direction: column">
+<span style="display: block; height: 12px; width: 100%; background: {{sn.band}}"></span>
+<span style="padding: 10px 16px 14px; display: flex; flex-direction: column; line-height: 1.35">
+<span style="font-weight: 700; font-size: 22px">{{sn.label}}</span>
+<span style="font-weight: 700; font-size: 14px">{{sn.months}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #2E3358; margin-top: 2px">{{sn.events}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<div id="season-panel" role="tabpanel" aria-labelledby="{{seasonTabId}}" style="background: #FFF8E7; border-radius: 36px; padding: 22px clamp(14px, 3vw, 30px); border: 3px solid #23264A; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{seasonMonths}}" as="mo" hint-placeholder-count="3">
+<article style="display: flex; flex-wrap: wrap; gap: 16px 24px; background: {{mo.tint}}; border-radius: 26px; padding: 14px">
+<div class="ph {{mo.ph}}" style="flex: 0 1 260px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 18px">{{mo.evPhoto}}</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 4px 6px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="background: {{mo.band}}; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 16px">{{mo.label}}</span>
+<h3 style="margin: 0; font-weight: 700; font-size: 20px">{{mo.theme}}</h3>
+</div>
+<p style="margin: 0; font-size: 15px"><strong>{{t.eventLabel}}{{t.sep}}{{mo.evName}}</strong> — {{mo.evDesc}}</p>
+<p style="margin: 0; font-size: 15px">{{t.actsLabel}}{{t.sep}}{{mo.actsLine}}</p>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px">
+<span><strong>{{t.craftLabel}}{{t.sep}}</strong>{{mo.craft}}</span>
+<sc-for list="{{mo.words}}" as="w" hint-placeholder-count="3">
+<span lang="en" style="background: #23264A; color: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 2px 10px; font-weight: 700; font-size: 13px">{{w}}</span>
+</sc-for>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #2E3358; text-align: center">{{t.yearNote}}</p>
+</div>
+</section>
+
+<section style="background: #FFE3EC; padding: 84px 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.4">{{t.parentTitle}}</h2>
+<p style="margin: 12px 0 20px; font-size: 17px">{{t.parentLead}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{t.parentItems}}" as="pi" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px 18px">
+<h3 style="margin: 0 0 4px; font-weight: 700; font-size: 18px">{{pi.t}}</h3>
+<p style="margin: 0; font-size: 15px">{{pi.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+<aside aria-label="{{t.newsLabel}}" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 3px solid #23264A; border-radius: 28px; box-shadow: 0 8px 0 #23264A; padding: 26px; transform: rotate(1deg)">
+<p style="margin: 0; font-weight: 700; font-size: 13px; color: #A51F47">{{t.newsSample}}</p>
+<p style="margin: 2px 0 14px; font-weight: 700; font-size: 24px">{{t.newsTitle}}</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<sc-for list="{{t.news}}" as="nw" hint-placeholder-count="4">
+<div style="background: #FFF8E7; border-radius: 14px; padding: 10px 14px">
+<dt style="font-weight: 700; font-size: 13px; color: #4A4E72">{{nw.k}}</dt>
+<dd style="margin: 2px 0 0; font-weight: 700">{{nw.v}}</dd>
+</div>
+</sc-for>
+</dl>
+</aside>
+</div>
+</section>
+
+<section style="padding: 72px 0 88px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="background: #FF7A59; border-radius: 40px; padding: 32px clamp(22px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 36px; border: 3px solid #23264A; box-shadow: 0 8px 0 #23264A">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45">{{t.bandTitle}}</h2>
+<p style="margin: 6px 0 0; font-size: 16px; font-weight: 700">{{t.bandLead}}</p>
+</div>
+<a href="Contact.dc.html" onClick="{{toTrial}}" style="background: #23264A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">{{t.ctaTrial}}</a>
+</div>
+</div>
+</section>
+</main>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'ja';
+    try { const v = window.localStorage.getItem('hd-lang'); if (v === 'en' || v === 'ja') lang = v; } catch (e) { /* storage unavailable */ }
+    this.state = Object.assign({ lang }, typeof this.initialState === 'function' ? this.initialState() : {});
+    this.thanksEl = null;
+  }
+
+  componentDidMount() {
+    this.syncDocument();
+    if (typeof this.afterMount === 'function') this.afterMount();
+  }
+
+  componentDidUpdate() { this.syncDocument(); }
+
+  syncDocument() {
+    try {
+      document.documentElement.lang = this.state.lang;
+      document.title = this.dict()[this.state.lang].docTitle;
+    } catch (e) { /* no document in this preview */ }
+  }
+
+  remember(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* no-op */ }
+  }
+
+  focusId(id) {
+    try { const el = document.getElementById(id); if (el) el.focus(); } catch (e) { /* no-op */ }
+  }
+
+  // Arrow-key handling for tablists
+  tabKeys(current, count, select, idPrefix) {
+    return (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      let next = null;
+      if (keys[e.key]) next = (current + keys[e.key] + count) % count;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = count - 1;
+      if (next === null) return;
+      e.preventDefault();
+      select(next, () => this.focusId(idPrefix + next));
+    };
+  }
+
+  initialState() { return { age: 2, season: 0 }; }
+
+  months() {
+    return [
+      { s: 0, m: { ja: '4月', en: 'April' }, theme: { ja: 'はじめまして', en: 'Hello!' },
+        acts: { ja: ['Hello Songでごあいさつ', '英語で自分の名前を言う', '色の名前を覚える'], en: ['Sing the Hello Song', 'Say our names', 'Learn our colors'] },
+        ev: { ja: '進級・入園おめでとう会', en: 'Welcome party' },
+        evd: { ja: '新しいお友だちと先生に、英語でごあいさつ。', en: 'Saying hello to new friends and teachers, in English.' },
+        evp: { ja: '写真：先生と子どもたちが手をつないで輪になる', en: 'Photo: teachers and children in a circle' },
+        craft: { ja: '名前バッジ', en: 'Name badges' }, words: ['name', 'star', 'my'] },
+      { s: 0, m: { ja: '5月', en: 'May' }, theme: { ja: '家族', en: 'My Family' },
+        acts: { ja: ['家族の呼び方を覚える', 'こいのぼりの色を英語で言う'], en: ['Learn family words', 'Name koinobori colors'] },
+        ev: { ja: 'こどもの日', en: "Children's Day" },
+        evd: { ja: 'こいのぼりの色や大きさを英語で楽しみます。', en: 'Koinobori colors and sizes in English.' },
+        evp: { ja: '写真：こいのぼりの下で遊ぶ子どもたち', en: 'Photo: kids playing under koinobori' },
+        craft: { ja: 'こいのぼり', en: 'Carp streamers' }, words: ['fish', 'blue', 'big'] },
+      { s: 1, m: { ja: '6月', en: 'June' }, theme: { ja: '雨の日', en: 'Rainy Days' },
+        acts: { ja: ['天気のことばを覚える', 'かえる・かたつむりのまねっこ'], en: ['Weather words', 'Hop like frogs, crawl like snails'] },
+        ev: { ja: 'ありがとうカードづくり', en: 'Thank-you cards' },
+        evd: { ja: '"Thank you!" のメッセージをそえて、大切な人へ。', en: 'A "Thank you!" card for someone special.' },
+        evp: { ja: '写真：カードに絵をかく子どもたち', en: 'Photo: kids drawing their cards' },
+        craft: { ja: 'かたつむり', en: 'Paper snails' }, words: ['snail', 'rain', 'round'] },
+      { s: 1, m: { ja: '7月', en: 'July' }, theme: { ja: '星とお願いごと', en: 'Stars & Wishes' },
+        acts: { ja: ['"Twinkle Twinkle Little Star"を歌う', '"I want to…"でお願いごと'], en: ['Sing "Twinkle Twinkle"', 'Make wishes with "I want to…"'] },
+        ev: { ja: '七夕', en: 'Tanabata' },
+        evd: { ja: '英語のお願いごとを、笹にかざります。', en: 'English wishes for the bamboo.' },
+        evp: { ja: '写真：笹かざりの前の子どもたち', en: 'Photo: kids by the bamboo decorations' },
+        craft: { ja: '七夕かざり', en: 'Tanabata decorations' }, words: ['star', 'wish', 'yellow'] },
+      { s: 1, m: { ja: '8月', en: 'August' }, theme: { ja: '海', en: 'Under the Sea' },
+        acts: { ja: ['海の生き物の名前', '数をかぞえる（1〜10）'], en: ['Name sea animals', 'Count from 1 to 10'] },
+        ev: { ja: '夏まつり', en: 'Summer festival' },
+        evd: { ja: '英語のゲームコーナーで夏まつりを楽しみます。', en: 'An English game corner at the summer festival.' },
+        evp: { ja: '写真：夏まつりのゲームで遊ぶ子どもたち', en: 'Photo: festival game corner' },
+        craft: { ja: '紙皿のおさかな', en: 'Paper-plate fish' }, words: ['fish', 'fin', 'sea'] },
+      { s: 2, m: { ja: '9月', en: 'September' }, theme: { ja: 'くだもの・お月さま', en: 'Fruits & the Moon' },
+        acts: { ja: ['くだものの名前', '"I like…"で好きなものを言う'], en: ['Name fruits', 'Say "I like…"'] },
+        ev: { ja: 'お月見', en: 'Moon viewing' },
+        evd: { ja: 'お月さまの絵本で "moon" や "round" を覚えます。', en: 'A moon picture book: "moon", "round".' },
+        evp: { ja: '写真：お月見だんごを並べる子どもたち', en: 'Photo: kids arranging moon dumplings' },
+        craft: { ja: '粘土のお月見だんご', en: 'Clay moon dumplings' }, words: ['moon', 'round', 'white'] },
+      { s: 2, m: { ja: '10月', en: 'October' }, theme: { ja: 'ハロウィン', en: 'Halloween' },
+        acts: { ja: ['"Trick or treat!"を言う', '運動会で英語のかけ声'], en: ['Say "Trick or treat!"', 'English cheers at sports day'] },
+        ev: { ja: 'ハロウィンパレード', en: 'Halloween parade' },
+        evd: { ja: '手づくりのおめんで園内をパレード。英語であいさつします。', en: 'A parade in handmade masks, greeting everyone in English.' },
+        evp: { ja: '写真：おめんをつけてパレードする子どもたち', en: 'Photo: kids in masks on parade' },
+        craft: { ja: 'ハロウィンのおめん', en: 'Halloween masks' }, words: ['pumpkin', 'ghost', 'orange'] },
+      { s: 2, m: { ja: '11月', en: 'November' }, theme: { ja: '秋の自然', en: 'Autumn Nature' },
+        acts: { ja: ['葉っぱの色を英語で言う', 'どんぐりをかぞえる'], en: ['Name leaf colors', 'Count acorns'] },
+        ev: { ja: '秋のおさんぽ', en: 'Autumn nature walk' },
+        evd: { ja: '公園で、葉っぱやどんぐりを英語でさがします。', en: 'Hunting for leaves and acorns in English.' },
+        evp: { ja: '写真：どんぐりを拾う子どもたち', en: 'Photo: kids collecting acorns' },
+        craft: { ja: 'どんぐりアート', en: 'Acorn art' }, words: ['acorn', 'leaf', 'brown'] },
+      { s: 3, m: { ja: '12月', en: 'December' }, theme: { ja: '冬', en: 'Winter' },
+        acts: { ja: ['冬の歌を歌う', '1年のお礼を英語で伝える'], en: ['Sing winter songs', 'Say thank you for the year'] },
+        ev: { ja: '発表会・季節の会', en: 'Show & seasonal party' },
+        evd: { ja: '英語の歌を発表します。クリスマス会など、園の行事に合わせます。', en: 'Performing our English songs, fitted to your school’s own events.' },
+        evp: { ja: '写真：発表会で歌う子どもたち', en: 'Photo: kids singing at the show' },
+        craft: { ja: '冬のリース', en: 'Winter wreaths' }, words: ['green', 'bell', 'star'] },
+      { s: 3, m: { ja: '1月', en: 'January' }, theme: { ja: 'お正月', en: 'New Year' },
+        acts: { ja: ['"Happy New Year!"を言う', '英語かるたで遊ぶ'], en: ['Say "Happy New Year!"', 'Play English karuta'] },
+        ev: { ja: 'お正月あそび', en: 'New Year games' },
+        evd: { ja: 'たこあげやコマ回しを、英語のかけ声で。', en: 'Kites and spinning tops, with English cheers.' },
+        evp: { ja: '写真：たこあげをする子どもたち', en: 'Photo: kids flying kites' },
+        craft: { ja: 'たこ', en: 'Kites' }, words: ['kite', 'wind', 'fly'] },
+      { s: 3, m: { ja: '2月', en: 'February' }, theme: { ja: '気持ち', en: 'Feelings' },
+        acts: { ja: ['気持ちのことばを覚える', 'おにごっこを英語で'], en: ['Learn feeling words', 'Play tag in English'] },
+        ev: { ja: '節分', en: 'Setsubun' },
+        evd: { ja: 'おにのおめんをつけて、"Go away!" と元気に。', en: 'Oni masks on, shouting "Go away!"' },
+        evp: { ja: '写真：節分の会の子どもたち', en: 'Photo: kids at Setsubun' },
+        craft: { ja: 'おにのおめん', en: 'Oni masks' }, words: ['angry', 'red', 'face'] },
+      { s: 0, m: { ja: '3月', en: 'March' }, theme: { ja: '大きくなったね', en: 'Growing Up' },
+        acts: { ja: ['1年間の歌をふりかえる', 'みんなの前で発表'], en: ['Sing our favorite songs', 'Show & Tell'] },
+        ev: { ja: 'ひなまつり・おわかれ会', en: 'Hinamatsuri & goodbye party' },
+        evd: { ja: '1年間の成長をお祝いする、英語の発表会。', en: 'An English show celebrating the year.' },
+        evp: { ja: '写真：発表会で笑顔の子どもたち', en: 'Photo: smiling kids at the show' },
+        craft: { ja: 'ひな人形', en: 'Hina dolls' }, words: ['doll', 'pink', 'flower'] }
+    ];
+  }
+
+  dict() {
+    return {
+      ja: {
+        docTitle: 'カリキュラム｜Hoshida Dispatch',
+        skip: '本文へ移動',
+        home: 'トップ',
+        crumbLabel: 'パンくずリスト',
+        crumb: 'カリキュラム',
+        sep: '：',
+        title: 'カリキュラムと1年の流れ',
+        lead: '歌・ゲーム・絵本・製作を通して、年齢に合わせて少しずつ英語を身につけていきます。園の行事や季節と結びつけることで、英語が「特別な時間」ではなく、園の毎日の一部になります。',
+        heroPhoto: '写真：輪になって英語の歌を歌う子どもたち',
+        approachTitle: '私たちのレッスンの考え方',
+        approachLead: '幼児期の英語は「楽しかった！」が何よりの土台。4つの活動を組み合わせて、毎回のレッスンをつくります。',
+        pillars: [
+          { t: '歌とリズム', d: '毎回同じ歌で始まり、同じ歌で終わります。くり返し歌うことで、英語の音やリズムが自然に耳に残ります。', p: '写真：手をたたいて歌う子どもたち' },
+          { t: 'ゲームと体あそび', d: '体を動かしながら英語を使うので、じっと座っているのが苦手な子も夢中になれます。', p: '写真：英語の指示でジャンプ' },
+          { t: '絵本', d: '絵を手がかりに、ことばの意味を想像します。読み聞かせのあとは、出てきたことばでやりとりします。', p: '写真：絵本に見入る子どもたち' },
+          { t: '製作', d: '季節の製作をしながら、色・形・数などのことばを使います。作品はおうちでも話題になります。', p: '写真：こいのぼりに色をぬる子' }
+        ],
+        approachNote: 'レッスンは英語で進めるのが基本です。必要なときは[日本語でも声をかけ]、子どもたちが安心して参加できるようにしています。',
+        ageTitle: '年齢別カリキュラム（例）',
+        ageLead: '年齢ごとに、ねらいとレッスンの長さを変えています。',
+        goalLabel: 'ねらい',
+        phrasesLabel: 'こんな英語が言えるように！',
+        sampleNote: '※掲載内容は一例です。園のカリキュラムやご要望に合わせて調整します。',
+        ages: [
+          { tab: '0〜2歳児', len: 'お部屋ごとに1回10〜15分', goal: '歌・手あそび・ふれあいで、英語の音にたっぷりふれる',
+            about: '言葉を覚えることより、英語の音やリズムを「心地よい」と感じることを大切にしています。先生のひざの上で聞いたり、手あそびをまねしたり。食事・午睡の前の短い時間で行います。',
+            themes: [{ s: '春', t: 'Hello & Bye-bye', d: 'あいさつの歌', p: '写真：手あそびをする0〜2歳児クラス' }, { s: '夏', t: 'Splash!', d: '水あそびのことば', p: '写真：水あそびで"Splash!"' }, { s: '秋', t: 'Peekaboo', d: 'いないいないばあ', p: '写真：先生と"Peekaboo"' }, { s: '冬', t: 'Twinkle', d: '星の歌', p: '写真：歌に合わせて手をひらひら' }],
+            phrases: ['Hi!', 'Bye-bye!', 'Clap, clap!'] },
+          { tab: '年少（3歳）', len: '1回25分ほど', goal: '英語の音やリズムに親しみ、楽しくまねっこする',
+            about: '「先生と同じことを言ってみる」「歌に合わせて体を動かす」がたくさんできる時期。まちがいを気にせず、まねっこを楽しめるようにします。',
+            themes: [{ s: '春', t: 'Hello!', d: 'あいさつ・名前', p: '写真：あいさつの歌を歌う子どもたち' }, { s: '夏', t: 'Colors', d: '色', p: '写真：色のカードを指さす子' }, { s: '秋', t: 'Animals', d: '動物', p: '写真：動物のまねっこ' }, { s: '冬', t: 'Winter Fun', d: '雪・冬あそび', p: '写真：雪だるまの製作' }],
+            phrases: ['Hello!', 'I’m happy!', 'It’s red!'] },
+          { tab: '年中（4歳）', len: '1回30分ほど', goal: '覚えた単語で、自分の気持ちや好きなものを伝える',
+            about: 'ことばが増えてくる時期。"I like…" "I’m…" など短い形を使って、自分のことを英語で伝える楽しさを経験します。',
+            themes: [{ s: '春', t: 'Feelings', d: '気持ち', p: '写真：気持ちカードで表現する子' }, { s: '夏', t: 'Food', d: '食べもの', p: '写真：おままごとでお買いもの' }, { s: '秋', t: 'Weather', d: '天気', p: '写真：天気の絵カード' }, { s: '冬', t: 'My Body', d: '体', p: '写真：歌に合わせて体を動かす' }],
+            phrases: ['I like apples.', 'It’s sunny!', 'Touch your nose!'] },
+          { tab: '年長（5歳）', len: '1回30分ほど', goal: '短い文で話す・フォニックスで文字と音をつなげる',
+            about: '小学校の英語につながる時期。フォニックスで文字と音の関係にふれ、短い文でお友だちとやりとりします。みんなの前での発表にも挑戦します。',
+            themes: [{ s: '春', t: 'Phonics ABC', d: 'フォニックス', p: '写真：フォニックスカードで発音' }, { s: '夏', t: 'My Town', d: 'まち・お店', p: '写真：まちの地図ゲーム' }, { s: '秋', t: 'Events', d: 'ハロウィンなどの行事', p: '写真：手づくりおめんでパレード' }, { s: '冬', t: 'Show & Tell', d: 'みんなの前で発表', p: '写真：みんなの前で発表する子' }],
+            phrases: ['Can I have a pencil?', 'This is my dog.', 'A, a, apple!'] }
+        ],
+        flowTitle: '1回のレッスンの流れ（年中・30分の例）',
+        flowLead: '毎回同じ流れでくり返すことで、子どもたちは見通しをもって安心して参加できます。',
+        flow: [
+          { t: 'Hello Song', d: '歌であいさつ', why: '毎回同じ歌で始めることで、「英語の時間が始まる」と気持ちを切りかえられます。' },
+          { t: 'Warm-up', d: '体を動かす', why: '"Jump!" "Stop!" などの指示に合わせて体を動かし、英語を聞く準備をします。' },
+          { t: "Today's Words", d: '今日のことば', why: '絵カードで今月のテーマのことばを紹介。まねして言うことから始めます。' },
+          { t: 'Game Time', d: 'ゲーム', why: 'カード取りや色おになどで、覚えたことばを何度も使います。' },
+          { t: 'Story Time', d: '絵本', why: '今日のことばが出てくる絵本を選び、絵を見ながら一緒に言ってみます。' },
+          { t: 'Goodbye Song', d: '歌でさようなら', why: '"See you!" でおしまい。担任の先生に今日の様子をお伝えします。' }
+        ],
+        yearTitle: '1年の流れ（例）',
+        yearLead: '園の行事に合わせた、1年間の英語の例です。季節を選ぶと、各月の活動・行事・製作をご覧いただけます。',
+        yearNote: '※テーマ・行事は一例です。園の方針や行事に合わせて、内容の変更・省略ができます。',
+        seasons: ['春', '夏', '秋', '冬'],
+        seasonMonths: ['4・5月／3月', '6・7・8月', '9・10・11月', '12・1・2月'],
+        eventLabel: '行事',
+        actsLabel: '活動',
+        craftLabel: '製作',
+        parentTitle: '保護者の方にも伝わる英語の時間',
+        parentLead: '子どもたちが何を学んでいるのか、保護者の方にも見えるようにしています。',
+        parentItems: [
+          { t: '「今月の英語」おたより', d: '今月の歌・ことば・おうちでできる声かけをまとめたおたよりを、[毎月]お渡しします。園だよりに添えてお使いいただけます。' },
+          { t: '発表会・参観日', d: '発表会や参観日で、英語の歌や簡単な劇を披露することもできます（[要相談]）。' },
+          { t: '1年後のめやす', d: '週1回のレッスンで、1年後には、あいさつや身近なことばを自分から言えるようになることを目指します。' }
+        ],
+        newsLabel: 'おたよりの見本',
+        newsSample: 'おたより見本',
+        newsTitle: '「今月の英語」5月号',
+        news: [
+          { k: '今月のテーマ', v: 'Family（家族）' },
+          { k: '今月のうた', v: '[曲名]' },
+          { k: '今月のことば', v: 'fish / blue / big' },
+          { k: 'おうちで', v: 'こいのぼりを見ながら "What color?" と聞いてみてください。' }
+        ],
+        bandTitle: '実際のレッスンを、体験してみませんか？',
+        bandLead: '1回[30]分・無料。いつものお部屋で、いつものクラスで行います。',
+        ctaTrial: '無料体験レッスンを申し込む'
+      },
+      en: {
+        docTitle: 'Curriculum | Hoshida Dispatch',
+        skip: 'Skip to content',
+        home: 'Home',
+        crumbLabel: 'Breadcrumb',
+        crumb: 'Curriculum',
+        sep: ': ',
+        title: 'Curriculum and our year',
+        lead: 'Through songs, games, picture books and crafts, children build English step by step at their own age. Linking it to seasons and school events makes English part of everyday school life, not a special extra.',
+        heroPhoto: 'Photo: children singing an English song in a circle',
+        approachTitle: 'How we teach',
+        approachLead: 'For young children, “that was fun!” is the foundation of everything. Every lesson combines four kinds of activity.',
+        pillars: [
+          { t: 'Songs and rhythm', d: 'Every lesson starts and ends with the same songs. Singing them again and again makes the sounds and rhythm of English stick.', p: 'Photo: children clapping and singing' },
+          { t: 'Games and movement', d: 'Children use English while moving, so even those who find sitting still hard get absorbed.', p: 'Photo: jumping on an English cue' },
+          { t: 'Picture books', d: 'Pictures help children guess what words mean. After the story, we use the new words together.', p: 'Photo: children absorbed in a picture book' },
+          { t: 'Crafts', d: 'Seasonal crafts are full of color, shape and number words, and the finished pieces get talked about at home.', p: 'Photo: a child coloring a koinobori' }
+        ],
+        approachNote: 'Lessons are taught in English. When needed, teachers [also speak Japanese] so every child feels safe joining in.',
+        ageTitle: 'Curriculum by age (example)',
+        ageLead: 'Goals and lesson length change with each age group.',
+        goalLabel: 'Goal',
+        phrasesLabel: 'Things they’ll be saying',
+        sampleNote: 'Sample only. Every program is tailored to your school’s curriculum and goals.',
+        ages: [
+          { tab: 'Ages 0–2', len: '10–15 min per room', goal: 'Lots of English sounds through songs, finger play and cuddly games',
+            about: 'Rather than learning words, we want little ones to feel that English sounds and rhythms are comfortable. They listen on a teacher’s lap and copy finger plays, in a short session before meals and naps.',
+            themes: [{ s: 'Spring', t: 'Hello & Bye-bye', d: 'Greeting songs', p: 'Photo: finger play with ages 0–2' }, { s: 'Summer', t: 'Splash!', d: 'Water-play words', p: 'Photo: "Splash!" in water play' }, { s: 'Autumn', t: 'Peekaboo', d: 'Peekaboo games', p: 'Photo: Peekaboo with the teacher' }, { s: 'Winter', t: 'Twinkle', d: 'Star songs', p: 'Photo: twinkling hands to a song' }],
+            phrases: ['Hi!', 'Bye-bye!', 'Clap, clap!'] },
+          { tab: 'Age 3', len: 'About 25 min', goal: 'Enjoy the sounds and rhythm of English, and copy along',
+            about: 'Three-year-olds love saying what the teacher says and moving to songs. We let them enjoy copying without worrying about mistakes.',
+            themes: [{ s: 'Spring', t: 'Hello!', d: 'Greetings & names', p: 'Photo: kids singing the Hello song' }, { s: 'Summer', t: 'Colors', d: 'Colors all around', p: 'Photo: pointing at color cards' }, { s: 'Autumn', t: 'Animals', d: 'Animal friends', p: 'Photo: acting out animals' }, { s: 'Winter', t: 'Winter Fun', d: 'Snow & winter play', p: 'Photo: snowman craft' }],
+            phrases: ['Hello!', 'I’m happy!', 'It’s red!'] },
+          { tab: 'Age 4', len: 'About 30 min', goal: 'Use words to share feelings and favourite things',
+            about: 'Vocabulary is growing fast. Using short patterns like "I like…" and "I’m…", children discover the fun of telling others about themselves in English.',
+            themes: [{ s: 'Spring', t: 'Feelings', d: 'How do you feel?', p: 'Photo: showing feelings with cards' }, { s: 'Summer', t: 'Food', d: 'Yummy things', p: 'Photo: pretend food shop' }, { s: 'Autumn', t: 'Weather', d: 'Sun, rain, wind', p: 'Photo: weather picture cards' }, { s: 'Winter', t: 'My Body', d: 'Head, shoulders…', p: 'Photo: moving to a body song' }],
+            phrases: ['I like apples.', 'It’s sunny!', 'Touch your nose!'] },
+          { tab: 'Age 5', len: 'About 30 min', goal: 'Speak in short sentences and link letters to sounds with phonics',
+            about: 'A bridge to primary-school English. Phonics introduces how letters and sounds connect, children talk with friends in short sentences, and they try presenting in front of the class.',
+            themes: [{ s: 'Spring', t: 'Phonics ABC', d: 'Letters & sounds', p: 'Photo: phonics card practice' }, { s: 'Summer', t: 'My Town', d: 'Places & shops', p: 'Photo: town map game' }, { s: 'Autumn', t: 'Events', d: 'Halloween & more', p: 'Photo: parade in handmade masks' }, { s: 'Winter', t: 'Show & Tell', d: 'Speak in front of friends', p: 'Photo: a child presenting to friends' }],
+            phrases: ['Can I have a pencil?', 'This is my dog.', 'A, a, apple!'] }
+        ],
+        flowTitle: 'A lesson step by step (age 4, 30 min)',
+        flowLead: 'Repeating the same flow every week helps children know what’s coming and join in with confidence.',
+        flow: [
+          { t: 'Hello Song', d: 'Sing hello', why: 'Starting with the same song every time helps children switch into "English time".' },
+          { t: 'Warm-up', d: 'Get moving', why: 'Moving to cues like "Jump!" and "Stop!" gets ears ready for English.' },
+          { t: "Today's Words", d: 'New words', why: 'Picture cards introduce this month’s words, starting by copying the teacher.' },
+          { t: 'Game Time', d: 'Games', why: 'Card games and color tag let children use the new words again and again.' },
+          { t: 'Story Time', d: 'Picture book', why: 'A picture book with today’s words, saying them together while looking at the pictures.' },
+          { t: 'Goodbye Song', d: 'Sing goodbye', why: 'We finish with "See you!" and tell the class teacher how the lesson went.' }
+        ],
+        yearTitle: 'Our year in English (example)',
+        yearLead: 'A sample year built around your school’s events. Choose a season to see each month’s activities, event and craft.',
+        yearNote: 'Themes and events are examples and can be changed or skipped to fit your school.',
+        seasons: ['Spring', 'Summer', 'Autumn', 'Winter'],
+        seasonMonths: ['Apr · May / Mar', 'Jun · Jul · Aug', 'Sep · Oct · Nov', 'Dec · Jan · Feb'],
+        eventLabel: 'Event',
+        actsLabel: 'Activities',
+        craftLabel: 'Craft',
+        parentTitle: 'English time parents can see',
+        parentLead: 'We make it easy for parents to see what their children are learning.',
+        parentItems: [
+          { t: '"English this month" newsletter', d: 'This month’s songs, words and ideas to try at home, handed out [every month] to add to your school newsletter.' },
+          { t: 'Shows and open days', d: 'Children can perform English songs or short plays at shows and open days ([please ask]).' },
+          { t: 'What to expect after a year', d: 'With weekly lessons, we aim for children to greet people and use everyday words on their own after a year.' }
+        ],
+        newsLabel: 'Sample newsletter',
+        newsSample: 'Sample',
+        newsTitle: '"English this month" — May',
+        news: [
+          { k: 'Theme', v: 'Family' },
+          { k: 'Song of the month', v: '[Song title]' },
+          { k: 'Words of the month', v: 'fish / blue / big' },
+          { k: 'Try at home', v: 'Look at koinobori together and ask "What color?"' }
+        ],
+        bandTitle: 'Want to see a real lesson?',
+        bandLead: '[30] minutes, free, in your own room with your own class.',
+        ctaTrial: 'Book a free trial lesson'
+      }
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang === 'en' ? 'en' : 'ja';
+    const L = (o) => o[lang];
+    const t = this.dict()[lang];
+    const on = { bg: '#1F6BD1', fg: '#FFFFFF' };
+    const off = { bg: '#FFFFFF', fg: '#23264A' };
+    const seasonPh = ['ph-pink', 'ph-blue', '', 'ph-purple'];
+    const seasonBand = ['#FF8FB1', '#5DB6F7', '#FFA94D', '#9CA8FF'];
+    const seasonTint = ['#FFE9F0', '#E3F3FF', '#FFF1DE', '#EEF0FF'];
+
+    const ageCount = t.ages.length;
+    const ageIdx = Math.min(Math.max(this.state.age ?? 2, 0), ageCount - 1);
+    const cur = t.ages[ageIdx];
+    const selectAge = (i, cb) => this.setState({ age: i }, cb);
+    const themeBg = ['#FFE3EC', '#FFF1B8', '#FFE0C7', '#DDF1FF'];
+    const themePh = ['ph-pink', '', '', 'ph-blue'];
+
+    const months = this.months();
+    const sIdx = Math.min(Math.max(this.state.season || 0, 0), 3);
+    const selectSeason = (i, cb) => this.setState({ season: i }, cb);
+
+    return {
+      t,
+      lang,
+      setLang: (l) => this.setState({ lang: l === 'en' ? 'en' : 'ja' }),
+      toTrial: () => this.remember('hd-inq', '0'),
+      pillars: t.pillars.map((p, i) => ({ ...p, bg: ['#FFE3DA', '#DDF6EA', '#DDF1FF', '#EEE8FF'][i % 4], ph: ['ph-pink', 'ph-green', 'ph-blue', 'ph-purple'][i % 4] })),
+      ageTabs: t.ages.map((a, i) => ({
+        id: 'age-tab-' + i,
+        label: a.tab,
+        selected: i === ageIdx,
+        tabindex: i === ageIdx ? 0 : -1,
+        bg: i === ageIdx ? on.bg : off.bg,
+        fg: i === ageIdx ? on.fg : off.fg,
+        shadow: i === ageIdx ? '0 4px 0 #23264A' : 'none',
+        pick: () => selectAge(i),
+        key: this.tabKeys(i, ageCount, selectAge, 'age-tab-')
+      })),
+      curTabId: 'age-tab-' + ageIdx,
+      cur: {
+        goal: cur.goal,
+        len: cur.len,
+        about: cur.about,
+        phrases: cur.phrases,
+        themes: cur.themes.map((th, i) => ({ ...th, bg: themeBg[i % 4], ph: themePh[i % 4] }))
+      },
+      flow: t.flow.map((f, i) => ({ ...f, n: i + 1, bg: ['#FFE27A', '#FFD3C4', '#C9E8FF', '#C8F1DD', '#E2DAFF', '#FFD1E0'][i % 6] })),
+      seasonTabs: [0, 1, 2, 3].map((s) => ({
+        id: 'season-tab-' + s,
+        label: t.seasons[s],
+        months: t.seasonMonths[s],
+        aria: t.seasons[s] + ' (' + t.seasonMonths[s] + ')',
+        events: months.filter((m) => m.s === s).map((m) => L(m.ev)).join(' / '),
+        band: seasonBand[s],
+        selected: s === sIdx,
+        tabindex: s === sIdx ? 0 : -1,
+        bg: s === sIdx ? '#FFFFFF' : seasonTint[s],
+        border: s === sIdx ? '#23264A' : 'transparent',
+        shadow: s === sIdx ? '0 5px 0 #23264A' : 'none',
+        pick: () => selectSeason(s),
+        key: this.tabKeys(s, 4, selectSeason, 'season-tab-')
+      })),
+      seasonTabId: 'season-tab-' + sIdx,
+      seasonMonths: months.filter((m) => m.s === sIdx).map((m) => ({
+        label: L(m.m),
+        theme: L(m.theme),
+        evName: L(m.ev),
+        evDesc: L(m.evd),
+        evPhoto: L(m.evp),
+        actsLine: L(m.acts).join(lang === 'ja' ? '／' : ' · '),
+        craft: L(m.craft),
+        words: m.words,
+        band: seasonBand[m.s],
+        tint: seasonTint[m.s],
+        ph: seasonPh[m.s]
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
