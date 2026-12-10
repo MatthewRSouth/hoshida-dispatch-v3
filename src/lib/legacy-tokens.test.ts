@@ -10,10 +10,10 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
-describe('src/app legacy tokens', () => {
-  it('AC24: no old-site classes or raw hex outside globals.css', () => {
-    const pattern = /indigo|terra|cream-dark|cream-deeper|text-muted|font-serif|max-w-site|#[0-9A-Fa-f]{6}/
-    const offenders = sourceFiles('src/app').filter((file) => pattern.test(readFileSync(file, 'utf8')))
+describe('legacy tokens and raw hex', () => {
+  it('AC24/AC7: no old-site classes or raw hex (3 or 6 digits) outside globals.css, in src/app and src/components', () => {
+    const pattern = /indigo|terra|cream-dark|cream-deeper|text-muted|font-serif|max-w-site|#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b/
+    const offenders = [...sourceFiles('src/app'), ...sourceFiles('src/components')].filter((file) => pattern.test(readFileSync(file, 'utf8')))
     expect(offenders).toEqual([])
   })
 })

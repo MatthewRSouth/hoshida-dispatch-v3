@@ -1190,5 +1190,24 @@
         "v": "[Service contract] ([if worker dispatch: licence no.])"
       }
     ]
+  },
+  "kitchenSink": {
+    "metaTitle": "UI primitives (dev only) — Hoshida Dispatch",
+    "title": "UI primitives (dev only)",
+    "eyebrow": "TEACHERS & SAFETY",
+    "eyebrowFaq": "FAQ",
+    "crumbLabelAlt": "Breadcrumb (text-only hero)",
+    "logoAlt": "Hoshida International School logo",
+    "sections": {
+      "button": "Button",
+      "pill": "Pill",
+      "sectionHeading": "Section heading",
+      "pageHero": "Page hero",
+      "photo": "Photo",
+      "factsStrip": "Facts strip",
+      "ctaBand": "CTA band",
+      "tabs": "Tabs",
+      "accordion": "Accordion"
+    }
   }
 }

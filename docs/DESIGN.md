@@ -39,7 +39,7 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 ### Shape and depth
 - Radius: pill 999px · card 28px (`rounded-card`) · panel 36–40px (`rounded-panel`) · section top 64px (`rounded-section` on the top corners only).
 - Borders: 3px ink on "pop" elements (CTA band, steps, panels, secondary buttons). 2px ink on small controls.
-- Shadow: hard offset, no blur — `shadow-pop` (0 6px 0 ink), `shadow-pop-sm` (0 4px 0), `shadow-pop-lg` (0 8px 0).
+- Shadow: hard offset, no blur — `shadow-pop` (0 6px 0 ink), `shadow-pop-sm` (0 4px 0), `shadow-pop-md` (0 5px 0: hero CTAs, selected season tab), `shadow-pop-lg` (0 8px 0). Also `rounded-band` (40px, CtaBand) and `sand` (`#f1e4bf`, trust-tile border).
 
 ### Layout
 - Containers: 1200px content (1240 for hero/header), 20px side padding; narrow sections 920–1120px.
@@ -65,13 +65,13 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 - **SkipLink** — visible on focus.
 
 ### UI primitives
-- **Button** — `primary` (coral, ink text, `shadow-pop`), `secondary` (white, 3px ink border), `dark` (ink, white text). Pill, 700 weight, min-height 44px.
+- **Button** — `primary` (coral, ink text; hard shadow `shadow-pop-md` 5px for `lg`, `shadow-pop-sm` 4px for `md`/`sm`), `secondary` (white, 3px ink border, no shadow), `dark` (ink, white text, no shadow). Sizes `lg` 18px, `md` 17px, `sm` 16px. Pill, 700 weight, min-height 44px.
 - **SectionHeading** — eyebrow (optional) + h2 + lead, centred, max-width 760px.
 - **PageHero** — sub-pages: tinted panel with bottom 64px radius, breadcrumb (トップ › 現在のページ), eyebrow, h1, lead, 4:3 photo with 6px white border.
 - **Photo** — `src?`, `alt`, `caption`, `aspect`, `radius`, `tone` (yellow | blue | pink | green | purple). No `src` → striped placeholder (`.ph`, `.ph-*`) showing the caption; with `src` → `next/image`.
 - **FactsStrip** — `<dl>` grid of label/value tiles in a white panel with ink border + `shadow-pop`.
-- **CtaBand** — coral panel, ink border, `shadow-pop-lg`, heading + lead + 1–2 buttons.
-- **Tabs** — pill tabs (white / blue selected with `shadow-pop-sm`) or season cards (band on top, tint background, selected = white + ink border). ARIA tabs pattern.
+- **CtaBand** — coral panel, `rounded-band` (40px), 3px ink border, `shadow-pop-lg`, heading + lead + 1–2 buttons.
+- **Tabs** — pill tabs (white / blue selected with `shadow-pop-sm`) or season cards (band on top, tint background, selected = white + ink border + `shadow-pop-md`). ARIA tabs pattern.
 - **Accordion** — white card, Q circle, +/− icon, ink border when open.
 - **Pill / Badge** — small rounded labels (season, month, "導入園", "ねらい").
 

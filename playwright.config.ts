@@ -25,6 +25,7 @@ export default defineConfig({
     url: BASE_URL,
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { NEXT_PUBLIC_SITE_URL: BASE_URL },
+    // ENABLE_KITCHEN_SINK turns on the dev-only /kitchen-sink page for the primitives specs.
+    env: { NEXT_PUBLIC_SITE_URL: BASE_URL, ENABLE_KITCHEN_SINK: '1' },
   },
 })
