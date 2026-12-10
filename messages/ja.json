@@ -1119,22 +1119,18 @@
     "nav": [
       {
         "key": "teachers",
-        "href": "Teachers.dc.html",
         "label": "講師と安心"
       },
       {
         "key": "curriculum",
-        "href": "Curriculum.dc.html",
         "label": "カリキュラム"
       },
       {
         "key": "how",
-        "href": "HowItWorks.dc.html",
         "label": "導入の流れ・料金"
       },
       {
         "key": "faq",
-        "href": "Faq.dc.html",
         "label": "よくある質問"
       }
     ]
@@ -1147,27 +1143,27 @@
     "siteLabel": "サイトマップ",
     "links": [
       {
-        "href": "Main.dc.html",
+        "key": "home",
         "label": "トップ"
       },
       {
-        "href": "Teachers.dc.html",
+        "key": "teachers",
         "label": "講師と安心"
       },
       {
-        "href": "Curriculum.dc.html",
+        "key": "curriculum",
         "label": "カリキュラム"
       },
       {
-        "href": "HowItWorks.dc.html",
+        "key": "how",
         "label": "導入の流れ・料金"
       },
       {
-        "href": "Faq.dc.html",
+        "key": "faq",
         "label": "よくある質問"
       },
       {
-        "href": "Contact.dc.html",
+        "key": "contact",
         "label": "お問い合わせ・個人情報の取り扱い"
       }
     ],

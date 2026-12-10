@@ -1119,22 +1119,18 @@
     "nav": [
       {
         "key": "teachers",
-        "href": "Teachers.dc.html",
         "label": "Teachers & safety"
       },
       {
         "key": "curriculum",
-        "href": "Curriculum.dc.html",
         "label": "Curriculum"
       },
       {
         "key": "how",
-        "href": "HowItWorks.dc.html",
         "label": "Pricing & setup"
       },
       {
         "key": "faq",
-        "href": "Faq.dc.html",
         "label": "FAQ"
       }
     ]
@@ -1147,27 +1143,27 @@
     "siteLabel": "Site map",
     "links": [
       {
-        "href": "Main.dc.html",
+        "key": "home",
         "label": "Home"
       },
       {
-        "href": "Teachers.dc.html",
+        "key": "teachers",
         "label": "Teachers & safety"
       },
       {
-        "href": "Curriculum.dc.html",
+        "key": "curriculum",
         "label": "Curriculum"
       },
       {
-        "href": "HowItWorks.dc.html",
+        "key": "how",
         "label": "How it works & pricing"
       },
       {
-        "href": "Faq.dc.html",
+        "key": "faq",
         "label": "FAQ"
       },
       {
-        "href": "Contact.dc.html",
+        "key": "contact",
         "label": "Contact & privacy policy"
       }
     ],
