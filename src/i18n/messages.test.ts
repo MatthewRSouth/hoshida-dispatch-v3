@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest'
+import en from '../../messages/en.json'
+import ja from '../../messages/ja.json'
+
+/** Flattens a JSON value to `path` → kind (arrays record their length). */
+function shape(value: unknown, path = ''): Record<string, string> {
+  if (Array.isArray(value)) {
+    return value.reduce<Record<string, string>>(
+      (acc, item, i) => ({ ...acc, ...shape(item, `${path}[${i}]`) }),
+      { [`${path}#length`]: String(value.length) },
+    )
+  }
+  if (value !== null && typeof value === 'object') {
+    return Object.entries(value).reduce<Record<string, string>>(
+      (acc, [key, item]) => ({ ...acc, ...shape(item, path ? `${path}.${key}` : key) }),
+      {},
+    )
+  }
+  return { [path]: typeof value }
+}
+
+describe('messages', () => {
+  it('AC22: ja.json and en.json have identical key paths and array lengths', () => {
+    expect(shape(en)).toEqual(shape(ja))
+  })
+})
