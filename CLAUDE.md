@@ -10,6 +10,7 @@ Marketing site for **Hoshida Dispatch (星田ディスパッチ)**, an English-t
 
 ## This branch replaces the current site
 This repo (`hoshida-dispatch-v3`) is the live site on **Next.js 14** (`app/`, `components/`, `tailwind.config.ts`, DM Serif/DM Sans, indigo/terra tokens). The `redesign` branch rebuilds it on the stack below. `main` auto-deploys to production: **all work goes through branches + PRs into `redesign`, never straight to `main`.**
+- **Base branch: `redesign`.** Every redesign PR targets `redesign` and its title starts with `→ redesign:`. Only the launch PR (Phase 9) targets `main`, and it must first revert the 2026-12-10 revert commit (`d7efc2d` on main) or the redesign commits won't come back.
 - **Remove** as the new structure replaces it: root `app/`, `components/`, `tailwind.config.ts`, `postcss.config.mjs`, `next.config.mjs`, root `*.html` prototypes, `memory/`. Old `plans/` stay as history.
 - **Keep:** `public/images/` (real photos, already EXIF-stripped), `data/teachers.ts` (real teacher names/bios to feed teacher cards later), and the **Parent Hub** (`/parent-hub`, noindex, for parents at the partner 園). Port it unchanged in content; it is out of scope for the redesign.
 - **Port the existing protections** from `app/api/contact/route.ts` (validation, HTML escaping, honeypot) into the new Server Action; Upstash replaces its in-memory limiter.
