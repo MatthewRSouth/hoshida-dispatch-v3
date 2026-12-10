@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Hoshida Dispatch ヘッダー</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="font-family: 'Zen Maru Gothic', sans-serif; color: #23264A; background: rgba(255,248,231,0.97); border-bottom: 3px dashed #FFD66B; line-height: 1.6">
+<div class="hdr" style="max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 12px 22px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #23264A; flex: 0 1 auto; min-width: 0">
+<span class="brand-mark" style="width: 42px; height: 42px; flex: 0 0 auto; border-radius: 50%; background: #FF7A59; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#FFF8E7" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0">
+<span class="brand-name" style="font-weight: 700; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hoshida Dispatch</span>
+<span class="brand-sub" style="font-size: 12px; color: #4A4E72">{{t.brandSub}}</span>
+</span>
+</a>
+<nav class="navlinks" aria-label="{{t.navLabel}}" style="display: flex; flex-wrap: nowrap; white-space: nowrap; gap: 0 4px; flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 15px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<a href="{{it.href}}" aria-current="{{it.ariaCurrent}}" style="color: #23264A; text-decoration: none; padding: 8px 12px; border-radius: 999px; background: {{it.bg}}">{{it.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 0 0 auto">
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; background: #FFFFFF; border: 2px solid #23264A; border-radius: 999px; padding: 3px">
+<button type="button" class="lang-btn" onClick="{{setJa}}" aria-pressed="{{isJa}}" lang="ja" style="border: 0; cursor: pointer; border-radius: 999px; padding: 6px 12px; min-height: 44px; font-weight: 700; font-size: 14px; font-family: inherit; background: {{jaBg}}; color: {{jaFg}}">日本語</button>
+<button type="button" class="lang-btn" onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" style="border: 0; cursor: pointer; border-radius: 999px; padding: 6px 12px; min-height: 44px; font-weight: 700; font-size: 14px; font-family: inherit; background: {{enBg}}; color: {{enFg}}">EN</button>
+</div>
+<a class="header-cta" href="Contact.dc.html" onClick="{{toTrial}}" style="background: #FF7A59; color: #23264A; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 4px 0 #23264A; white-space: nowrap">{{t.cta}}</a>
+<button type="button" class="menu-btn" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-controls="{{menuCtrl}}" aria-label="{{t.menu}}" style="display: none; cursor: pointer; width: 46px; height: 46px; border-radius: 14px; border: 2px solid #23264A; background: #FFFFFF; align-items: center; justify-content: center; padding: 0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#23264A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="mobile-menu" aria-label="{{t.navLabel}}" style="border-top: 2px solid #FFD66B; background: #FFF8E7; padding: 8px 20px 16px; display: flex; flex-direction: column">
+<a href="Main.dc.html" style="color: #23264A; text-decoration: none; font-weight: 700; font-size: 17px; padding: 12px 4px; border-bottom: 1px solid #F1E4BF">{{t.home}}</a>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<a href="{{it.href}}" aria-current="{{it.ariaCurrent}}" style="color: #23264A; text-decoration: none; font-weight: 700; font-size: 17px; padding: 12px 4px; border-bottom: 1px solid #F1E4BF">{{it.label}}</a>
+</sc-for>
+<a href="Contact.dc.html" onClick="{{toTrial}}" style="margin-top: 12px; text-align: center; background: #FF7A59; color: #23264A; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: 0 4px 0 #23264A">{{t.cta}}</a>
+</nav>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ja","en"],"default":"ja"},"current":{"editor":"enum","options":["home","teachers","curriculum","how","faq","contact"],"default":"home"},"onLang":{"editor":null},"$preview":{"width":1440,"height":72}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: false };
+  }
+
+  dict() {
+    return {
+      ja: {
+        brandSub: '星田インターの英語講師派遣',
+        navLabel: 'メインメニュー',
+        langLabel: '表示言語',
+        menu: 'メニュー',
+        home: 'トップ',
+        cta: '無料体験レッスン',
+        nav: [
+          { key: 'teachers', href: 'Teachers.dc.html', label: '講師と安心' },
+          { key: 'curriculum', href: 'Curriculum.dc.html', label: 'カリキュラム' },
+          { key: 'how', href: 'HowItWorks.dc.html', label: '導入の流れ・料金' },
+          { key: 'faq', href: 'Faq.dc.html', label: 'よくある質問' }
+        ]
+      },
+      en: {
+        brandSub: 'English teacher dispatch',
+        navLabel: 'Main menu',
+        langLabel: 'Language',
+        menu: 'Menu',
+        home: 'Home',
+        cta: 'Free trial lesson',
+        nav: [
+          { key: 'teachers', href: 'Teachers.dc.html', label: 'Teachers & safety' },
+          { key: 'curriculum', href: 'Curriculum.dc.html', label: 'Curriculum' },
+          { key: 'how', href: 'HowItWorks.dc.html', label: 'Pricing & setup' },
+          { key: 'faq', href: 'Faq.dc.html', label: 'FAQ' }
+        ]
+      }
+    };
+  }
+
+  setLang(lang) {
+    try { window.localStorage.setItem('hd-lang', lang); } catch (e) { /* storage unavailable */ }
+    if (typeof this.props.onLang === 'function') this.props.onLang(lang);
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ja';
+    const t = this.dict()[lang];
+    const current = this.props.current ?? 'home';
+    const on = { bg: '#1F6BD1', fg: '#FFFFFF' };
+    const open = !!this.state.menu;
+    return {
+      t,
+      items: t.nav.map((n) => ({
+        ...n,
+        ariaCurrent: n.key === current ? 'page' : null,
+        bg: n.key === current ? '#FFE27A' : 'transparent'
+      })),
+      isJa: lang === 'ja',
+      isEn: lang === 'en',
+      jaBg: lang === 'ja' ? on.bg : 'transparent',
+      jaFg: lang === 'ja' ? on.fg : '#23264A',
+      enBg: lang === 'en' ? on.bg : 'transparent',
+      enFg: lang === 'en' ? on.fg : '#23264A',
+      setJa: () => this.setLang('ja'),
+      setEn: () => this.setLang('en'),
+      menuOpen: open,
+      menuCtrl: open ? 'mobile-menu' : null,
+      toggleMenu: () => this.setState({ menu: !open }),
+      toTrial: () => { try { window.localStorage.setItem('hd-inq', '0'); } catch (e) { /* no-op */ } }
+    };
+  }
+}
+</script>
+</body>
+</html>

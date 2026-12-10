@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よくあるご質問｜Hoshida Dispatch</title>
+<meta name="description" content="レッスン、講師と安全、料金・契約、体験レッスンについてのよくあるご質問。">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFF8E7}
+a{color:#1F6BD1}a:hover{color:#164F9C}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty2{animation:floaty 6.5s ease-in-out infinite;animation-delay:-2s}
+@media (prefers-reduced-motion: reduce){.floaty,.floaty2{animation:none}}
+@media (max-width: 1120px){.navlinks,.header-cta,.brand-sub{display:none !important}.menu-btn{display:flex !important}.mobile-bar{display:flex !important}body{padding-bottom:76px}}
+@media (max-width: 600px){.hero-bubble{display:none !important}}
+@media (max-width: 420px){.brand-name{font-size:14px !important}.brand-mark{width:34px !important;height:34px !important}.lang-btn{padding:6px 8px !important;font-size:13px !important}.hdr{padding:8px 12px !important;gap:8px !important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#23264A;color:#FFFFFF;padding:10px 16px;border-radius:12px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F6BD1;outline-offset:2px}
+input,textarea,select{font:inherit}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;box-sizing:border-box;font-weight:700;font-size:13px;line-height:1.45;color:#4A4200;background:repeating-linear-gradient(45deg,#FFF3C2 0 12px,#FFEBA6 12px 24px)}
+.ph-blue{color:#123E66;background:repeating-linear-gradient(45deg,#E3F3FF 0 12px,#CFE9FF 12px 24px)}
+.ph-pink{color:#6B1634;background:repeating-linear-gradient(45deg,#FFE9F0 0 12px,#FFD6E3 12px 24px)}
+.ph-green{color:#0F4D33;background:repeating-linear-gradient(45deg,#E3F8EE 0 12px,#CDF1DF 12px 24px)}
+.ph-purple{color:#3A2A80;background:repeating-linear-gradient(45deg,#F1EDFF 0 12px,#E2DAFF 12px 24px)}
+</style>
+</helmet>
+<div style="font-family: 'Zen Maru Gothic', sans-serif; color: #23264A; background: #FFF8E7; line-height: 1.75; overflow-x: clip">
+<a class="skip" href="#main">{{t.skip}}</a>
+<div style="position: sticky; top: 0; z-index: 30">
+<dc-import name="Header" lang="{{lang}}" current="faq" on-lang="{{setLang}}" hint-size="100%,68px"></dc-import>
+</div>
+
+<main id="main">
+<section style="background: #EEE8FF; padding: 32px 0 56px; border-radius: 0 0 64px 64px">
+<div style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
+<nav aria-label="{{t.crumbLabel}}" style="font-size: 14px; font-weight: 700"><a href="Main.dc.html" style="color: #164F9C">{{t.home}}</a> › <span aria-current="page">{{t.crumb}}</span></nav>
+<p style="margin: 22px 0 8px; font-weight: 700; color: #4B36B8; letter-spacing: 0.1em; font-size: 14px">FAQ</p>
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(30px, 4vw, 50px); line-height: 1.35">{{t.title}}</h1>
+<p style="margin: 14px 0 0; font-size: 18px">{{t.lead}}</p>
+</div>
+</section>
+
+<section style="padding: 56px 0 72px">
+<div style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
+<div role="group" aria-label="{{t.filterLabel}}" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px">
+<sc-for list="{{chips}}" as="cp" hint-placeholder-count="5">
+<button type="button" onClick="{{cp.pick}}" aria-pressed="{{cp.selected}}" style="cursor: pointer; font-family: inherit; font-weight: 700; font-size: 15px; padding: 8px 18px; min-height: 44px; border-radius: 999px; border: 3px solid #23264A; background: {{cp.bg}}; color: {{cp.fg}}">{{cp.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 36px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<section aria-labelledby="{{g.hid}}">
+<h2 id="{{g.hid}}" style="margin: 0 0 14px; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{g.color}}" aria-hidden="true"></span>{{g.title}}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{g.items}}" as="q" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 22px; border: 3px solid {{q.border}}">
+<h3 style="margin: 0">
+<button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" aria-controls="{{q.ctrl}}" style="cursor: pointer; width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; background: transparent; border: 0; padding: 16px 18px; min-height: 56px; font-family: inherit; font-weight: 700; font-size: 16px; color: #23264A">
+<span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #DDF1FF; display: flex; align-items: center; justify-content: center" aria-hidden="true">Q</span>
+<span style="flex: 1 1 auto">{{q.q}}</span>
+<span style="flex: 0 0 auto; font-size: 22px" aria-hidden="true">{{q.icon}}</span>
+</button>
+</h3>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}">
+<div id="{{q.pid}}" style="padding: 0 18px 18px; font-size: 16px">{{q.a}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<div style="margin-top: 48px; background: #FFFFFF; border: 3px solid #23264A; border-radius: 32px; box-shadow: 0 6px 0 #23264A; padding: 28px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: 22px">{{t.moreTitle}}</h2>
+<p style="margin: 6px 0 0; font-size: 16px">{{t.moreLead}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="{{telHref}}" style="background: #FFFFFF; color: #23264A; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; border: 3px solid #23264A">{{t.phone}}</a>
+<a href="Contact.dc.html" onClick="{{toOther}}" style="background: #FF7A59; color: #23264A; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 999px; box-shadow: 0 4px 0 #23264A">{{t.contact}}</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'ja';
+    try { const v = window.localStorage.getItem('hd-lang'); if (v === 'en' || v === 'ja') lang = v; } catch (e) { /* storage unavailable */ }
+    this.state = Object.assign({ lang }, typeof this.initialState === 'function' ? this.initialState() : {});
+    this.thanksEl = null;
+  }
+
+  componentDidMount() {
+    this.syncDocument();
+    if (typeof this.afterMount === 'function') this.afterMount();
+  }
+
+  componentDidUpdate() { this.syncDocument(); }
+
+  syncDocument() {
+    try {
+      document.documentElement.lang = this.state.lang;
+      document.title = this.dict()[this.state.lang].docTitle;
+    } catch (e) { /* no document in this preview */ }
+  }
+
+  remember(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* no-op */ }
+  }
+
+  focusId(id) {
+    try { const el = document.getElementById(id); if (el) el.focus(); } catch (e) { /* no-op */ }
+  }
+
+  // Arrow-key handling for tablists
+  tabKeys(current, count, select, idPrefix) {
+    return (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      let next = null;
+      if (keys[e.key]) next = (current + keys[e.key] + count) % count;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = count - 1;
+      if (next === null) return;
+      e.preventDefault();
+      select(next, () => this.focusId(idPrefix + next));
+    };
+  }
+
+  initialState() { return { cat: -1, open: { '0-0': true } }; }
+
+  dict() {
+    return {
+      ja: {
+        docTitle: 'よくあるご質問｜Hoshida Dispatch',
+        skip: '本文へ移動',
+        home: 'トップ',
+        crumbLabel: 'パンくずリスト',
+        crumb: 'よくある質問',
+        title: 'よくあるご質問',
+        lead: '園長先生・主任の先生からよくいただくご質問をまとめました。',
+        filterLabel: '質問の種類で絞り込む',
+        all: 'すべて',
+        phone: '電話：[06-XXXX-XXXX]',
+        phoneTel: '[06XXXXXXXX]',
+        moreTitle: 'ご質問が解決しない場合は',
+        moreLead: 'お電話またはお問い合わせフォームから、お気軽にご相談ください。',
+        contact: 'お問い合わせフォームへ',
+        cats: [
+          { title: 'レッスンについて', items: [
+            { q: '1回のレッスンは何分ですか？', a: '年齢に合わせて、0〜2歳児は10〜15分、年少は25分、年中・年長は30分ほどです。' },
+            { q: 'レッスンは英語だけで行いますか？', a: '英語で進めるのが基本です。必要なときは[日本語でも声をかけ]、子どもたちが安心して参加できるようにしています。' },
+            { q: '0〜2歳児クラスにも対応できますか？', a: 'はい。0歳・1歳・2歳のお部屋ごとに、1回10〜15分ほどの歌・手あそび中心のレッスンを、食事・午睡の前に行います。' },
+            { q: '1クラスの人数に上限はありますか？', a: '1クラス[○]名程度まで対応します。人数が多い場合はグループに分けて実施します。' },
+            { q: '恥ずかしがる子や、泣いてしまう子がいても大丈夫ですか？', a: '無理に参加させることはしません。見ているだけでも大丈夫です。安心できたら、少しずつ輪に入れるよう声をかけます。' },
+            { q: 'ハロウィンやクリスマスなどの内容は変えられますか？', a: 'はい。園の方針に合わせて、テーマや行事の内容を変更・省略できます。' },
+            { q: '発表会などの行事にも参加できますか？', a: '発表会や季節の会への参加も承ります（[要相談]）。' }
+          ] },
+          { title: '講師と安全について', items: [
+            { q: '講師が休んだ場合はどうなりますか？', a: '[星田インターの講師]が代講します。代講が難しい場合は[振替レッスン]で対応し、実施しなかった回の料金はいただきません。' },
+            { q: '星田インターの講師は、どのように時間を確保していますか？', a: '[派遣を担当する講師は、○曜日の午前を派遣専用の時間としています。母体校の授業とは別に確保しているため、母体校の都合で貴園のレッスンが中止になることはありません。]' },
+            { q: '担任の先生の同席は必要ですか？', a: '安全のため、見守りとして同席をお願いしています。準備・進行・片付けは講師が行います。' },
+            { q: '講師の身元確認はどのように行っていますか？', a: '採用時に面接・身元確認・[無犯罪証明（性犯罪歴）の確認]を行っています。詳しくは「講師と安心」のページをご覧ください。' },
+            { q: '子どもたちの写真の扱いは？', a: 'ウェブサイトなどへの掲載は、園と保護者の同意を得た写真のみです。' }
+          ] },
+          { title: '料金・ご契約について', items: [
+            { q: '料金はいくらですか？', a: '園の規模やレッスンの回数によって異なるため、無料でお見積もりしています。お気軽にお問い合わせください。' },
+            { q: '教材費や交通費はかかりますか？', a: '[料金に含まれています]。製作の材料も講師が用意します。' },
+            { q: '夏休みなど長期休暇の扱いは？', a: '長期休暇中のレッスンは[園のご希望に合わせて実施・お休みを選べます]。料金は[実施回数に応じて計算]します。' },
+            { q: '警報や学級閉鎖でお休みになった場合は？', a: '[振替レッスン、または返金で対応します。]' },
+            { q: '契約期間や途中解約について教えてください。', a: '[最低○か月]からご契約いただけます。解約は[○か月前]までにお知らせください。' },
+            { q: '契約の形態は？', a: '[業務委託契約]です。[※労働者派遣の場合は許可番号を記載]' },
+            { q: '保護者の方の追加負担はありますか？', a: '[園とのご契約のため、保護者の方の追加負担はありません]。' }
+          ] },
+          { title: '体験レッスン・お問い合わせについて', items: [
+            { q: '体験レッスンはどのように行いますか？', a: 'ご希望の日時に講師が伺い、1クラスで[30]分のレッスンを行います。その後、園長先生・担任の先生とお話しします。費用はかかりません。' },
+            { q: '体験レッスンを受けたら、契約しないといけませんか？', a: 'いいえ。体験レッスンだけでも大丈夫です。無理なご案内はいたしません。' },
+            { q: '対応エリアはどこですか？', a: '[大阪府○○市・○○市]を中心に伺っています。エリア外の場合もご相談ください。' },
+            { q: '資料はもらえますか？', a: 'はい。お問い合わせフォームで「資料請求」を選んでいただくと、資料（PDF）をメールでお送りします。' }
+          ] }
+        ]
+      },
+      en: {
+        docTitle: 'FAQ | Hoshida Dispatch',
+        skip: 'Skip to content',
+        home: 'Home',
+        crumbLabel: 'Breadcrumb',
+        crumb: 'FAQ',
+        title: 'Frequently asked questions',
+        lead: 'Questions we often hear from principals and head teachers.',
+        filterLabel: 'Filter by topic',
+        all: 'All',
+        phone: 'Call: [06-XXXX-XXXX]',
+        phoneTel: '[06XXXXXXXX]',
+        moreTitle: 'Still have a question?',
+        moreLead: 'Call us or use the contact form. We’re happy to help.',
+        contact: 'Go to the contact form',
+        cats: [
+          { title: 'Lessons', items: [
+            { q: 'How long is a lesson?', a: 'It depends on age: 10–15 minutes for ages 0–2, 25 minutes for age 3, and about 30 minutes for ages 4 and 5.' },
+            { q: 'Are lessons only in English?', a: 'Lessons are taught in English. When needed, teachers [also speak Japanese] so every child feels safe joining in.' },
+            { q: 'Do you teach ages 0–2?', a: 'Yes. 10–15 minute sessions for each 0, 1 and 2-year-old room, built around songs and finger play, before meals and naps.' },
+            { q: 'Is there a class-size limit?', a: 'Up to about [0] children per class. Larger classes are split into groups.' },
+            { q: 'What about shy children or children who cry?', a: 'We never force anyone to join. Watching is fine. When they feel safe, we gently invite them into the circle.' },
+            { q: 'Can you change Halloween or Christmas content?', a: 'Yes. Themes and events can be changed or skipped to fit your school’s policies.' },
+            { q: 'Can teachers join school events?', a: 'Yes, for shows and seasonal parties ([please ask]).' }
+          ] },
+          { title: 'Teachers and safety', items: [
+            { q: 'What happens if the teacher is sick?', a: 'A [Hoshida teacher] covers. If that isn’t possible, we arrange a [make-up lesson] and you aren’t charged for the missed lesson.' },
+            { q: 'How do Hoshida teachers have time to visit?', a: '[Dispatch teachers keep set weekday mornings free just for partner schools, separate from their Hoshida classes, so your lessons aren’t cancelled because of Hoshida’s schedule.]' },
+            { q: 'Does a class teacher need to stay in the room?', a: 'Yes, to supervise for safety. Our teacher handles preparation, teaching and tidying up.' },
+            { q: 'How do you check teachers’ backgrounds?', a: 'Interviews, identity checks and [criminal-record (sex-offence) checks] when hiring. See the Teachers & safety page for details.' },
+            { q: 'How do you handle children’s photos?', a: 'We only publish photos with the consent of the school and parents.' }
+          ] },
+          { title: 'Pricing and contracts', items: [
+            { q: 'How much does it cost?', a: 'It depends on your school’s size and how often you’d like lessons, so we prepare a free quote. Please get in touch.' },
+            { q: 'Are materials and travel included?', a: '[Yes, they’re included.] Teachers also bring craft supplies.' },
+            { q: 'What about summer and other long holidays?', a: 'You can [choose to continue or pause lessons] during long holidays. Fees are [based on lessons held].' },
+            { q: 'What if lessons are cancelled for warnings or class closures?', a: '[We arrange a make-up lesson or a refund.]' },
+            { q: 'What are the contract terms?', a: 'Contracts start from [a minimum of 0 months], with [0 months’] notice to cancel.' },
+            { q: 'What type of contract is it?', a: '[A service (gyomu itaku) contract.] [If worker dispatch: licence number here.]' },
+            { q: 'Is there any extra cost for parents?', a: '[No. The contract is with the school, so parents pay nothing extra.]' }
+          ] },
+          { title: 'Trial lessons and contact', items: [
+            { q: 'How does the trial lesson work?', a: 'A teacher visits at a time that suits you and teaches one class for [30] minutes, then we talk with the principal and class teacher. It’s free.' },
+            { q: 'Do we have to sign up after a trial?', a: 'Not at all. A trial on its own is fine, and we won’t pressure you.' },
+            { q: 'Which areas do you cover?', a: 'Mainly [City A and City B, Osaka]. Please ask if you’re outside these areas.' },
+            { q: 'Can I get a brochure?', a: 'Yes. Choose "Brochure" on the contact form and we’ll email you the PDF.' }
+          ] }
+        ]
+      }
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang === 'en' ? 'en' : 'ja';
+    const t = this.dict()[lang];
+    const cat = typeof this.state.cat === 'number' ? this.state.cat : -1;
+    const open = this.state.open || {};
+    const colors = ['#5DB6F7', '#6FD9A8', '#FF8FB1', '#FFA94D'];
+    const chipDefs = [{ label: t.all, v: -1 }].concat(t.cats.map((c, i) => ({ label: c.title, v: i })));
+    const toggle = (key) => this.setState({ open: { ...open, [key]: !open[key] } });
+    return {
+      t,
+      lang,
+      setLang: (l) => this.setState({ lang: l === 'en' ? 'en' : 'ja' }),
+      telHref: 'tel:' + t.phoneTel.replace(/[^0-9+]/g, ''),
+      toOther: () => this.remember('hd-inq', '3'),
+      chips: chipDefs.map((c) => ({
+        label: c.label,
+        selected: c.v === cat,
+        bg: c.v === cat ? '#1F6BD1' : '#FFFFFF',
+        fg: c.v === cat ? '#FFFFFF' : '#23264A',
+        pick: () => this.setState({ cat: c.v })
+      })),
+      groups: t.cats
+        .map((c, ci) => ({ c, ci }))
+        .filter(({ ci }) => cat < 0 || ci === cat)
+        .map(({ c, ci }) => ({
+          hid: 'faq-cat-' + ci,
+          title: c.title,
+          color: colors[ci % colors.length],
+          items: c.items.map((it, ii) => {
+            const key = ci + '-' + ii;
+            const isOpen = !!open[key];
+            return {
+              ...it,
+              pid: 'faq-a-' + key,
+              ctrl: isOpen ? 'faq-a-' + key : null,
+              open: isOpen,
+              icon: isOpen ? '−' : '+',
+              border: isOpen ? '#23264A' : 'transparent',
+              toggle: () => toggle(key)
+            };
+          })
+        }))
+    };
+  }
+}
+</script>
+</body>
+</html>

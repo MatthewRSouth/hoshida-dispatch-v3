@@ -1,154 +1,156 @@
-# CLAUDE.md — Hoshida Dispatch Website
+# Hoshida Dispatch — marketing site
 
-## Project Overview
+Marketing site for **Hoshida Dispatch (星田ディスパッチ)**, an English-teacher dispatch service run by Hoshida International School (Osaka). Teachers who teach early-years classes at Hoshida visit kindergartens, nurseries and こども園 to teach English.
 
-Hoshida Dispatch is a company based in Katano, Osaka that sends qualified English teachers to kindergartens across Japan. **Hoshida International School** is the parent organisation. This is a real business.
+- **Buyer:** the 園長 / 主任 of a Japanese kindergarten or nursery. Parents are a secondary audience.
+- **Primary goal of every page:** get a school to book a **free trial lesson** (無料体験レッスン). Secondary: brochure request, pricing inquiry.
+- **Language:** Japanese first (default, no URL prefix). English at `/en`. Every visible string exists in both.
+- **Live domain:** hoshidadispatch.com (Vercel).
+- **Current client:** 念法幼稚園 (shown as "Ninpo School" in the design; confirm spelling). Parent school: Hoshida International. Never invent other clients or quotes.
 
-This repo is the marketing website plus a parent-facing **Parent Hub** for families at partner kindergartens (currently 念法幼稚園 / Nenpo Kindergarten).
+## This branch replaces the current site
+This repo (`hoshida-dispatch-v3`) is the live site on **Next.js 14** (`app/`, `components/`, `tailwind.config.ts`, DM Serif/DM Sans, indigo/terra tokens). The `redesign` branch rebuilds it on the stack below. `main` auto-deploys to production: **all work goes through branches + PRs into `redesign`, never straight to `main`.**
+- **Remove** as the new structure replaces it: root `app/`, `components/`, `tailwind.config.ts`, `postcss.config.mjs`, `next.config.mjs`, root `*.html` prototypes, `memory/`. Old `plans/` stay as history.
+- **Keep:** `public/images/` (real photos, already EXIF-stripped), `data/teachers.ts` (real teacher names/bios to feed teacher cards later), and the **Parent Hub** (`/parent-hub`, noindex, for parents at the partner 園). Port it unchanged in content; it is out of scope for the redesign.
+- **Port the existing protections** from `app/api/contact/route.ts` (validation, HTML escaping, honeypot) into the new Server Action; Upstash replaces its in-memory limiter.
+- Existing routes `/`, `/teachers`, `/schools`, `/parent-hub` must keep working or 301-redirect (`/schools` → `/how-it-works`).
 
-**Audiences:**
-1. Japanese kindergartens considering hiring teachers (homepage, schools, teachers pages)
-2. Parents of children already taught by Hoshida teachers (parent hub)
+### Rules carried over from the current site
+- Photos show real children: no names in alt text or file names. New photos: fix EXIF rotation, ≤1600px, strip GPS, < ~300 KB, lowercase-hyphen names, check the crop.
+- Don't add or change real email addresses or phone numbers unless Matthew says so.
+- The partner 園 is written **念法幼稚園** in the current site; the design's "Ninpo School" copy must match whatever Matthew confirms.
 
----
+## Source of truth
 
-## Tech Stack
+| What | Where |
+|---|---|
+| Visual design (layout, colours, spacing, interactions) | `design/*.dc.html` — read-only reference. See `design/README.md` for how to read them. |
+| All copy, both languages | `messages/ja.json`, `messages/en.json` — already extracted from the design. |
+| Design tokens | `src/app/globals.css` (`@theme`) |
+| Design spec (components, sections, breakpoints) | `docs/DESIGN.md` |
+| Build order and acceptance checks | `docs/PLAN.md` |
+| Facts and photos still missing | `docs/CONTENT-TODO.md` |
+| Why we chose things | `docs/DECISIONS.md` |
+| Security plan and required controls | `docs/SECURITY.md` |
 
-- **Next.js 14** (App Router) + **React 18** + **TypeScript** (strict)
-- **Tailwind CSS 3** — design tokens live in `tailwind.config.ts`
-- **Fonts:** DM Serif Display + DM Sans via `next/font/google` (`app/layout.tsx`), exposed as `font-serif` / `font-sans`
-- **Icons:** `lucide-react`
-- **Email:** Resend, via the `/api/contact` route
-- **Hosting:** Vercel
+When the design file and this doc disagree on visuals, the design file wins. When they disagree on copy, `messages/*.json` wins.
 
-### Commands
+## Stack
+
+- Next.js 16 (App Router, `src/` dir, TypeScript strict, Turbopack). Keep on the latest 16.x patch — there is a scheduled security release on 2026-12-15.
+- React 19, Tailwind CSS v4 (CSS-first config in `globals.css`, no `tailwind.config.js`).
+- `next-intl` for i18n routing and messages (`localePrefix: 'as-needed'`, `defaultLocale: 'ja'`).
+- `zod` for form validation, `resend` for sending inquiry emails (Server Action).
+- `@upstash/ratelimit` + `@upstash/redis` for rate limiting, Cloudflare Turnstile for bot checks, Vercel Firewall rule on the contact POST.
+- Font: Zen Maru Gothic 500/700 via `next/font/google`, exposed as `--font-zen-maru`.
+- Hosting: Vercel. Node ≥ 22.12 (Vitest 5 requires it).
+
+## Commands
+
 ```bash
-npm run dev     # local dev server
-npm run build   # production build (needs network access to Google Fonts)
-npm run lint
-npx tsc --noEmit  # type check without building
+npm run dev        # local dev (Turbopack)
+npm run build      # production build — must pass before every PR
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # Vitest unit tests (src/lib logic: schemas, rate limit, Turnstile, env)
+npm run test:e2e   # Playwright smoke + axe accessibility checks
 ```
+Keep these in sync with `.claude/hooks/config.sh` (the hooks run typecheck + lint after every edit and `npm test` before Claude stops).
 
-### Environment variables (`.env.local`, never committed)
-| Var | Purpose |
-|-----|---------|
-| `RESEND_API_KEY` | Resend API key |
-| `CONTACT_EMAIL` | Where contact form enquiries are sent (required; route returns 500 without it) |
-| `RESEND_FROM` | Optional sender, defaults to `Hoshida Dispatch <onboarding@resend.dev>` |
-
----
-
-## File Structure
+## Project structure
 
 ```
-app/
-  layout.tsx              root layout, fonts, site metadata
-  globals.css             Tailwind base + custom keyframes (fadeUp, scroll-strip, pulse-dot)
-  page.tsx                Homepage
-  teachers/page.tsx       Teachers page
-  schools/page.tsx        For Schools page (hero, features, process, pricing, testimonials, CTA)
-  parent-hub/page.tsx     Parent Hub (static, noindex)
-  api/contact/route.ts    Contact form POST handler (Resend)
-components/
-  layout/Nav.tsx          'use client' — sticky frosted nav, mobile menu, active link
-  layout/Footer.tsx       dark ink footer, 4 columns
-  sections/               page sections; client components where interactive
-    ContactForm.tsx       'use client'
-    SchoolEmailForm.tsx   'use client'
-    FaqAccordion.tsx      'use client'
-    TeacherCards.tsx      'use client' — reads data/teachers.ts
-    PhotoStrip.tsx        'use client' — auto-scrolling photo strip (homepage)
-  ui/Button.tsx           typed Button (link or button), variants + sizes
-data/
-  teachers.ts             Teacher type + records (Brandon, Remon, Satoko)
-public/images/            all site photos
-plans/                    per-page build plans + previous session summary
-memory/                   older project notes
-*.html (repo root)        LEGACY static HTML prototypes — design reference only
+src/
+  app/
+    [locale]/
+      layout.tsx          # <html lang>, fonts, NextIntlClientProvider, Header, Footer, MobileCtaBar
+      page.tsx            # トップ (Home)
+      teachers/page.tsx   # 講師と安心
+      curriculum/page.tsx # カリキュラム
+      how-it-works/page.tsx # 導入の流れ・料金
+      faq/page.tsx        # よくある質問
+      contact/page.tsx    # お問い合わせ (+ privacy policy section)
+    actions/contact.ts    # Server Action: rate limit → Turnstile → honeypot → zod → Resend
+    sitemap.ts, robots.ts, opengraph-image.tsx
+    globals.css
+  components/
+    layout/   Header, Footer, MobileCtaBar, LanguageSwitcher, SkipLink
+    ui/       Button, SectionHeading, PageHero, Photo, Tabs, Accordion, CtaBand, FactsStrip, Pill
+    sections/ one component per design section (FeatureGrid, ClientCard, VoiceCard, SafetyGrid, HireSteps, AgeCurriculum, LessonFlow, SeasonYear, NewsletterSample, Timetable, RoleSplit, PriceBlock, ContractList, FaqList, ContactForm …)
+  i18n/       routing.ts, request.ts, navigation.ts
+  lib/        env.ts (zod env, server-only), contact-schema.ts (zod), rate-limit.ts, turnstile.ts, site.ts
+  proxy.ts    # next-intl locale routing + security headers + CSP nonce (Next 16 file convention)
+messages/ ja.json en.json
+design/   *.dc.html (reference only — never import, never ship)
+docs/
+public/images/   real photos (WebP/AVIF), og image, brochure PDF
 ```
 
-**The `.html` files in the repo root are the original static prototypes.** Don't edit them or build features in them. The Next.js app in `app/` and `components/` is the source of truth.
+## Rules
 
----
+### Copy and i18n
+- **Never hardcode user-facing text in components.** Every string comes from `messages/*.json` via `useTranslations` / `getTranslations`. Arrays and objects (features, FAQs, months…) use `t.raw('key')` and are typed.
+- Add a key to **both** `ja.json` and `en.json` in the same change. Japanese is written first; English mirrors it.
+- **Do not invent facts.** Text in `[square brackets]` is a placeholder for a real fact (price, area, phone, policy, names). Keep the brackets until the real value is supplied in `docs/CONTENT-TODO.md`. Never replace a placeholder with a made-up number or name.
+- Japanese register: polite B2B keigo for the 園長 (貴園, 承ります, ご覧いただけます, いたします). Never use お/ご on our own staff's actions (担当講師が欠勤する場合も…代講いたします). Use 園児の皆さん, not お子さま, when addressing schools. Use 製作, not こうさく.
+- Testimonials are real quotes — never edit their wording. Hoshida quotes are always labelled as coming from the parent school (母体校).
+- Prices are intentionally not published. Pricing CTAs say 「料金を問い合わせる」.
 
-## Pages
+### Design fidelity
+- Use the tokens in `globals.css` (`bg-cream`, `text-ink`, `bg-coral`, `shadow-pop`, `rounded-card` …). **No raw hex values in components.** If a colour is missing, add a token first.
+- Match the design's spacing, radius, borders and hard offset shadows. The look is: cream ground, bright pastel sections with 64px rounded tops, chunky navy (ink) borders, `0 6px 0` hard shadows, pill buttons, rounded Zen Maru Gothic.
+- Photos: use `<Photo>` everywhere. Until a real image exists it renders the striped placeholder with its caption (from messages), exactly like the design. Real images go through `next/image` with `alt` text, `sizes`, lazy loading below the fold.
+- Responsive: mobile first. Check every page at 375, 768, 1024 and 1440px. Nav collapses to the menu button below 1120px; the fixed bottom CTA bar shows below 1120px; floating hero bubbles hide below 600px.
+- Motion: only the gentle `floaty` animation on decorative stickers. Respect `prefers-reduced-motion`.
 
-| Route | File | Notes |
-|-------|------|-------|
-| `/` | `app/page.tsx` | Hero, photo strip, offer, Montessori philosophy, FAQ, contact form |
-| `/teachers` | `app/teachers/page.tsx` | Hero, teaching style, teacher cards, "students first", CTA + contact form |
-| `/schools` | `app/schools/page.tsx` | Features, what you get, process, pricing, testimonials, inline email CTA |
-| `/parent-hub` | `app/parent-hub/page.tsx` | News & announcements, lesson schedule, what they're learning, contact. Pure server component. `robots: noindex` |
+### Accessibility (non-negotiable)
+- One `<h1>` per page, logical heading order, `<main id="main">` + skip link.
+- Real `<button>` / `<a href>` / `<input>` + `<label>` — never click handlers on divs.
+- Tabs follow the ARIA tabs pattern (roving tabindex, arrow/Home/End keys). Accordions use `aria-expanded` + `aria-controls` (only when the panel exists).
+- The language switcher sets `<html lang>` via the route; English inline phrases on Japanese pages get `lang="en"`.
+- Text contrast ≥ 4.5:1 (navy on coral is fine; white on coral is **not**). Touch targets ≥ 44px. Visible focus ring (`:focus-visible`).
 
-Nav links: Home, Teachers, Schools, Parent Hub. Only the **Apply** CTA is shown (Log in was removed).
+### Code style
+- Clean, modular, readable over clever. Small components, one section per file.
+- TypeScript strict. Type all props and message shapes (augment `next-intl`'s `AppConfig` with `typeof ja`).
+- Server Components by default; `'use client'` only for interactive pieces (Tabs, Accordion, FAQ filter, ContactForm, LanguageSwitcher, mobile menu).
+- Always handle errors: the Server Action returns a typed `{ ok: true } | { ok: false, error }` result, and the form shows inline errors and a retry state. No silent `catch`.
+- Secrets only in env vars (`.env.local`, Vercel). Never commit `.env*` except `.env.example`.
 
-### Parent Hub scope
-The parent hub is about **lessons**, not buses. Bus routes, route status, driver contacts and the day-selector schedule from the old prototype were deliberately removed (see `plans/parent-hub-plan.md`). Don't bring them back.
+### Security (full plan: `docs/SECURITY.md`)
+- The contact Server Action runs its checks in this order and none may be skipped: **rate limit → Turnstile (server-side) → honeypot/min time → zod → send**.
+- Never trust the client: validate everything on the server with zod, including `?type=`. Max lengths on all fields; no line breaks in single-line fields.
+- Email: `from`/`to` come from env only. The visitor's address goes only in `replyTo` or as the auto-reply recipient. Never put raw user input into HTML.
+- Secrets: only in env vars, read through `lib/env.ts` (`import 'server-only'`). Never `NEXT_PUBLIC_` a secret. Never log secrets, message bodies, emails or phone numbers.
+- Errors to the browser are generic codes; details stay in server logs with a request ID.
+- Don't loosen the CSP, add `allowedOrigins`, add `images.remotePatterns`, or add a dependency without checking `docs/SECURITY.md` and saying why.
+- No user-controlled redirects.
 
----
+## How I work
+- I'm an experienced React / Next.js / web developer. Skip introductory explanations.
+- Prefer clean, maintainable, modular code over clever one-liners.
+- Always include error handling and type definitions. TypeScript strict, no `any` (use `unknown` and narrow).
+- Before recommending or adding a library, check that it is actively maintained (recent release, open issues triaged). Say what you checked. Prefer platform/Next.js built-ins.
+- When I report an error, ask for the full error trace before proposing a fix, unless you can reproduce it yourself.
+- Match existing patterns in the codebase before inventing new ones.
+- Don't touch `design/` files — they are the reference.
 
-## Design System
+## Workflow
+`docs/PLAN.md` is the **roadmap** (phases 0–9). Each phase (or each page in Phase 4) is one feature cycle:
+`/plan <phase>` → planner writes `docs/plans/<slug>.md` → plan-reviewer tightens it → **I approve** → `/ship <slug>` → implementor → verifier → code-reviewer → PR.
+- The plan's acceptance criteria must include the phase's **Checks** from `docs/PLAN.md` and any `docs/SECURITY.md` controls the phase touches.
+- **Tiny** changes (copy fix, one-line bug): just do it; hooks still run typecheck, lint and tests.
+- After each cycle: `npm run build` passes, both locales checked at 375px and 1440px.
+- Record lasting architecture choices as ADRs in `docs/decisions/` (`docs/DECISIONS.md` holds the original stack choices).
 
-Use the Tailwind tokens. Don't hardcode hex values when a token exists.
+## Agents
+<!-- The `model:` line in each .claude/agents/*.md file is the source of truth. Update this table if you change one. -->
+| Agent | Does | Runs | Model |
+|---|---|---|---|
+| planner | Writes `docs/plans/<slug>.md`: goal, non-goals, testable ACs, files, risks. Read-only + web. | `/plan`, first | opus |
+| plan-reviewer | Tightens the plan, gives 5-line summary + open questions. Approval gate. | `/plan`, second | opus |
+| implementor | Tests first per AC, implements in its own worktree/branch, opens PR. | `/ship`, after I approve | sonnet |
+| verifier | Runs the app, walks each AC in Playwright with screenshots at 375/1440px in ja + en. | `/ship`, after implementor | sonnet |
+| code-reviewer | Reviews diff vs plan + verify report: correctness, security (`docs/SECURITY.md`), missing ACs. | `/ship`, last | opus |
 
-| Token | Hex | Use |
-|-------|-----|-----|
-| `cream` | #FAEDCA | page background |
-| `cream-dark` | #F0DCA8 | borders |
-| `cream-deeper` | #E8CF90 | pip accents |
-| `indigo` / `-light` / `-dark` | #6C7DE2 / #EEF0FC / #4A5BC4 | primary accent, CTAs, card backgrounds, hover |
-| `terra` / `-light` / `-dark` | #E18F64 / #FAE8DC / #C46F44 | secondary accent, italic headings |
-| `ink` | #2B2D42 | dark sections, body text |
-| `muted` | #7A7D95 | secondary text |
-| `white` | #FFFDF7 | card backgrounds (note: overrides Tailwind's pure white) |
-
-**Layout conventions**
-- `max-w-site` (1400px), sections use `px-[5vw]`, bottom spacing `pb-[60px]`
-- Radius: `rounded-[16px]` / `rounded-card` for cards, `rounded-pill` for buttons
-- Card borders: `border border-cream-dark`
-- Grid gap: `gap-4` (16px)
-- Cards that sit on the cream background use `bg-indigo-light` (not `bg-cream`, which disappears into the page)
-- Entrance animation: `animate-fade-up`
-
----
-
-## Images
-
-- All photos live in `public/images/` and are referenced as `/images/<file>`.
-- Photos use plain `<img>` with `object-cover` plus an `object-[x%_y%]` focal point, and an `{/* eslint-disable-next-line @next/next/no-img-element */}` comment above. Keep this pattern for consistency.
-- Before adding a photo: fix EXIF rotation, resize to max ~1600px on the long edge, save as JPEG (~80 quality), and **strip metadata (GPS)**. Aim for under ~300 KB.
-- Use descriptive lowercase-hyphen file names (e.g. `halloween-group-photo.jpg`).
-- After placing a photo, check the crop so faces aren't cut off at the box's aspect ratio.
-- Photos show real children. Don't put children's names in alt text or file names.
-- CSP only allows `img-src 'self' data: blob:`, so external image URLs will not load. Always add images to `public/images/`.
-
----
-
-## Security (next.config.mjs)
-
-Security headers apply to all routes: CSP, `X-Frame-Options: DENY`, HSTS, `nosniff`, a strict `Permissions-Policy`. If you add any external resource (script, font CDN, image host, API), you must update the CSP or it will be blocked.
-
-The contact route already has input validation, HTML escaping, a honeypot field (`website`) and an in-memory rate limit (3 per IP per minute). Keep these when changing it. The in-memory limiter doesn't share state across Vercel instances. Upgrade to Upstash if abuse becomes a problem.
-
----
-
-## Working Agreement
-
-- **Plan first.** Write or update a plan in `plans/` and get approval before building a new page or large section.
-- **One page at a time.** Finish a page, then stop for review before starting the next.
-- **Copy is draft.** Mark uncertain copy with `{/* TODO: copy */}` rather than inventing claims.
-- **Mobile-first.** Check small screens for every change.
-- **Contact details:** don't add or change real email addresses or phone numbers unless told to.
-- **Changes go through a branch + PR**, not straight to `main` (main auto-deploys).
-
----
-
-## Still To Do
-
-- [ ] Resources page
-- [ ] Parent News page
-- [ ] Replace remaining placeholder copy (parent hub news, testimonials)
-- [ ] Move photo `<img>` tags to `next/image` (optional, for automatic sizing)
-- [ ] SEO: Open Graph tags, favicon
-- [ ] Japanese language version (bilingual site)
-- [ ] Shared rate limiting for the contact route (if needed)
+Other commands: `/build-page <route>` (Phase 4 shortcut), `/content-audit`, `/security-review`.
