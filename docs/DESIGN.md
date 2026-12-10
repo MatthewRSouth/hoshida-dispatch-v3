@@ -28,6 +28,7 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 | `brown` | #7A3300 | "VOICES/CONTACT" eyebrows |
 | Tints | `peach` #FFE3DA · `sky` #DDF1FF · `mint` #DDF6EA · `lavender` #EEE8FF · `pink` #FFE3EC · `butter` #FFF1B8 · `mist` #F2F2F7 | Card and section backgrounds |
 | Dots | `dot-sky` #7CC4FF · `dot-mint` #6FD9A8 · `dot-lilac` #B3A3FF | Feature number circles |
+| Steps | `step-peach` #FFD3C4 · `step-sky` #C9E8FF · `step-mint` #C8F1DD · `step-lilac` #E2DAFF (the first dot uses `sun`) | Hire-step dots on Teachers; Curriculum's lesson flow reuses them |
 | Seasons (band / tint) | spring #FF8FB1 / #FFE9F0 · summer #5DB6F7 / #E3F3FF · autumn #FFA94D / #FFF1DE · winter #9CA8FF / #EEF0FF | 1年の流れ tabs and month rows |
 
 ### Type
@@ -66,8 +67,8 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 
 ### UI primitives
 - **Button** — `primary` (coral, ink text; hard shadow `shadow-pop-md` 5px for `lg`, `shadow-pop-sm` 4px for `md`/`sm`), `secondary` (white, 3px ink border, no shadow), `dark` (ink, white text, no shadow). Sizes `lg` 18px, `md` 17px, `sm` 16px. Pill, 700 weight, min-height 44px.
-- **SectionHeading** — eyebrow (optional) + h2 + lead, centred, max-width 760px.
-- **PageHero** — sub-pages: tinted panel with bottom 64px radius, breadcrumb (トップ › 現在のページ), eyebrow, h1, lead, 4:3 photo with 6px white border.
+- **SectionHeading** — eyebrow (optional) + h2 + lead, centred, max-width 760px. Optional props, each defaulting to the original look: `size` (`lg` 40px / `md` 38px / `sm` 34px), `leading` (`snug` 1.4 / `body` 1.75, for headings that inherit the page line-height), `leadTone` (`soft` / `ink`), `width` (`md` 760px / `lg` 820px).
+- **PageHero** — sub-pages: tinted panel with bottom 64px radius, breadcrumb (トップ › 現在のページ; the link is a 44px target with a negative margin so the nav stays 24.5px tall), eyebrow, h1 (optional `titleId` labels the section), lead, 4:3 photo with 6px white border.
 - **Photo** — `src?`, `alt`, `caption`, `aspect`, `radius`, `tone` (yellow | blue | pink | green | purple). No `src` → striped placeholder (`.ph`, `.ph-*`) showing the caption; with `src` → `next/image`.
 - **FactsStrip** — `<dl>` grid of label/value tiles in a white panel with ink border + `shadow-pop`.
 - **CtaBand** — coral panel, `rounded-band` (40px), 3px ink border, `shadow-pop-lg`, heading + lead + 1–2 buttons. `size="lg"` (Home): padding 36 / `clamp(22px,5vw,52px)`, heading `clamp(22px,2.6vw,32px)`, 400px text basis; default `md` is unchanged.

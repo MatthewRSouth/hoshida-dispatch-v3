@@ -38,7 +38,7 @@ Checked December 2026. Re-check versions when you scaffold.
 ## Open questions
 
 - [ ] 業務委託 or 労働者派遣? (Affects wording and the footer.)
-- [ ] Is the current `/teachers` URL a recruitment page?
+- [x] Is the current `/teachers` URL a recruitment page? No: the live `/teachers` is a "meet the teachers" page (checked `main:app/teachers/page.tsx`), so the slug stays and no redirect is needed.
 - [ ] Will you really send monthly reports and a parent newsletter? (Promised on Curriculum and How it works.)
 - [ ] Do you want a LINE contact option? (Two reviewers asked.)
 - [ ] Does the brochure PDF exist yet?

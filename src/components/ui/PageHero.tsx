@@ -28,6 +28,8 @@ interface PageHeroProps {
   /** Short English label above the title, e.g. `TEACHERS & SAFETY`. */
   eyebrow: string
   title: string
+  /** Applied to the heading, e.g. for the surrounding section's `aria-labelledby`. */
+  titleId?: string
   lead: string
   photo?: PageHeroPhoto
   /** 1000px container instead of 1200px, for text-only heroes. */
@@ -43,6 +45,7 @@ export function PageHero({
   crumb,
   eyebrow,
   title,
+  titleId,
   lead,
   photo,
   narrow = false,
@@ -52,19 +55,20 @@ export function PageHero({
 
   const text = (
     <div className={cx('min-w-0', photo && 'flex-[1_1_440px]')}>
-      <p lang="en" className={cx('mb-2 text-sm font-bold tracking-[0.1em]', eyebrowTones[eyebrowTone], !photo && 'mt-[22px]')}>
+      <p lang="en" className={cx('mb-2 text-[14px] font-bold tracking-[0.1em]', eyebrowTones[eyebrowTone], !photo && 'mt-[22px]')}>
         {eyebrow}
       </p>
-      <Heading className="text-[clamp(30px,4vw,50px)] font-bold leading-[1.35]">{title}</Heading>
-      <p className={cx('text-lg', photo ? 'mt-4' : 'mt-3.5')}>{lead}</p>
+      <Heading id={titleId} className="text-[clamp(30px,4vw,50px)] font-bold leading-[1.35]">{title}</Heading>
+      <p className={cx('text-[18px]', photo ? 'mt-4' : 'mt-3.5')}>{lead}</p>
     </div>
   )
 
   return (
-    <section className={cx('rounded-b-section pt-8', bg, photo ? 'pb-16' : 'pb-14')}>
+    <section aria-labelledby={titleId} className={cx('rounded-b-section pt-8', bg, photo ? 'pb-16' : 'pb-14')}>
       <div className={cx('mx-auto px-5', narrow ? 'max-w-[1000px]' : 'max-w-[1200px]')}>
-        <nav aria-label={crumbLabel} className="text-sm font-bold">
-          <Link href="/" className="text-blue-deep underline">
+        <nav aria-label={crumbLabel} className="text-[14px] font-bold">
+          {/* -my = (44 - 24.5) / 2: 44px tap target without growing the 24.5px nav line */}
+          <Link href="/" className="-my-[9.75px] inline-flex min-h-11 items-center text-blue-deep underline">
             {home}
           </Link>{' '}
           <span aria-hidden="true">›</span>{' '}
@@ -77,7 +81,7 @@ export function PageHero({
               {...photo}
               aspect="4/3"
               radius="36"
-              className="min-w-0 flex-[1_1_360px] border-[6px] border-white text-sm"
+              className="min-w-0 flex-[1_1_360px] border-[6px] border-white text-[14px]"
             />
           </div>
         ) : (

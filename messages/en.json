@@ -114,6 +114,7 @@
     "home": "Home",
     "crumbLabel": "Breadcrumb",
     "crumb": "Teachers & safety",
+    "eyebrow": "TEACHERS & SAFETY",
     "title": "Our teachers, and how we keep children safe",
     "lead": "You’re trusting us with your children, so we explain who comes to your school, how we hire and train them, and what we do to keep everyone safe.",
     "heroPhoto": "Photo: a teacher smiling and talking with children",
@@ -218,6 +219,7 @@
         "d": "We only publish photos with the consent of the school and parents, and never use children’s information for anything but lessons."
       }
     ],
+    "voicesEyebrow": "VOICES",
     "voicesTitle": "Voices from our parent school, Hoshida International",
     "voicesLead": "Parents and nursery staff at Hoshida International School, where our dispatch teachers teach every day.",
     "voices": [
@@ -235,7 +237,8 @@
     "bandTitle": "Would you like to meet a teacher?",
     "bandLead": "A real teacher visits your school for a free trial lesson.",
     "ctaTrial": "Book a free trial lesson",
-    "metaTitle": "Teachers & safety | Hoshida Dispatch"
+    "metaTitle": "Teachers & safety | Hoshida Dispatch",
+    "metaDescription": "Meet Hoshida Dispatch’s teachers, and see how we hire, train and keep children safe."
   },
   "curriculum": {
     "skip": "Skip to content",
