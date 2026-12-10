@@ -35,7 +35,7 @@ Everything in `[square brackets]` in `messages/ja.json` is a placeholder for a r
 | 個人情報の窓口 | [メールアドレス] |  | |
 | 月1回の報告・おたより | [月1回] / [おたより] | Keep only if you will really do it | |
 | 年間計画の事前提出 | [初回の前に、1年間のレッスン計画をお渡しします] |  | |
-| Ninpo School | 週[1]回 | Plus permission to name them and a short quote | |
+| 念法幼稚園 | 週[1]回 | Plus permission to name them and a short quote | |
 | 講師プロフィール ×3 | [講師名] / [出身国] / [日本語レベル] / [○]年 / [資格] / [ひとこと] | Real names and photos | |
 
 ## 2. Every placeholder, by page
@@ -167,7 +167,7 @@ Each caption is what the photo should show. Use only photos with written parenta
 - [ ] 子どもの目線でやさしく話しかける先生  ·  `home.features[1].p`
 - [ ] 先生とハイタッチする子ども  ·  `home.features[2].p`
 - [ ] 七夕かざりを作る子どもたち  ·  `home.features[3].p`
-- [ ] Ninpo Schoolでのレッスン風景（掲載許可済み）  ·  `home.clientPhoto`
+- [ ] 念法幼稚園でのレッスン風景（掲載許可済み）  ·  `home.clientPhoto`
 - [ ] 講師の笑顔  ·  `home.pageCards[0].p`
 - [ ] 絵本の読み聞かせ  ·  `home.pageCards[1].p`
 - [ ] 体験レッスンの様子  ·  `home.pageCards[2].p`
@@ -230,4 +230,4 @@ Each caption is what the photo should show. Use only photos with written parenta
 - [ ] Brochure PDF (資料) — JA, optionally EN
 - [ ] Logo as SVG (if there is an official one; the design uses a star mark)
 - [ ] OG / social share image (Phase 6 can generate one)
-- [ ] Ninpo School quote (園長 or teacher), with name/role as they want it shown
+- [ ] 念法幼稚園 quote (園長 or teacher), with name/role as they want it shown

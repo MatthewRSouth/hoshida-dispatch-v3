@@ -239,14 +239,14 @@ test('AC19: footer content', async ({ page }) => {
   }
 })
 
-test('AC20: the call link falls back to /contact while the number is a placeholder', async ({ page }) => {
+test('AC20: the mobile-bar call link dials the footer number', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto('/')
   const call = page.locator('div.fixed.bottom-0 a').first()
   await expect(call).toHaveText(ja.footer.call)
-  await expect(call).toHaveAttribute('href', '/contact')
+  await expect(call).toHaveAttribute('href', 'tel:07018777490')
   await page.goto('/en')
-  await expect(page.locator('div.fixed.bottom-0 a').first()).toHaveAttribute('href', '/en/contact')
+  await expect(page.locator('div.fixed.bottom-0 a').first()).toHaveAttribute('href', 'tel:07018777490')
 })
 
 test('AC21: skip link', async ({ page }) => {

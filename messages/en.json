@@ -68,9 +68,9 @@
       }
     ],
     "clientBadge": "Partner school",
-    "clientName": "Ninpo School (Osaka)",
+    "clientName": "Nenpo Kindergarten (Osaka)",
     "clientDesc": "A Hoshida Dispatch teacher leads lessons here [once] a week.",
-    "clientPhoto": "Photo: a lesson at Ninpo School (with permission)",
+    "clientPhoto": "Photo: a lesson at Nenpo Kindergarten (with permission)",
     "voiceBadge": "From our parent school, Hoshida International",
     "voiceQ": "We looked at lots of international schools, but the teachers here are the best in every way: the atmosphere, the teaching, everything. Both my kids go here, they speak English together at home, and their English is amazing!",
     "voiceR": "Hoshida parent",
@@ -906,8 +906,8 @@
     "lead": "Questions we often hear from principals and head teachers.",
     "filterLabel": "Filter by topic",
     "all": "All",
-    "phone": "Call: [06-XXXX-XXXX]",
-    "phoneTel": "[06XXXXXXXX]",
+    "phone": "Call: 070-1877-7490",
+    "phoneTel": "07018777490",
     "moreTitle": "Still have a question?",
     "moreLead": "Call us or use the contact form. We’re happy to help.",
     "contact": "Go to the contact form",
@@ -1070,8 +1070,8 @@
     "thanksTitle": "Thank you for getting in touch",
     "thanksBack": "Back to the form",
     "phoneLabel": "Call us (tap to call)",
-    "phone": "[06-XXXX-XXXX]",
-    "phoneTel": "[06XXXXXXXX]",
+    "phone": "070-1877-7490",
+    "phoneTel": "07018777490",
     "phoneHours": "Weekdays [9:00–17:00]",
     "nextTitle": "What happens next",
     "next": [
@@ -1139,7 +1139,7 @@
     "about": "Early-years teachers from Hoshida International School, visiting kindergartens, nurseries and early-childhood centres to teach English.",
     "cta": "Free trial lesson",
     "call": "Call",
-    "phoneTel": "[06XXXXXXXX]",
+    "phoneTel": "07018777490",
     "siteLabel": "Site map",
     "links": [
       {
@@ -1179,7 +1179,7 @@
       },
       {
         "k": "Phone",
-        "v": "[06-XXXX-XXXX] (weekdays [9:00–17:00])"
+        "v": "070-1877-7490 (weekdays [9:00–17:00])"
       },
       {
         "k": "Founded",

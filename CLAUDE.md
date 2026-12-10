@@ -6,7 +6,7 @@ Marketing site for **Hoshida Dispatch (星田ディスパッチ)**, an English-t
 - **Primary goal of every page:** get a school to book a **free trial lesson** (無料体験レッスン). Secondary: brochure request, pricing inquiry.
 - **Language:** Japanese first (default, no URL prefix). English at `/en`. Every visible string exists in both.
 - **Live domain:** hoshidadispatch.com (Vercel).
-- **Current client:** 念法幼稚園 (shown as "Ninpo School" in the design; confirm spelling). Parent school: Hoshida International. Never invent other clients or quotes.
+- **Current client:** 念法幼稚園 (English: Nenpo Kindergarten; the design called it "Ninpo School"). Parent school: Hoshida International. Never invent other clients or quotes.
 
 ## This branch replaces the current site
 This repo (`hoshida-dispatch-v3`) is the live site on **Next.js 14** (`app/`, `components/`, `tailwind.config.ts`, DM Serif/DM Sans, indigo/terra tokens). The `redesign` branch rebuilds it on the stack below. `main` auto-deploys to production: **all work goes through branches + PRs into `redesign`, never straight to `main`.**
@@ -18,7 +18,7 @@ This repo (`hoshida-dispatch-v3`) is the live site on **Next.js 14** (`app/`, `c
 ### Rules carried over from the current site
 - Photos show real children: no names in alt text or file names. New photos: fix EXIF rotation, ≤1600px, strip GPS, < ~300 KB, lowercase-hyphen names, check the crop.
 - Don't add or change real email addresses or phone numbers unless Matthew says so.
-- The partner 園 is written **念法幼稚園** in the current site; the design's "Ninpo School" copy must match whatever Matthew confirms.
+- The partner 園 is **念法幼稚園** / **Nenpo Kindergarten** (confirmed by Matthew). Phone 070-1877-7490 (confirmed).
 
 ## Source of truth
 
