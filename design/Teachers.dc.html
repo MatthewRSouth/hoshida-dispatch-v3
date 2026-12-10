@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>講師と安心｜Hoshida Dispatch</title>
+<meta name="description" content="星田ディスパッチの講師紹介と、採用・研修、安全への取り組み。">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFF8E7}
+a{color:#1F6BD1}a:hover{color:#164F9C}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty2{animation:floaty 6.5s ease-in-out infinite;animation-delay:-2s}
+@media (prefers-reduced-motion: reduce){.floaty,.floaty2{animation:none}}
+@media (max-width: 1120px){.navlinks,.header-cta,.brand-sub{display:none !important}.menu-btn{display:flex !important}.mobile-bar{display:flex !important}body{padding-bottom:76px}}
+@media (max-width: 600px){.hero-bubble{display:none !important}}
+@media (max-width: 420px){.brand-name{font-size:14px !important}.brand-mark{width:34px !important;height:34px !important}.lang-btn{padding:6px 8px !important;font-size:13px !important}.hdr{padding:8px 12px !important;gap:8px !important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#23264A;color:#FFFFFF;padding:10px 16px;border-radius:12px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F6BD1;outline-offset:2px}
+input,textarea,select{font:inherit}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;box-sizing:border-box;font-weight:700;font-size:13px;line-height:1.45;color:#4A4200;background:repeating-linear-gradient(45deg,#FFF3C2 0 12px,#FFEBA6 12px 24px)}
+.ph-blue{color:#123E66;background:repeating-linear-gradient(45deg,#E3F3FF 0 12px,#CFE9FF 12px 24px)}
+.ph-pink{color:#6B1634;background:repeating-linear-gradient(45deg,#FFE9F0 0 12px,#FFD6E3 12px 24px)}
+.ph-green{color:#0F4D33;background:repeating-linear-gradient(45deg,#E3F8EE 0 12px,#CDF1DF 12px 24px)}
+.ph-purple{color:#3A2A80;background:repeating-linear-gradient(45deg,#F1EDFF 0 12px,#E2DAFF 12px 24px)}
+</style>
+</helmet>
+<div style="font-family: 'Zen Maru Gothic', sans-serif; color: #23264A; background: #FFF8E7; line-height: 1.75; overflow-x: clip">
+<a class="skip" href="#main">{{t.skip}}</a>
+<div style="position: sticky; top: 0; z-index: 30">
+<dc-import name="Header" lang="{{lang}}" current="teachers" on-lang="{{setLang}}" hint-size="100%,68px"></dc-import>
+</div>
+
+<main id="main">
+<section style="background: #DDF6EA; padding: 32px 0 64px; border-radius: 0 0 64px 64px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<nav aria-label="{{t.crumbLabel}}" style="font-size: 14px; font-weight: 700"><a href="Main.dc.html" style="color: #164F9C">{{t.home}}</a> › <span aria-current="page">{{t.crumb}}</span></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; margin-top: 18px">
+<div style="flex: 1 1 440px; min-width: 0">
+<p style="margin: 0 0 8px; font-weight: 700; color: #1E7A52; letter-spacing: 0.1em; font-size: 14px">TEACHERS &amp; SAFETY</p>
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(30px, 4vw, 50px); line-height: 1.35">{{t.title}}</h1>
+<p style="margin: 16px 0 0; font-size: 18px">{{t.lead}}</p>
+</div>
+<div class="ph ph-green" style="flex: 1 1 360px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 36px; border: 6px solid #FFFFFF; font-size: 14px">{{t.heroPhoto}}</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0 40px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 20px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.whoTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px 40px; margin-top: 16px">
+<p style="margin: 0; font-size: 17px">{{t.who1}}</p>
+<p style="margin: 0; font-size: 17px">{{t.who2}}</p>
+</div>
+<dl style="margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px">
+<sc-for list="{{t.trust}}" as="tr" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 18px; border: 2px solid #F1E4BF">
+<dt style="font-size: 13px; font-weight: 700; color: #4A4E72">{{tr.k}}</dt>
+<dd style="margin: 2px 0 0; font-weight: 700; font-size: 16px; line-height: 1.5">{{tr.v}}</dd>
+</div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section style="padding: 40px 0 80px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<h2 style="margin: 0 0 24px; text-align: center; font-weight: 700; font-size: clamp(24px, 2.8vw, 34px)">{{t.meetTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<sc-for list="{{teachers}}" as="tc" hint-placeholder-count="3">
+<article style="background: {{tc.bg}}; border-radius: 30px; padding: 14px 14px 24px; display: flex; flex-direction: column; gap: 12px">
+<div class="ph {{tc.ph}}" style="aspect-ratio: 1 / 1; border-radius: 22px">{{t.teacherPhoto}}</div>
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<h3 style="margin: 0; font-weight: 700; font-size: 22px">{{tc.name}}</h3>
+<span>{{tc.from}}</span>
+<span>{{tc.jp}}</span>
+<span>{{tc.exp}}</span>
+<span>{{tc.qual}}</span>
+<p style="margin: 8px 0 0; background: #FFFFFF; border-radius: 16px 16px 16px 4px; padding: 12px 14px; font-weight: 700">{{tc.msg}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 84px 0; border-radius: 64px 64px 0 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 36px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.hireTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; color: #4A4E72">{{t.hireLead}}</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{hire}}" as="hs" hint-placeholder-count="5">
+<li style="display: flex; gap: 18px; align-items: flex-start; background: #FFF8E7; border-radius: 24px; padding: 18px 22px">
+<span style="flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; background: {{hs.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px">{{hs.n}}</span>
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 19px">{{hs.t}}</span>
+<span style="font-size: 16px">{{hs.d}}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="background: #DDF6EA; padding: 84px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 36px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px)">{{t.safetyTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px">{{t.safetyLead}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
+<sc-for list="{{t.safety}}" as="sf" hint-placeholder-count="6">
+<article style="background: #FFFFFF; border-radius: 26px; padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; gap: 10px">
+<svg style="flex: 0 0 auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<h3 style="margin: 0; font-weight: 700; font-size: 19px">{{sf.t}}</h3>
+</span>
+<p style="margin: 0; font-size: 16px">{{sf.d}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #FFE27A; padding: 84px 0; border-radius: 64px 64px 0 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+<div style="text-align: center; max-width: 820px; margin: 0 auto 36px">
+<p style="margin: 0 0 8px; font-weight: 700; color: #7A3300; letter-spacing: 0.1em; font-size: 14px">VOICES</p>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.4">{{t.voicesTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px">{{t.voicesLead}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<sc-for list="{{voices}}" as="v" hint-placeholder-count="2">
+<figure style="margin: 0; background: #FFFFFF; border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<div class="ph {{v.ph}}" style="width: 92px; height: 92px; flex: 0 0 auto; border-radius: 50%; font-size: 11px; padding: 12px">{{v.p}}</div>
+<figcaption style="font-weight: 700; font-size: 17px">{{v.r}}</figcaption>
+</div>
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.85">{{v.q}}</blockquote>
+</figure>
+</sc-for>
+</div>
+
+<div style="margin-top: 48px; background: #FF7A59; border-radius: 40px; padding: 32px clamp(22px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 36px; border: 3px solid #23264A; box-shadow: 0 8px 0 #23264A">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45">{{t.bandTitle}}</h2>
+<p style="margin: 6px 0 0; font-size: 16px; font-weight: 700">{{t.bandLead}}</p>
+</div>
+<a href="Contact.dc.html" onClick="{{toTrial}}" style="background: #23264A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">{{t.ctaTrial}}</a>
+</div>
+</div>
+</section>
+</main>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'ja';
+    try { const v = window.localStorage.getItem('hd-lang'); if (v === 'en' || v === 'ja') lang = v; } catch (e) { /* storage unavailable */ }
+    this.state = Object.assign({ lang }, typeof this.initialState === 'function' ? this.initialState() : {});
+    this.thanksEl = null;
+  }
+
+  componentDidMount() {
+    this.syncDocument();
+    if (typeof this.afterMount === 'function') this.afterMount();
+  }
+
+  componentDidUpdate() { this.syncDocument(); }
+
+  syncDocument() {
+    try {
+      document.documentElement.lang = this.state.lang;
+      document.title = this.dict()[this.state.lang].docTitle;
+    } catch (e) { /* no document in this preview */ }
+  }
+
+  remember(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* no-op */ }
+  }
+
+  focusId(id) {
+    try { const el = document.getElementById(id); if (el) el.focus(); } catch (e) { /* no-op */ }
+  }
+
+  // Arrow-key handling for tablists
+  tabKeys(current, count, select, idPrefix) {
+    return (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      let next = null;
+      if (keys[e.key]) next = (current + keys[e.key] + count) % count;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = count - 1;
+      if (next === null) return;
+      e.preventDefault();
+      select(next, () => this.focusId(idPrefix + next));
+    };
+  }
+
+  dict() {
+    return {
+      ja: {
+        docTitle: '講師と安心｜Hoshida Dispatch',
+        skip: '本文へ移動',
+        home: 'トップ',
+        crumbLabel: 'パンくずリスト',
+        crumb: '講師と安心',
+        title: '講師と、安心への取り組み',
+        lead: '大切な園児の皆さんをお預かりするからこそ、どんな講師が伺うのか、どのように採用・研修しているのか、安全のために何をしているのかを、きちんとお伝えします。',
+        heroPhoto: '写真：子どもたちと笑顔で話す講師',
+        whoTitle: 'どんな講師が伺うのか',
+        who1: '星田ディスパッチの講師は全員、星田インターナショナルスクールで幼児クラスを担当している現役の講師です。毎日幼い子どもたちと過ごしているので、集中が続く時間の長さや、気持ちの切りかえ方、泣いてしまった子への声かけなど、幼児ならではの関わり方を身につけています。',
+        who2: '日本の園で働いているため、園の1日の流れや行事、先生方との連携にも慣れています。園の先生方とのやりとりは[日本語（日常会話レベル以上）]で行います。',
+        trust: [
+          { k: '母体校', v: '星田インターナショナルスクール（設立[○○○○年]）' },
+          { k: '講師', v: '[○]名在籍・幼児指導歴 平均[○]年' },
+          { k: '代講体制', v: '[星田インターの講師○名]がバックアップ' },
+          { k: '保険', v: '[保険会社名]の賠償責任保険に加入' }
+        ],
+        meetTitle: '講師紹介',
+        teacherPhoto: '写真：講師のプロフィール写真（笑顔）',
+        teachers: [
+          { name: '[講師名A]', from: '出身：[出身国]', jp: '日本語：[日常会話レベル]', exp: '幼児指導歴：[○]年', qual: '資格：[TESOLなど]', msg: '「[日本語でのひとことメッセージ]」' },
+          { name: '[講師名B]', from: '出身：[出身国]', jp: '日本語：[ビジネスレベル]', exp: '幼児指導歴：[○]年', qual: '資格：[幼稚園教諭など]', msg: '「[日本語でのひとことメッセージ]」' },
+          { name: '[講師名C]', from: '出身：[出身国]', jp: '日本語：[日常会話レベル]', exp: '幼児指導歴：[○]年', qual: '資格：[TESOLなど]', msg: '「[日本語でのひとことメッセージ]」' }
+        ],
+        hireTitle: '採用と研修',
+        hireLead: '講師は、次のステップを経て貴園に伺います。',
+        hire: [
+          { t: '書類選考・面接', d: '幼児教育の経験と、子どもへの接し方を確認します。' },
+          { t: '模擬レッスン', d: '[星田インターの担当者の前で、対象年齢を想定した模擬レッスンを行います。]' },
+          { t: '身元確認', d: '[無犯罪証明（性犯罪歴）・在留資格・職歴]を確認します。' },
+          { t: '研修', d: '幼児指導と安全管理、[救命講習]の研修を受講します。' },
+          { t: '派遣スタート', d: '[母体校で○か月以上の指導経験を積んだ講師が担当します。]' }
+        ],
+        safetyTitle: '安心への取り組み',
+        safetyLead: '子どもたちが安心して英語を楽しめるように、6つのことを大切にしています。',
+        safety: [
+          { t: '担任の先生と一緒に', d: 'レッスン中は担任の先生に見守りとして同席いただきます。講師は進行に集中し、子どもたちの様子はいつも担任の先生と共有します。' },
+          { t: 'いつも同じ先生・代講体制', d: '1つの園には同じ講師が継続して伺います。担当講師が欠勤する場合も[星田インターの講師]が代講いたします。代講ができない場合は[振替レッスン]で対応し、その回の料金はいただきません。' },
+          { t: '体調・アレルギーへの配慮', d: '製作で使う材料（小麦粘土や食品を使う素材など）は事前にお知らせし、アレルギーのあるお子さまには別の材料をご用意します。講師も、体調に不安がある日は無理に伺いません。' },
+          { t: '参加しにくい子にも', d: '恥ずかしい子や泣いてしまった子を、無理に参加させることはしません。見ているだけでも大丈夫。安心できたら、少しずつ輪に入れるよう声をかけます。' },
+          { t: '賠償責任保険', d: '[保険会社名]の賠償責任保険に加入しています。万一の際も、園にご負担をおかけしません。' },
+          { t: '写真と個人情報', d: 'ウェブサイトなどに写真を掲載するのは、園と保護者の同意を得たものだけです。お子さまの情報は、レッスンの目的以外には使用しません。' }
+        ],
+        voicesTitle: '母体校・星田インターナショナルスクールの声',
+        voicesLead: '派遣講師が日々指導している、星田インターナショナルスクールの保護者・保育士の声です。',
+        voices: [
+          { q: '他のインターをいろいろ見たけど、この園の先生たちの雰囲気、教え方などすべての面において最高です！兄妹で園に通わせていて、家でも兄妹で英語を使い、彼らの英語力は素晴らしいです！', r: '星田インター 保護者', p: '写真：お迎えの時間の親子' },
+          { q: '今まで働いた園の中で、一番星田インターが子供たちが楽しく過ごしていて、毎日子供たち、先生たちの笑顔が絶えません。そんな楽しい環境だからこそ英語力も知らないうちに身につくんです。', r: '星田インター 保育士', p: '写真：子どもたちと保育士' }
+        ],
+        bandTitle: '講師に会ってみませんか？',
+        bandLead: '無料体験レッスンで、実際の講師が貴園に伺います。',
+        ctaTrial: '無料体験レッスンを申し込む'
+      },
+      en: {
+        docTitle: 'Teachers & safety | Hoshida Dispatch',
+        skip: 'Skip to content',
+        home: 'Home',
+        crumbLabel: 'Breadcrumb',
+        crumb: 'Teachers & safety',
+        title: 'Our teachers, and how we keep children safe',
+        lead: 'You’re trusting us with your children, so we explain who comes to your school, how we hire and train them, and what we do to keep everyone safe.',
+        heroPhoto: 'Photo: a teacher smiling and talking with children',
+        whoTitle: 'Who comes to your school',
+        who1: 'Every Hoshida Dispatch teacher currently teaches young-learner classes at Hoshida International School. Spending every day with young children, they know how long little ones can focus, how to help them switch activities, and what to say when someone starts to cry.',
+        who2: 'Because they work at a school in Japan, they’re used to a Japanese school’s daily rhythm, its events, and working alongside staff. They talk with your staff in [Japanese (conversational or better)].',
+        trust: [
+          { k: 'Parent school', v: 'Hoshida International School (founded [Year])' },
+          { k: 'Teachers', v: '[0] teachers, avg. [0] years with young children' },
+          { k: 'Cover', v: '[0] Hoshida teachers as backup' },
+          { k: 'Insurance', v: 'Liability insurance with [Insurer]' }
+        ],
+        meetTitle: 'Meet the teachers',
+        teacherPhoto: 'Photo: teacher profile (smiling)',
+        teachers: [
+          { name: '[Teacher A]', from: 'From: [Country]', jp: 'Japanese: [Conversational]', exp: 'Teaching young children: [0] yrs', qual: 'Qualifications: [TESOL etc.]', msg: '“[A short message]”' },
+          { name: '[Teacher B]', from: 'From: [Country]', jp: 'Japanese: [Business]', exp: 'Teaching young children: [0] yrs', qual: 'Qualifications: [Kindergarten licence etc.]', msg: '“[A short message]”' },
+          { name: '[Teacher C]', from: 'From: [Country]', jp: 'Japanese: [Conversational]', exp: 'Teaching young children: [0] yrs', qual: 'Qualifications: [TESOL etc.]', msg: '“[A short message]”' }
+        ],
+        hireTitle: 'How we hire and train',
+        hireLead: 'Every teacher goes through these steps before visiting your school.',
+        hire: [
+          { t: 'Application & interview', d: 'We check experience in early-years teaching and how they relate to children.' },
+          { t: 'Demo lesson', d: '[A demo lesson for the target age, in front of Hoshida staff.]' },
+          { t: 'Background checks', d: 'We check [criminal record (sex offences), visa status and work history].' },
+          { t: 'Training', d: 'Training in early-years teaching, safety and [first aid].' },
+          { t: 'Ready to visit', d: '[Teachers have at least 0 months’ experience at Hoshida before visiting schools.]' }
+        ],
+        safetyTitle: 'Our safety commitments',
+        safetyLead: 'Six things we take care of so children can enjoy English safely.',
+        safety: [
+          { t: 'Together with the class teacher', d: 'A class teacher stays in the room to supervise. Our teacher focuses on teaching, and always shares how the children are doing.' },
+          { t: 'Same teacher, with cover', d: 'One teacher keeps visiting your school. If they’re absent, a [Hoshida teacher] covers. If no cover is possible, we arrange a [make-up lesson] and don’t charge for the missed one.' },
+          { t: 'Health and allergies', d: 'We tell you about craft materials in advance (like wheat-based clay or food items) and bring alternatives for children with allergies. Teachers don’t visit when they feel unwell.' },
+          { t: 'Room for shy children', d: 'We never force a shy or upset child to join in. Watching is fine. When they feel safe, we gently invite them into the circle.' },
+          { t: 'Liability insurance', d: 'Covered by [Insurer] liability insurance, so your school bears no burden if something happens.' },
+          { t: 'Photos and personal information', d: 'We only publish photos with the consent of the school and parents, and never use children’s information for anything but lessons.' }
+        ],
+        voicesTitle: 'Voices from our parent school, Hoshida International',
+        voicesLead: 'Parents and nursery staff at Hoshida International School, where our dispatch teachers teach every day.',
+        voices: [
+          { q: 'We looked at lots of international schools, but the teachers here are the best in every way: the atmosphere, the teaching, everything. Both my kids go here, they speak English together at home, and their English is amazing!', r: 'Hoshida parent', p: 'Photo: parent and child at pick-up' },
+          { q: 'Of all the schools I’ve worked at, Hoshida is where the children have the most fun. The smiles never stop, and that’s exactly why their English grows before they even notice.', r: 'Hoshida nursery teacher', p: 'Photo: teacher with children' }
+        ],
+        bandTitle: 'Would you like to meet a teacher?',
+        bandLead: 'A real teacher visits your school for a free trial lesson.',
+        ctaTrial: 'Book a free trial lesson'
+      }
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang === 'en' ? 'en' : 'ja';
+    const t = this.dict()[lang];
+    return {
+      t,
+      lang,
+      setLang: (l) => this.setState({ lang: l === 'en' ? 'en' : 'ja' }),
+      toTrial: () => this.remember('hd-inq', '0'),
+      teachers: t.teachers.map((tc, i) => ({ ...tc, bg: ['#FFF1B8', '#FFE3EC', '#DDF1FF'][i % 3], ph: ['', 'ph-pink', 'ph-blue'][i % 3] })),
+      hire: t.hire.map((h, i) => ({ ...h, n: i + 1, bg: ['#FFE27A', '#FFD3C4', '#C9E8FF', '#C8F1DD', '#E2DAFF'][i % 5] })),
+      voices: t.voices.map((v, i) => ({ ...v, ph: ['ph-pink', 'ph-green'][i % 2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
