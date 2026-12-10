@@ -10,12 +10,6 @@ const LOCALES: ReadonlyArray<{ url: (typeof KS_URLS)[number]; lang: 'ja' | 'en';
   { url: KS_URLS[1], lang: 'en', m: en },
 ]
 const WIDTHS = [375, 1440] as const
-/**
- * The fixed mobile CTA bar belongs to the layout (src/components/layout, off limits for this plan, AC17)
- * and trips axe's `region` rule (moderate) at 375px. Foundation's AC30 spec covers the layout chrome.
- */
-const MOBILE_CTA_BAR = 'div.fixed.bottom-0'
-
 /** `#rrggbb` to the `rgb(r, g, b)` string getComputedStyle returns. */
 function rgb(hex: string): string {
   const n = parseInt(hex.slice(1), 16)
@@ -523,7 +517,7 @@ test.describe('AC14: axe reports no violations (any impact)', () => {
       test(`${url} at ${width}px, before and after interaction`, async ({ page }) => {
         await openKs(page, url, width)
         const violations = async (): Promise<string[]> =>
-          (await new AxeBuilder({ page }).exclude(MOBILE_CTA_BAR).analyze()).violations.map(
+          (await new AxeBuilder({ page }).analyze()).violations.map(
             (v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`,
           )
         expect(await violations()).toEqual([])
