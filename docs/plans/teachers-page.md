@@ -1,6 +1,6 @@
 # Teachers page (講師と安心)
 
-**Status:** Reviewed
+**Status:** Approved (Matthew, 2026-12-10, defaults for open questions)
 **Slug:** teachers-page
 **Date:** 2026-12-10
 
