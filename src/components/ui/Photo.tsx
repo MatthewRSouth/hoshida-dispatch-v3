@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { cx } from '@/lib/cx'
 
 export type PhotoAspect = '4/3' | '16/10' | '1/1'
-export type PhotoRadius = '16' | '18' | '20' | '22' | '36' | 'full' | 'blob'
+export type PhotoRadius = '16' | '18' | '20' | '22' | '32' | '36' | 'full' | 'blob'
 export type PhotoTone = 'yellow' | 'blue' | 'pink' | 'green' | 'purple'
 
 const aspects: Record<PhotoAspect, string> = {
@@ -16,6 +16,7 @@ const radii: Record<PhotoRadius, string> = {
   '18': 'rounded-[18px]',
   '20': 'rounded-[20px]',
   '22': 'rounded-[22px]',
+  '32': 'rounded-[32px]',
   '36': 'rounded-panel',
   full: 'rounded-full',
   blob: 'blob',
