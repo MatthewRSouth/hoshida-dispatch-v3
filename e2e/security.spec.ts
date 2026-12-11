@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { ALL_URLS } from './helpers'
+import { ALL_URLS, stubTurnstile } from './helpers'
 
 const STATIC_HEADERS: Record<string, string> = {
   'strict-transport-security': 'max-age=63072000; includeSubDomains',
@@ -66,6 +66,7 @@ test('AC28: every script tag carries the response nonce', async ({ request }) =>
 })
 
 test('AC29: no CSP console messages across pages, menu and language switch', async ({ page }) => {
+  await stubTurnstile(page)
   const messages: string[] = []
   page.on('console', (message) => {
     if (/Content[ -]Security[ -]Policy/i.test(message.text())) messages.push(message.text())

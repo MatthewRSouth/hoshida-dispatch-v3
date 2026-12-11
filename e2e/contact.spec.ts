@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import en from '../messages/en.json'
 import ja from '../messages/ja.json'
+import { stubTurnstile } from './helpers'
 
 const BASE = 'http://localhost:3000'
 const LOCALES = [
@@ -18,30 +19,10 @@ const px = (value: string): number => Number.parseFloat(value)
 const MIN_FILL_MS = 3200
 const openedAt = new WeakMap<Page, number>()
 
-/**
- * Stand-in for Cloudflare's script: renders the hidden token input the real widget adds.
- * The token is `window.__turnstileToken` (set with addInitScript) or a passing one.
- */
-const FAKE_TURNSTILE = `
-window.turnstile = {
-  render(el, options) {
-    const input = document.createElement('input')
-    input.type = 'hidden'
-    input.name = options['response-field-name']
-    input.value = window.__turnstileToken || 'fake-pass'
-    el.appendChild(input)
-    return 'fake-widget'
-  },
-  reset() {},
-  remove() {},
-}`
-
 let ipCounter = 0
 
 test.beforeEach(async ({ page }, testInfo) => {
-  await page.route('https://challenges.cloudflare.com/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/javascript', body: FAKE_TURNSTILE }),
-  )
+  await stubTurnstile(page)
   // Each test posts from its own address, so the in-memory rate limit doesn't leak between tests.
   ipCounter += 1
   const worker = testInfo.workerIndex % 250
