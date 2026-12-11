@@ -72,7 +72,7 @@ src/
       faq/page.tsx        # よくある質問
       contact/page.tsx    # お問い合わせ (+ privacy policy section)
     actions/contact.ts    # Server Action: rate limit → Turnstile → honeypot → zod → Resend
-    sitemap.ts, robots.ts, opengraph-image.tsx
+    sitemap.ts, robots.ts, [locale]/og-image/route.tsx (share image)
     globals.css
   components/
     layout/   Header, Footer, MobileCtaBar, LanguageSwitcher, SkipLink

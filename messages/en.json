@@ -1261,5 +1261,16 @@
       "tabs": "Tabs",
       "accordion": "Accordion"
     }
+  },
+  "meta": {
+    "siteName": "Hoshida Dispatch",
+    "orgName": "Hoshida Dispatch",
+    "parentOrgName": "Hoshida International School",
+    "addressLocality": "Katano",
+    "addressRegion": "Osaka",
+    "ogAlt": "Hoshida Dispatch: English teachers for kindergartens and nurseries",
+    "ogTagline": "English teachers for kindergartens & nurseries",
+    "ogSub": "Early-years teachers from Hoshida International School, right at your school.",
+    "orgAlternateName": "星田ディスパッチ"
   }
 }

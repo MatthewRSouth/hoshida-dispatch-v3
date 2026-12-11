@@ -1,26 +1,20 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { AboutIntro } from '@/components/sections/AboutIntro'
 import { ClientCard } from '@/components/sections/ClientCard'
 import { FeatureGrid, type FeatureItem } from '@/components/sections/FeatureGrid'
 import { HomeHero } from '@/components/sections/HomeHero'
 import { PageCards, type PageCardItem } from '@/components/sections/PageCards'
 import { VoiceCard } from '@/components/sections/VoiceCard'
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { Button } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
 import type { Fact } from '@/components/ui/FactsStrip'
-import { routing } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/metadata'
+import { publicPageMetadata } from '@/lib/page-metadata'
 import { brochureHref, routes, trialHref } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('home'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.home, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('home')
 }
 
 const BAND_TITLE_ID = 'home-band-title'
@@ -31,6 +25,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <OrganizationJsonLd />
       <HomeHero
         eyebrow={t('heroEyebrow')}
         title={{ a: t('h1a'), b: t('h1b'), c: t('h1c') }}

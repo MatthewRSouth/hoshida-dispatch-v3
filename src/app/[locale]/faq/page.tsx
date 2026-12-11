@@ -1,20 +1,13 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { FaqList, type FaqTopic } from '@/components/sections/FaqList'
 import { FaqMore } from '@/components/sections/FaqMore'
 import { PageHero } from '@/components/ui/PageHero'
-import { routing } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/metadata'
-import { contactOtherHref, routes } from '@/lib/site'
+import { publicPageMetadata } from '@/lib/page-metadata'
+import { contactOtherHref } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('faq'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.faq, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('faq')
 }
 
 const HERO_TITLE_ID = 'faq-hero-title'

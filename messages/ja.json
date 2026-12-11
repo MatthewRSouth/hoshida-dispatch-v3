@@ -1261,5 +1261,16 @@
       "tabs": "タブ",
       "accordion": "アコーディオン"
     }
+  },
+  "meta": {
+    "siteName": "Hoshida Dispatch",
+    "orgName": "星田ディスパッチ",
+    "parentOrgName": "星田インターナショナルスクール",
+    "addressLocality": "交野市",
+    "addressRegion": "大阪府",
+    "ogAlt": "Hoshida Dispatch（星田ディスパッチ）｜幼稚園・保育園への英語講師派遣",
+    "ogTagline": "幼稚園・保育園への英語講師派遣",
+    "ogSub": "星田インターナショナルスクールの幼児担当講師が、貴園に伺います。",
+    "orgAlternateName": "Hoshida Dispatch"
   }
 }

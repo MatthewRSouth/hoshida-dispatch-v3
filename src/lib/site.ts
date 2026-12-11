@@ -40,3 +40,6 @@ export interface LinkItem {
   key: RouteKey
   label: string
 }
+
+/** Public contact address (on the old site's footer; also in security.txt and the Home JSON-LD). */
+export const publicEmail = 'contact@hoshidadispatch.com'

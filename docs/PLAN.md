@@ -144,8 +144,8 @@ For each page, the design file and its messages namespace:
 - Vercel Analytics (optional).
 
 **Checks**
-- [ ] View source shows correct `<title>`, `hreflang` links and OG tags in both locales.
-- [ ] Old URLs redirect.
+- [x] View source shows correct `<title>`, `hreflang` links and OG tags in both locales.
+- [x] Old URLs redirect.
 
 ---
 

@@ -1,0 +1,4 @@
+Contact: mailto:contact@hoshidadispatch.com
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: ja, en
+Canonical: https://hoshidadispatch.com/.well-known/security.txt

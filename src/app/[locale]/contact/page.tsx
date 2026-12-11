@@ -1,23 +1,15 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ContactAside } from '@/components/sections/ContactAside'
 import { ContactForm, type ContactFormCopy } from '@/components/sections/ContactForm'
 import { PrivacyPolicy, type PolicyItem } from '@/components/sections/PrivacyPolicy'
 import { PageHero } from '@/components/ui/PageHero'
-import { routing } from '@/i18n/routing'
 import { parseInquiryType } from '@/lib/contact'
 import { newContactFormToken, turnstileSiteKey } from '@/lib/contact-form-token'
-import { localeAlternates } from '@/lib/metadata'
-import { routes } from '@/lib/site'
+import { publicPageMetadata } from '@/lib/page-metadata'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('contact'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.contact, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('contact')
 }
 
 const HERO_TITLE_ID = 'contact-hero-title'
