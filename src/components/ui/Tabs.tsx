@@ -36,7 +36,7 @@ const lists: Record<TabsVariant, string> = {
 }
 
 const pillTab = {
-  base: 'min-h-12 cursor-pointer rounded-full border-[3px] border-ink px-[22px] py-2.5 text-base font-bold',
+  base: 'min-h-12 cursor-pointer rounded-full border-[3px] border-ink px-[22px] py-2.5 text-[16px] font-bold',
   on: 'bg-blue text-white shadow-pop-sm',
   off: 'bg-white text-ink',
 }
@@ -112,7 +112,7 @@ export function Tabs({ label, items, variant = 'pill', defaultIndex = 0, panelCl
                   <span className={cx('block h-3 w-full', seasonBand[season])} />
                   <span className="flex flex-col px-4 pt-2.5 pb-3.5 leading-[1.35]">
                     <span className="text-[22px] font-bold">{item.label}</span>
-                    {item.sub && <span className="text-sm font-bold">{item.sub}</span>}
+                    {item.sub && <span className="text-[14px] font-bold">{item.sub}</span>}
                     {item.note && <span className="mt-0.5 text-[13px] font-bold text-ink-muted">{item.note}</span>}
                   </span>
                 </>

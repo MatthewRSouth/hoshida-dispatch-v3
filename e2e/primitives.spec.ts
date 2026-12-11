@@ -259,6 +259,8 @@ test.describe('AC4: computed styles match the design (1440px, ja)', () => {
     const on = tabs.nth(2)
     await expectStyle(on, { bg: C.blue, color: C.white, border: { width: 3, color: C.ink }, radius: 'pill', padding: [10, 22, 10, 22], minHeight: 48, fontSize: 16, fontWeight: '700', shadow: shadow(4) })
     await expectStyle(tabs.nth(0), { bg: C.white, color: C.ink, shadow: 'none', minHeight: 48 })
+    // 16px text keeps the page's 1.75 line height (54px tall, as in the design).
+    await expectStyle(on, { lineHeight: 28 })
     const list = section(page, 'ks-tabs').getByRole('tablist').first()
     expect(await list.evaluate((el) => getComputedStyle(el).columnGap)).toBe('10px')
     expect(await list.evaluate((el) => getComputedStyle(el).justifyContent)).toBe('center')
@@ -274,6 +276,7 @@ test.describe('AC4: computed styles match the design (1440px, ja)', () => {
     const lines = tabs.nth(0).locator('span span')
     await expectStyle(lines.nth(0), { fontSize: 22, fontWeight: '700' })
     await expectStyle(lines.nth(1), { fontSize: 14, fontWeight: '700' })
+    await expectStyle(lines.nth(1), { lineHeight: 18.9 })
     await expectStyle(lines.nth(2), { fontSize: 13, fontWeight: '700', color: C.inkMuted })
     expect(await tabs.nth(0).locator('> span').first().evaluate((el) => getComputedStyle(el).height)).toBe('12px')
     await expectStyle(section(page, 'ks-tabs').locator('[role="tabpanel"]').nth(4), { bg: C.cream, radius: 36, border: { width: 3, color: C.ink } })

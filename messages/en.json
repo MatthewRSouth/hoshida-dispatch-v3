@@ -245,7 +245,11 @@
     "home": "Home",
     "crumbLabel": "Breadcrumb",
     "crumb": "Curriculum",
+    "eyebrow": "CURRICULUM",
     "sep": ": ",
+    "actsSep": " · ",
+    "eventsSep": " / ",
+    "descSep": " — ",
     "title": "Curriculum and our year",
     "lead": "Through songs, games, picture books and crafts, children build English step by step at their own age. Linking it to seasons and school events makes English part of everyday school life, not a special extra.",
     "heroPhoto": "Photo: children singing an English song in a circle",
@@ -431,6 +435,7 @@
     ],
     "flowTitle": "A lesson step by step (age 4, 30 min)",
     "flowLead": "Repeating the same flow every week helps children know what’s coming and join in with confidence.",
+    "yearEyebrow": "OUR YEAR",
     "flow": [
       {
         "t": "Hello Song",
@@ -522,6 +527,7 @@
     "bandLead": "[30] minutes, free, in your own room with your own class.",
     "ctaTrial": "Book a free trial lesson",
     "metaTitle": "Curriculum | Hoshida Dispatch",
+    "metaDescription": "How Hoshida Dispatch teaches: our approach, the curriculum by age, a typical lesson and a year of activities.",
     "months": [
       {
         "season": 0,

@@ -20,7 +20,7 @@ const titleSizes = {
 // Some design headings set line-height 1.4, others inherit the page's 1.75.
 const leadings = { snug: 'leading-[1.4]', body: 'leading-[1.75]' } as const
 const leadTones = { soft: 'text-ink-soft', ink: 'text-ink' } as const
-const widths = { md: 'max-w-[760px]', lg: 'max-w-[820px]' } as const
+const widths = { md: 'max-w-[760px]', lg: 'max-w-[820px]', none: 'max-w-none' } as const
 
 interface SectionHeadingProps {
   title: string
@@ -36,7 +36,7 @@ interface SectionHeadingProps {
   leading?: keyof typeof leadings
   /** Lead colour: `soft` (default) or `ink`. */
   leadTone?: keyof typeof leadTones
-  /** Max width: `md` 760px (default) or `lg` 820px. */
+  /** Max width: `md` 760px (default), `lg` 820px, or `none` (fills its column). */
   width?: keyof typeof widths
   align?: 'center' | 'start'
   headingLevel?: 'h1' | 'h2'

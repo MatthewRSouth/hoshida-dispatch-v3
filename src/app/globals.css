@@ -32,6 +32,7 @@
   --color-lavender: #eee8ff;
   --color-pink: #ffe3ec;
   --color-butter: #fff1b8;
+  --color-apricot: #ffe0c7; /* Curriculum theme card 3 */
   --color-mist: #f2f2f7;
   --color-sand: #f1e4bf; /* trust-tile border */
 
@@ -45,6 +46,7 @@
   --color-step-sky: #c9e8ff;
   --color-step-mint: #c8f1dd;
   --color-step-lilac: #e2daff;
+  --color-step-pink: #ffd1e0; /* Curriculum lesson-flow dot 6 */
 
   /* Seasons: band / tint */
   --color-spring: #ff8fb1;
