@@ -917,6 +917,7 @@
     "home": "トップ",
     "crumbLabel": "パンくずリスト",
     "crumb": "よくある質問",
+    "eyebrow": "FAQ",
     "title": "よくあるご質問",
     "lead": "園長先生・主任の先生からよくいただくご質問をまとめました。",
     "filterLabel": "質問の種類で絞り込む",
@@ -1040,7 +1041,8 @@
         ]
       }
     ],
-    "metaTitle": "よくあるご質問｜Hoshida Dispatch"
+    "metaTitle": "よくあるご質問｜Hoshida Dispatch",
+    "metaDescription": "レッスン、講師と安全、料金・契約、体験レッスンについてのよくあるご質問。"
   },
   "contact": {
     "skip": "本文へ移動",

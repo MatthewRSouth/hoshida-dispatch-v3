@@ -22,6 +22,9 @@ export const brochureHref = '/contact?type=brochure'
 /** Every "ask about pricing" CTA points here. */
 export const pricingHref = '/contact?type=pricing'
 
+/** General "contact form" links (FAQ) preselect the その他 / Other inquiry type. */
+export const contactOtherHref = '/contact?type=other'
+
 /**
  * Builds a `tel:` link, or returns null while the number is still a
  * `[placeholder]` (so the UI can fall back instead of linking to a dead number).

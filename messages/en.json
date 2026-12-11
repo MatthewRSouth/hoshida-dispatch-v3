@@ -917,6 +917,7 @@
     "home": "Home",
     "crumbLabel": "Breadcrumb",
     "crumb": "FAQ",
+    "eyebrow": "FAQ",
     "title": "Frequently asked questions",
     "lead": "Questions we often hear from principals and head teachers.",
     "filterLabel": "Filter by topic",
@@ -1040,7 +1041,8 @@
         ]
       }
     ],
-    "metaTitle": "FAQ | Hoshida Dispatch"
+    "metaTitle": "FAQ | Hoshida Dispatch",
+    "metaDescription": "Common questions about lessons, teachers and safety, pricing and contracts, and trial lessons."
   },
   "contact": {
     "skip": "Skip to content",

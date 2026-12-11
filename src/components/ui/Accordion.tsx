@@ -47,7 +47,7 @@ export function Accordion({ items, defaultOpen = [], headingLevel: Heading = 'h3
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
-                className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[18px] bg-transparent px-[18px] py-4 text-left text-base font-bold text-ink"
+                className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[18px] bg-transparent px-[18px] py-4 text-left text-[16px] font-bold text-ink"
               >
                 <span
                   aria-hidden="true"
@@ -61,7 +61,7 @@ export function Accordion({ items, defaultOpen = [], headingLevel: Heading = 'h3
                 </span>
               </button>
             </Heading>
-            <div id={panelId} hidden={!isOpen} className="px-[18px] pb-[18px] text-base">
+            <div id={panelId} hidden={!isOpen} className="px-[18px] pb-[18px] text-[16px]">
               {item.answer}
             </div>
           </div>
