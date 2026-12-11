@@ -185,3 +185,4 @@ For each page, the design file and its messages namespace:
 - [ ] Submit the sitemap in Google Search Console; check both locales are indexed.
 - [ ] Send a real test inquiry from your phone.
 - [ ] Delete the `/[locale]/kitchen-sink` page (gated by `ENABLE_KITCHEN_SINK`).
+- [ ] The contact form sends through the Phase 5 Server Action: no `TODO(Phase 5)` left in `ContactForm.tsx` (until then it shows the thank-you panel without sending anything).

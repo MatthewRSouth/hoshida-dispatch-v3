@@ -1049,6 +1049,7 @@
     "home": "Home",
     "crumbLabel": "Breadcrumb",
     "crumb": "Contact",
+    "eyebrow": "CONTACT",
     "title": "Contact us",
     "lead": "Book a free trial lesson, ask about pricing or request a brochure. We’ll reply within [2] business days.",
     "inqLabel": "What can we help with?",
@@ -1124,7 +1125,8 @@
         "v": "[Company name], privacy contact [email]"
       }
     ],
-    "metaTitle": "Contact | Hoshida Dispatch"
+    "metaTitle": "Contact | Hoshida Dispatch",
+    "metaDescription": "Book a free trial lesson, ask about pricing or request a brochure."
   },
   "header": {
     "brandSub": "English teacher dispatch",
@@ -1207,7 +1209,7 @@
         "v": "[Service contract] ([if worker dispatch: licence no.])"
       }
     ],
-    "barLabel": "Contact us"
+    "barLabel": "Call or book a free trial"
   },
   "kitchenSink": {
     "metaTitle": "UI primitives (dev only) — Hoshida Dispatch",
