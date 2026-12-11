@@ -753,6 +753,7 @@
     "home": "Home",
     "crumbLabel": "Breadcrumb",
     "crumb": "How it works & pricing",
+    "eyebrow": "HOW IT WORKS",
     "title": "How it works, and pricing",
     "lead": "From your free trial lesson to your first regular lesson, plus a sample day, pricing and contract basics.",
     "heroPhoto": "Photo: children playing with a teacher in a trial lesson",
@@ -810,6 +811,7 @@
         "v": "Lesson → feedback to the class teacher → chat with the principal (about [30] min)"
       }
     ],
+    "dayEyebrow": "A DAY WITH US",
     "dayTitle": "A day with us (example)",
     "dayLead": "One teacher covers several classes in a morning. Ages 0–2 come first, before their meal and nap.",
     "day": [
@@ -859,6 +861,7 @@
       "Sharing health and allergy information"
     ],
     "dayNote": "Timetable is an example and is adjusted to your school’s day.",
+    "priceEyebrow": "PRICE",
     "priceTitle": "Pricing",
     "priceLead": "We’ll prepare a free quote to fit your school’s size and how often you’d like lessons.",
     "priceFactorsLabel": "What the price depends on",
@@ -906,7 +909,8 @@
     "bandLead": "[30] minutes, free, no preparation needed from your staff.",
     "ctaTrial": "Book a free trial lesson",
     "ctaDoc": "Request a brochure (free)",
-    "metaTitle": "How it works & pricing | Hoshida Dispatch"
+    "metaTitle": "How it works & pricing | Hoshida Dispatch",
+    "metaDescription": "From a free trial lesson to your first regular lessons: a sample day, pricing and contract basics."
   },
   "faq": {
     "skip": "Skip to content",

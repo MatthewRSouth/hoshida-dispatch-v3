@@ -19,6 +19,9 @@ export const trialHref = '/contact?type=trial'
 /** Every "request a brochure" CTA points here. */
 export const brochureHref = '/contact?type=brochure'
 
+/** Every "ask about pricing" CTA points here. */
+export const pricingHref = '/contact?type=pricing'
+
 /**
  * Builds a `tel:` link, or returns null while the number is still a
  * `[placeholder]` (so the UI can fall back instead of linking to a dead number).
