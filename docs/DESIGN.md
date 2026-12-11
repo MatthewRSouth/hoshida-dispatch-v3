@@ -28,7 +28,8 @@ Warm, bright and kid-friendly, but written for the school as buyer. Cream ground
 | `brown` | #7A3300 | "VOICES/CONTACT" eyebrows |
 | Tints | `peach` #FFE3DA · `sky` #DDF1FF · `mint` #DDF6EA · `lavender` #EEE8FF · `pink` #FFE3EC · `butter` #FFF1B8 · `mist` #F2F2F7 | Card and section backgrounds |
 | Dots | `dot-sky` #7CC4FF · `dot-mint` #6FD9A8 · `dot-lilac` #B3A3FF | Feature number circles |
-| Steps | `step-peach` #FFD3C4 · `step-sky` #C9E8FF · `step-mint` #C8F1DD · `step-lilac` #E2DAFF (the first dot uses `sun`) | Hire-step dots on Teachers; Curriculum's lesson flow reuses them |
+| Steps | `step-peach` #FFD3C4 · `step-sky` #C9E8FF · `step-mint` #C8F1DD · `step-lilac` #E2DAFF · `step-pink` #FFD1E0 (the first dot uses `sun`) | Hire-step dots on Teachers; Curriculum's lesson flow reuses them and adds `step-pink` for dot 6 |
+| Apricot | `apricot` #FFE0C7 | Curriculum age theme card 3 (with `pink`, `butter`, `sky`) |
 | Seasons (band / tint) | spring #FF8FB1 / #FFE9F0 · summer #5DB6F7 / #E3F3FF · autumn #FFA94D / #FFF1DE · winter #9CA8FF / #EEF0FF | 1年の流れ tabs and month rows |
 
 ### Type
