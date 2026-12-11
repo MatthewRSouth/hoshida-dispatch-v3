@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { brochureHref, pricingHref, routes, telHref, trialHref } from '@/lib/site'
+import { brochureHref, contactOtherHref, pricingHref, routes, telHref, trialHref } from '@/lib/site'
 
 describe('telHref', () => {
   it('AC20: builds a tel: link from a real number', () => {
@@ -35,5 +35,11 @@ describe('contact links', () => {
     expect(trialHref).toBe('/contact?type=trial')
     expect(pricingHref).toBe('/contact?type=pricing')
     expect(brochureHref).toBe('/contact?type=brochure')
+  })
+})
+
+describe('contactOtherHref', () => {
+  it('FAQ AC6: preselects the "other" inquiry type on the contact page', () => {
+    expect(contactOtherHref).toBe('/contact?type=other')
   })
 })
