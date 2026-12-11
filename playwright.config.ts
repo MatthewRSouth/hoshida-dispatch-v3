@@ -26,6 +26,14 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 300_000,
     // ENABLE_KITCHEN_SINK turns on the dev-only /kitchen-sink page for the primitives specs.
-    env: { NEXT_PUBLIC_SITE_URL: BASE_URL, ENABLE_KITCHEN_SINK: '1' },
+    // CONTACT_FAKE_PROVIDERS swaps Upstash, Turnstile and Resend for in-process fakes (never on
+    // Vercel production); the site key is Cloudflare's public always-pass test key.
+    env: {
+      NEXT_PUBLIC_SITE_URL: BASE_URL,
+      ENABLE_KITCHEN_SINK: '1',
+      CONTACT_FAKE_PROVIDERS: '1',
+      FORM_SIGNING_SECRET: 'e2e-form-signing-secret-not-for-production',
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
+    },
   },
 })

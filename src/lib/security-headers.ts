@@ -56,13 +56,16 @@ export function buildCsp({ nonce, isDev, mode }: CspOptions): { name: string; va
 
 /** The old site's policy, kept as an enforced floor until Phase 9. */
 export function buildBaselineCsp({ isDev, https }: { isDev: boolean; https: boolean }): string {
+  // Cloudflare Turnstile (contact form) is the one outside origin, as in the strict policy.
+  const turnstile = 'https://challenges.cloudflare.com'
   const directives = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${turnstile}`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
-    "connect-src 'self'",
+    `connect-src 'self' ${turnstile}`,
+    `frame-src ${turnstile}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

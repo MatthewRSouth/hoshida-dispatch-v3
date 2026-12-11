@@ -12,7 +12,7 @@ const STRICT_REPORT_ONLY =
   "default-src 'self'; script-src 'self' 'nonce-abc123==' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 const BASELINE =
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 describe('buildCsp', () => {
   it('AC27: report-only mode emits the strict policy as Report-Only, without upgrade-insecure-requests', () => {
@@ -42,7 +42,7 @@ describe('buildCsp', () => {
 })
 
 describe('buildBaselineCsp', () => {
-  it("AC27: equals the old site's policy over http", () => {
+  it("AC27: equals the old site's policy plus Turnstile over http", () => {
     expect(buildBaselineCsp({ isDev: false, https: false })).toBe(BASELINE)
   })
 
@@ -54,7 +54,7 @@ describe('buildBaselineCsp', () => {
 
   it('AC27: isDev adds unsafe-eval to script-src only', () => {
     const value = buildBaselineCsp({ isDev: true, https: false })
-    expect(value).toBe(BASELINE.replace("'unsafe-inline'; style", "'unsafe-inline' 'unsafe-eval'; style"))
+    expect(value).toBe(BASELINE.replace("'unsafe-inline' https", "'unsafe-inline' 'unsafe-eval' https"))
   })
 })
 
