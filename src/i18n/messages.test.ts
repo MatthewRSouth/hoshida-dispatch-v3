@@ -23,6 +23,10 @@ describe('messages', () => {
   it('AC22: ja.json and en.json have identical key paths and array lengths', () => {
     expect(shape(en)).toEqual(shape(ja))
   })
+
+  it('ja.json says 園児の皆さん, never お子さま, when addressing schools (CLAUDE.md copy rule)', () => {
+    expect(JSON.stringify(ja)).not.toContain('お子さま')
+  })
 })
 
 describe('link keys', () => {
