@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { ALL_URLS } from './helpers'
+import { ALL_URLS, stubTurnstile } from './helpers'
 
 const STATIC_HEADERS: Record<string, string> = {
   'strict-transport-security': 'max-age=63072000; includeSubDomains',
@@ -11,7 +11,7 @@ const STATIC_HEADERS: Record<string, string> = {
 }
 
 const BASELINE_CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 function nonceOf(reportOnly: string | undefined): string {
   const match = /'nonce-([^']+)'/.exec(reportOnly ?? '')
@@ -66,6 +66,7 @@ test('AC28: every script tag carries the response nonce', async ({ request }) =>
 })
 
 test('AC29: no CSP console messages across pages, menu and language switch', async ({ page }) => {
+  await stubTurnstile(page)
   const messages: string[] = []
   page.on('console', (message) => {
     if (/Content[ -]Security[ -]Policy/i.test(message.text())) messages.push(message.text())

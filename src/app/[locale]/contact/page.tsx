@@ -7,6 +7,7 @@ import { PrivacyPolicy, type PolicyItem } from '@/components/sections/PrivacyPol
 import { PageHero } from '@/components/ui/PageHero'
 import { routing } from '@/i18n/routing'
 import { parseInquiryType } from '@/lib/contact'
+import { newContactFormToken, turnstileSiteKey } from '@/lib/contact-form-token'
 import { localeAlternates } from '@/lib/metadata'
 import { routes } from '@/lib/site'
 
@@ -30,7 +31,7 @@ interface ContactPageProps {
 
 /** お問い合わせ: Hero, inquiry form + call/next-steps aside, privacy policy. */
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const [t, params] = await Promise.all([getTranslations('contact'), searchParams])
+  const [t, params, locale] = await Promise.all([getTranslations('contact'), searchParams, getLocale()])
   const initialType = parseInquiryType(params.type)
 
   const copy: ContactFormCopy = {
@@ -54,6 +55,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     agree2: t('agree2'),
     thanksTitle: t('thanksTitle'),
     thanksBack: t('thanksBack'),
+    sending: t('sending'),
+    errRequired: t('errRequired'),
+    errTooLong: t('errTooLong'),
+    errInvalid: t('errInvalid'),
+    errAgree: t('errAgree'),
+    errSummary: t('errSummary'),
+    errVerify: t('errVerify'),
+    errUnavailable: t('errUnavailable', { phone: t('phone') }),
   }
 
   return (
@@ -74,7 +83,15 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-7 px-5">
           <div className="min-w-0 flex-[1.6_1_520px] rounded-panel bg-ink px-[clamp(20px,4vw,44px)] py-9 text-white">
             {/* key: a new ?type= (e.g. from the header CTA while on this page) resets the form */}
-            <ContactForm key={initialType} copy={copy} initialType={initialType} privacyId={PRIVACY_ID} />
+            <ContactForm
+              key={initialType}
+              copy={copy}
+              initialType={initialType}
+              privacyId={PRIVACY_ID}
+              locale={locale}
+              formToken={newContactFormToken()}
+              turnstileSiteKey={turnstileSiteKey()}
+            />
           </div>
           <ContactAside
             phoneLabel={t('phoneLabel')}

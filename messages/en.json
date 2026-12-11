@@ -1126,7 +1126,39 @@
       }
     ],
     "metaTitle": "Contact | Hoshida Dispatch",
-    "metaDescription": "Book a free trial lesson, ask about pricing or request a brochure."
+    "metaDescription": "Book a free trial lesson, ask about pricing or request a brochure.",
+    "sending": "Sending…",
+    "errRequired": "Please fill this in.",
+    "errTooLong": "This is too long. Please shorten it.",
+    "errInvalid": "Please check this entry.",
+    "errAgree": "Please agree to the privacy policy.",
+    "errSummary": "Some entries need checking. Please see the fields below.",
+    "errVerify": "We couldn’t complete the check. Please send the form again.",
+    "errUnavailable": "We couldn’t accept your message right now. Please try again later, or call us on {phone}."
+  },
+  "contactEmail": {
+    "staffSubject": "[Inquiry]",
+    "staffIntro": "A new inquiry came in through the website form. Replying to this email reaches the sender.",
+    "labels": {
+      "type": "Inquiry type",
+      "school": "School",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City / ward",
+      "classes": "Classes / children (approx.)",
+      "preferred": "Preferred trial dates",
+      "message": "Message",
+      "locale": "Language"
+    },
+    "empty": "(not given)",
+    "replySubject": "Thank you for contacting Hoshida Dispatch",
+    "replyGreeting": "Dear {name},",
+    "replyIntro": "Thank you for contacting Hoshida Dispatch. We have received your inquiry: “{type}”.",
+    "replyBrochure": "You can view the brochure (PDF) here: {url}",
+    "replyContact": "If you have any questions, reply to this email or call us on {phone}.",
+    "replyNotice": "This email was sent automatically from our contact form. If you did not contact us, please ignore it.",
+    "replySignature": "Hoshida Dispatch (Hoshida International School)"
   },
   "header": {
     "brandSub": "English teacher dispatch",

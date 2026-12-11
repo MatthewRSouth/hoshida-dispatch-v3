@@ -8,6 +8,11 @@ const env = parseEnv(process.env)
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The contact form is a few short text fields (docs/SECURITY.md §4). No allowedOrigins:
+  // Next's own Origin/Host check stays as strict as it is.
+  experimental: {
+    serverActions: { bodySizeLimit: '100kb' },
+  },
   turbopack: {
     rules: {
       '*.css': {

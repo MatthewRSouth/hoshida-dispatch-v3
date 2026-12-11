@@ -1,7 +1,10 @@
+import { readFile, readdir } from 'node:fs/promises'
+import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import en from '../messages/en.json'
 import ja from '../messages/ja.json'
+import { stubTurnstile } from './helpers'
 
 const BASE = 'http://localhost:3000'
 const LOCALES = [
@@ -12,11 +15,36 @@ const TYPES = ['trial', 'pricing', 'brochure', 'other'] as const
 
 const px = (value: string): number => Number.parseFloat(value)
 
+/** Must match src/lib/form-token.ts MIN_FILL_MS (plus a little slack). */
+const MIN_FILL_MS = 3200
+const openedAt = new WeakMap<Page, number>()
+
+let ipCounter = 0
+
+test.beforeEach(async ({ page }, testInfo) => {
+  await stubTurnstile(page)
+  // Each test posts from its own address, so the in-memory rate limit doesn't leak between tests.
+  ipCounter += 1
+  const worker = testInfo.workerIndex % 250
+  await page.setExtraHTTPHeaders({ 'x-real-ip': `10.${worker}.${Math.floor(ipCounter / 250) % 250}.${ipCounter % 250}` })
+})
+
 async function open(page: Page, url: string, width = 1440, height = 900): Promise<void> {
   await page.setViewportSize({ width, height })
   await page.goto(url)
+  openedAt.set(page, Date.now())
   await page.evaluate(() => document.fonts.ready)
 }
+
+/** Waits out the form's minimum fill time, or the server treats the post as a bot. */
+async function waitMinFill(page: Page): Promise<void> {
+  const elapsed = Date.now() - (openedAt.get(page) ?? 0)
+  if (elapsed < MIN_FILL_MS) await page.waitForTimeout(MIN_FILL_MS - elapsed)
+}
+
+let emailCounter = 0
+/** A fresh address per submission: the per-address limit is 3 an hour. */
+const uniqueEmail = (): string => `e2e-${process.pid}-${Date.now()}-${(emailCounter += 1)}@example.com`
 
 const radios = (page: Page): Locator => page.locator('#main input[type="radio"][name="type"]')
 const submit = (page: Page): Locator => page.locator('#main button[type="submit"]')
@@ -51,11 +79,12 @@ async function textsIn(root: Locator): Promise<Set<string>> {
   )
 }
 
-async function fillRequired(page: Page): Promise<void> {
-  await page.fill('#c-school', 'テスト園')
+async function fillRequired(page: Page, school = 'テスト園'): Promise<void> {
+  await page.fill('#c-school', school)
   await page.fill('#c-name', 'テスト')
-  await page.fill('#c-email', 'test@example.com')
+  await page.fill('#c-email', uniqueEmail())
   await page.check('#c-agree')
+  await waitMinFill(page)
 }
 
 test.describe('AC1: route', () => {
@@ -271,21 +300,22 @@ test.describe('AC10: required fields', () => {
   })
 })
 
-test.describe('AC11: UI-only submit', () => {
+test.describe('AC11 + Phase 5: submit through the Server Action', () => {
   for (const [i, type] of TYPES.entries()) {
-    test(`${type}: thanks panel, focus, no request`, async ({ page }) => {
+    test(`${type}: posts once, thanks panel, focus`, async ({ page }) => {
       await open(page, `/en/contact?type=${type}`)
       await fillRequired(page)
-      const requests: string[] = []
-      page.on('request', (req) => requests.push(`${req.method()} ${req.url()}`))
+      const posts: string[] = []
+      page.on('request', (req) => {
+        if (req.method() === 'POST') posts.push(req.url())
+      })
       await submit(page).click()
       await expect(thanks(page)).toBeVisible()
       await expect(thanks(page)).toBeFocused()
       await expect(thanks(page)).toContainText(en.contact.thanksTitle)
       await expect(thanks(page)).toContainText(en.contact.thanksBodies[i])
       await expect(page.locator('#main form')).toHaveCount(0)
-      await page.waitForTimeout(300)
-      expect(requests).toEqual([])
+      expect(posts).toEqual([`${BASE}/en/contact?type=${type}`])
       expect(page.url()).toBe(`${BASE}/en/contact?type=${type}`)
 
       await thanks(page).getByRole('button', { name: en.contact.thanksBack }).click()
@@ -507,11 +537,112 @@ test.describe('AC18: targets ≥ 44px', () => {
         const heights = await page
           // The privacy link sits inline in the agree sentence (WCAG 2.5.8 inline exception);
           // its 44px label is checked instead.
-          .locator('#main :is(a:not(label a), button, input:not([type="radio"]):not([type="checkbox"]), textarea, label[for^="inq-"], label[for="c-agree"])')
+          .locator('#main :is(a:not(label a), button, input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not([tabindex="-1"]), textarea, label[for^="inq-"], label[for="c-agree"])')
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
         expect(heights.length).toBeGreaterThan(15)
         for (const h of heights) expect(h).toBeGreaterThanOrEqual(44)
       })
     }
   }
+})
+
+const alert = (page: Page): Locator => page.locator('#main [role="alert"]')
+
+test.describe('Phase 5: contact backend', () => {
+  for (const { url, m } of LOCALES) {
+    test(`${url}: invalid input shows inline errors in the page language, nothing sent`, async ({ page }) => {
+      await open(page, url)
+      // Skip the browser's own checks, as a script posting directly would.
+      await page.locator('#main form').evaluate((form: HTMLFormElement) => {
+        form.noValidate = true
+      })
+      await page.fill('#c-school', 'テスト園')
+      await page.fill('#c-email', 'not-an-email')
+      await waitMinFill(page)
+      await submit(page).click()
+
+      await expect(alert(page)).toHaveText(m.errSummary)
+      await expect(page.locator('#c-name-error')).toHaveText(m.errRequired)
+      await expect(page.locator('#c-email-error')).toHaveText(m.errInvalid)
+      await expect(page.locator('#c-agree-error')).toHaveText(m.errAgree)
+      await expect(page.locator('#c-school-error')).toHaveCount(0)
+      await expect(page.locator('#c-name')).toHaveAttribute('aria-invalid', 'true')
+      await expect(page.locator('#c-name')).toHaveAttribute('aria-describedby', 'c-name-error')
+      await expect(page.locator('#c-name')).toBeFocused()
+      // What was typed stays put.
+      await expect(page.locator('#c-school')).toHaveValue('テスト園')
+      await expect(thanks(page)).toHaveCount(0)
+    })
+  }
+
+  test('a filled honeypot looks like a normal success', async ({ page }) => {
+    await open(page, '/en/contact')
+    await fillRequired(page)
+    await page.locator('input[name="website"]').evaluate((input: HTMLInputElement) => {
+      input.value = 'http://spam.example'
+    })
+    await submit(page).click()
+    await expect(thanks(page)).toBeVisible()
+  })
+
+  test('a failed Turnstile check shows a retry message and keeps the input', async ({ page }) => {
+    await page.addInitScript(() => {
+      ;(window as unknown as { __turnstileToken: string }).__turnstileToken = 'fake-fail'
+    })
+    await open(page, '/en/contact')
+    await fillRequired(page, 'Sunny School')
+    await submit(page).click()
+    await expect(alert(page)).toHaveText(en.contact.errVerify)
+    await expect(alert(page)).toBeFocused()
+    await expect(page.locator('#c-school')).toHaveValue('Sunny School')
+    await expect(thanks(page)).toHaveCount(0)
+  })
+
+  test('a failed send shows the friendly error with the phone number', async ({ page }) => {
+    await open(page, '/contact')
+    await fillRequired(page, 'FAKE_SEND_FAIL')
+    await submit(page).click()
+    await expect(alert(page)).toHaveText(ja.contact.errUnavailable.replace('{phone}', ja.contact.phone))
+    await expect(alert(page)).toContainText('070-1877-7490')
+  })
+
+  test('the 6th quick submit from one IP is refused with the phone number', async ({ page }) => {
+    test.setTimeout(60_000)
+    await open(page, '/en/contact')
+    for (let sent = 0; sent < 5; sent += 1) {
+      await fillRequired(page)
+      await submit(page).click()
+      await expect(thanks(page)).toBeVisible()
+      await thanks(page).getByRole('button', { name: en.contact.thanksBack }).click()
+    }
+    await fillRequired(page)
+    await submit(page).click()
+    await expect(alert(page)).toHaveText(en.contact.errUnavailable.replace('{phone}', en.contact.phone))
+    await expect(thanks(page)).toHaveCount(0)
+  })
+
+  test('the submit button is disabled while sending', async ({ page }) => {
+    await open(page, '/en/contact')
+    await fillRequired(page)
+    await page.route('**/en/contact', async (route) => {
+      if (route.request().method() === 'POST') await new Promise((resolve) => setTimeout(resolve, 500))
+      await route.continue()
+    })
+    await submit(page).click()
+    await expect(submit(page)).toBeDisabled()
+    await expect(submit(page)).toHaveText(en.contact.sending)
+    await expect(thanks(page)).toBeVisible()
+  })
+
+  test('the build ships no server secrets to the browser', async () => {
+    const root = path.join(process.cwd(), '.next', 'static')
+    const files = (await readdir(root, { recursive: true })).filter((file) => /\.(js|css|html|json)$/.test(file))
+    expect(files.length).toBeGreaterThan(0)
+    for (const file of files) {
+      const content = await readFile(path.join(root, file), 'utf8')
+      expect(content, file).not.toContain('e2e-form-signing-secret')
+      expect(content, file).not.toMatch(/UPSTASH|TURNSTILE_SECRET|RESEND_API_KEY|FORM_SIGNING_SECRET/)
+      expect(content, file).not.toMatch(/\bre_[A-Za-z0-9]{16,}/)
+    }
+  })
 })

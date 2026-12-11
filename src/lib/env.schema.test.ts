@@ -68,3 +68,13 @@ describe('parseEnv', () => {
     ).toThrow(/NEXT_PUBLIC_SITE_URL/)
   })
 })
+
+describe('parseEnv: CONTACT_FAKE_PROVIDERS', () => {
+  const base = { NEXT_PUBLIC_SITE_URL: 'http://localhost:3000' }
+
+  it('accepts only "1" or unset', () => {
+    expect(parseEnv({ ...base, CONTACT_FAKE_PROVIDERS: '1' }).CONTACT_FAKE_PROVIDERS).toBe('1')
+    expect(parseEnv({ ...base, CONTACT_FAKE_PROVIDERS: '' }).CONTACT_FAKE_PROVIDERS).toBeUndefined()
+    expect(() => parseEnv({ ...base, CONTACT_FAKE_PROVIDERS: 'true' })).toThrow(/CONTACT_FAKE_PROVIDERS/)
+  })
+})

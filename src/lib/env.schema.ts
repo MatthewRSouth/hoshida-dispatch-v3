@@ -26,6 +26,8 @@ const envSchema = z.object({
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalString,
   TURNSTILE_SECRET_KEY: optionalString,
   FORM_SIGNING_SECRET: optionalString,
+  // e2e only: in-memory limiter, fake Turnstile and a logging mailer. Refused on Vercel production.
+  CONTACT_FAKE_PROVIDERS: z.preprocess(emptyToUndefined, z.literal('1').optional()),
 })
 
 export type Env = z.infer<typeof envSchema>
