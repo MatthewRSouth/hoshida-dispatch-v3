@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { AgeCurriculum, type AgeItem } from '@/components/sections/AgeCurriculum'
 import { CurriculumApproach, type PillarItem } from '@/components/sections/CurriculumApproach'
 import { LessonFlow, type FlowStep } from '@/components/sections/LessonFlow'
@@ -10,18 +9,12 @@ import { SeasonYear } from '@/components/sections/SeasonYear'
 import { Button } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { PageHero } from '@/components/ui/PageHero'
-import { routing } from '@/i18n/routing'
 import type { CurriculumMonth } from '@/lib/curriculum'
-import { localeAlternates } from '@/lib/metadata'
-import { routes, trialHref } from '@/lib/site'
+import { publicPageMetadata } from '@/lib/page-metadata'
+import { trialHref } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('curriculum'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.curriculum, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('curriculum')
 }
 
 const HERO_TITLE_ID = 'curriculum-hero-title'

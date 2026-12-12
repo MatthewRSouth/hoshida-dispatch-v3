@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { ContractList } from '@/components/sections/ContractList'
 import { DaySample } from '@/components/sections/DaySample'
 import { HowSteps, type HowStep } from '@/components/sections/HowSteps'
@@ -11,17 +10,11 @@ import { TrialInfo } from '@/components/sections/TrialInfo'
 import { Button } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { PageHero } from '@/components/ui/PageHero'
-import { routing } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/metadata'
+import { publicPageMetadata } from '@/lib/page-metadata'
 import { brochureHref, pricingHref, routes, trialHref } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('how'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.how, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('how')
 }
 
 const HERO_TITLE_ID = 'how-hero-title'

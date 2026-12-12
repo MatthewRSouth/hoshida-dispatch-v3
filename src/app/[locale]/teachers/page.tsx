@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { hasLocale } from 'next-intl'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { HireSteps, type HireStepItem } from '@/components/sections/HireSteps'
 import { ParentVoices, type ParentVoiceItem } from '@/components/sections/ParentVoices'
 import { SafetyGrid, type SafetyItem } from '@/components/sections/SafetyGrid'
@@ -10,17 +9,11 @@ import { Button } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
 import type { Fact } from '@/components/ui/FactsStrip'
 import { PageHero } from '@/components/ui/PageHero'
-import { routing } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/metadata'
-import { routes, trialHref } from '@/lib/site'
+import { publicPageMetadata } from '@/lib/page-metadata'
+import { trialHref } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations('teachers'), getLocale()])
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: hasLocale(routing.locales, locale) ? localeAlternates(routes.teachers, locale) : undefined,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return publicPageMetadata('teachers')
 }
 
 const HERO_TITLE_ID = 'teachers-hero-title'

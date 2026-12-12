@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { routing, type Locale } from '@/i18n/routing'
 
 export interface LocaleAlternates {
@@ -22,5 +23,44 @@ export function localeAlternates(path: string, locale: Locale): LocaleAlternates
   return {
     canonical: localizedPath(path, locale),
     languages: { ...languages, 'x-default': localizedPath(path, routing.defaultLocale) },
+  }
+}
+
+/** Open Graph locale codes for each site locale. */
+export const ogLocales = { ja: 'ja_JP', en: 'en_US' } as const satisfies Record<Locale, string>
+
+/** The generated share image for each locale (`src/app/[locale]/og-image/route.tsx`). */
+export const ogImagePath = '/og-image'
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const
+
+export interface PageMetadataInput {
+  path: string
+  locale: Locale
+  title: string
+  description: string
+  siteName: string
+  /** Alt text of the share image. */
+  imageAlt: string
+}
+
+/** Title, description, canonical + hreflang, Open Graph and Twitter card (with the share image) for a page. */
+export function pageMetadata({ path, locale, title, description, siteName, imageAlt }: PageMetadataInput): Metadata {
+  const alternates = localeAlternates(path, locale)
+  const image = { url: localizedPath(ogImagePath, locale), ...OG_IMAGE_SIZE, alt: imageAlt, type: 'image/png' }
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: {
+      type: 'website',
+      url: alternates.canonical,
+      siteName,
+      title,
+      description,
+      locale: ogLocales[locale],
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
