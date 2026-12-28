@@ -38,7 +38,7 @@ When the design file and this doc disagree on visuals, the design file wins. Whe
 
 ## Stack
 
-- Next.js 16 (App Router, `src/` dir, TypeScript strict, Turbopack). Keep on the latest 16.x patch — there is a scheduled security release on 2026-12-15.
+- Next.js 16 (App Router, `src/` dir, TypeScript strict, Turbopack). Keep on the latest 16.x patch (16.5.2 of 2026-12-15 was a security release; never go below it).
 - React 19, Tailwind CSS v4 (CSS-first config in `globals.css`, no `tailwind.config.js`).
 - `next-intl` for i18n routing and messages (`localePrefix: 'as-needed'`, `defaultLocale: 'ja'`).
 - `zod` for form validation, `resend` for sending inquiry emails (Server Action).

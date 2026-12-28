@@ -176,7 +176,7 @@ For each page, the design file and its messages namespace:
 
 ## Phase 9 — Launch
 
-- [ ] Upgrade to the latest Next.js 16.x patch (the 2026-12-15 security release or later).
+- [ ] Upgrade to the latest Next.js 16.x patch again (on 16.5.3 since 2026-12-29, which includes the 2026-12-15 security release).
 - [ ] Switch the Vercel WAF rule from **Log** to **Deny**, and the CSP from Report-Only to **enforced**.
 - [ ] Production and Preview use **different** Resend, Upstash and Turnstile keys; Preview protection is on.
 - [ ] Usage alerts set (function invocations, email volume); `docs/RUNBOOK.md` filled in.
