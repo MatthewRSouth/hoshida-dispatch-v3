@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer'
 import PhotoStrip from '@/components/sections/PhotoStrip'
 import FaqAccordion from '@/components/sections/FaqAccordion'
 import ContactForm from '@/components/sections/ContactForm'
-import { GraduationCap, Sparkles, BookOpen, School, BadgeCheck, Star } from 'lucide-react'
+import { GraduationCap, Sparkles, BookOpen, School, BadgeCheck } from 'lucide-react'
 
 export default function Home() {
   return (
@@ -304,67 +304,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 8. Testimonials */}
-        <section className="px-[5vw] pb-[60px]">
-          <div className="mx-auto max-w-site">
-            <div className="mb-6">
-              <h2 className="font-serif text-[2.2rem] leading-[1.15] text-ink">
-                What schools <em className="italic text-terra">say</em>
-              </h2>
-              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">Real voices from our partners.</p>
-            </div>
-            <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
-              {[
-                {
-                  quote: '"The teachers arrived prepared and genuinely interested in our students. The lessons felt natural, not forced."',
-                  initials: 'MT',
-                  name: 'Maria Tanaka',
-                  role: 'Director, Sakura Kindergarten',
-                  variant: 'white',
-                },
-                {
-                  quote: '"Our children ask for English lessons now. That tells you everything about the quality of teaching."',
-                  initials: 'KY',
-                  name: 'Kenji Yamamoto',
-                  role: 'Principal, Sunrise Academy',
-                  variant: 'cream',
-                },
-                {
-                  quote: '"They understood our curriculum and worked within it. No disruption, only improvement."',
-                  initials: 'YS',
-                  name: 'Yuki Sato',
-                  role: 'Head Teacher, Bright Minds',
-                  variant: 'white',
-                },
-              ].map((t, i) => (
-                <div
-                  key={i}
-                  className={`flex flex-col gap-3.5 rounded-[16px] border p-7 ${
-                    t.variant === 'cream' ? 'border-cream-dark bg-indigo-light' : 'border-cream-dark bg-white'
-                  }`}
-                >
-                  <div className="flex gap-0.5 text-terra">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}
-                  </div>
-                  <div className="flex-1 font-serif text-[1.02rem] leading-[1.5] text-ink">
-                    {t.quote}
-                  </div>
-                  <div className="flex items-center gap-2.5 border-t border-cream pt-3">
-                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-cream-dark text-[0.82rem] font-bold text-muted">
-                      {t.initials}
-                    </div>
-                    <div>
-                      <div className="text-[0.8rem] font-bold text-ink">{t.name}</div>
-                      <div className="text-[0.72rem] text-muted">{t.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 9. Heritage */}
+        {/* 8. Heritage */}
         <section className="px-[5vw] pb-[60px]">
           <div className="mx-auto max-w-site">
             <div className="grid gap-4 grid-cols-1 md:grid-cols-[2fr_1fr_1fr]">
@@ -408,7 +348,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 10. FAQ */}
+        {/* 9. FAQ */}
         <section className="px-[5vw] pb-[60px]">
           <div className="mx-auto max-w-site">
             <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
@@ -438,7 +378,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 11. Final CTA — with contact form */}
+        {/* 10. Final CTA — with contact form */}
         <section id="contact" className="px-[5vw] pb-[60px]">
           <div className="mx-auto max-w-site">
             <div className="relative overflow-hidden rounded-[16px] border border-indigo-dark bg-indigo px-14 py-[60px]">
@@ -467,7 +407,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* 12. Footer */}
+      {/* 11. Footer */}
       <Footer />
     </>
   )
